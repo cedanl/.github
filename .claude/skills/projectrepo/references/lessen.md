@@ -10,9 +10,9 @@ Gebruik dit als checklist bij elke ronde op README, docs en figuren. Elke regel 
 - **Geen gespreksagenda of beleidsadvies.** "Waar we graag over in gesprek gaan" was "veel te direct". "Kansen" is het verst dat de pagina gaat.
 - **Ambitie is geen feit.** Wat de richting is ("OCW opnemen", "hbo en wo") staat als doel of als iets om te verkennen, nooit als iets dat al zo is. Een hulpmiddel is een mogelijkheid, geen verplichting.
 - **Noem alleen wat aantoonbaar werkt.** Wat nog niet getoetst is, staat in `docs/richting.md` bij Nu en Volgende stap.
-- **`docs/richting.md` is een leesbaar verhaal** in hele zinnen, geen losse notities. Reden: een eerste versie op basis van korte notities "moet wel meer zijn dan alleen mijn mini notes".
+- **`docs/richting.md` is een leesbaar verhaal** in hele zinnen, geen losse notities.
 - **Linken, niet kopiëren.** Inhoud uit de productrepo's staat daar; de projectrepo verwijst. Reden: gekopieerde tekst loopt uit de pas zodra de productrepo verandert.
-- **Geen partnerorganisaties als afzender of eigenaar.** Uitzondering alleen als de gebruiker die expliciet maakt, dan met link naar hun site.
+- **Geen partnerorganisaties als eigenaar.** Uitzondering alleen als de gebruiker die expliciet maakt, dan met link naar hun site.
 - **Exacte externe namen.** Bestanden, regelingen en organisaties bij hun officiële naam (bijv. de DUO-naam uit het Programma van Eisen), met een link naar waar je het ophaalt. Een getal krijgt zijn reden ("minstens 6 jaar voor volledige cijfers"). Terminologie uit geheugen eerst nagaan.
 - **Terminologie gelijk overal.** Dezelfde woorden in README, docs, figuren, repo-beschrijving en profielpagina (bijv. "hbo en wo", niet "ho").
 - **Ordening op de vraag van de lezer**, niet op organisatie of sector.
@@ -23,7 +23,7 @@ Gebruik dit als checklist bij elke ronde op README, docs en figuren. Elke regel 
 ## Figuren
 
 - **Labels eerst afstemmen, dan bouwen.** Leg de tekst van elk vak voor en wacht op akkoord. Reden: vaklabels zijn in beide repo's meerdere rondes herschreven.
-- **Een vak heet naar wat het oplevert of doet** ("Inschrijvingshistorie", "Signaleren"), gelijk over kolommen heen. Niet naar een repo (die staat in de tabel van de README) en niet hetzelfde woord als de legenda ("Bruikbaar maken" als titel van elk oranje vak was "precies niet wat ik wil").
+- **Een vak heet naar wat het oplevert of doet** ("Inschrijvingshistorie", "Signaleren"), gelijk over kolommen heen. Niet naar een repo (die staat in de tabel van de README) en niet hetzelfde woord als de legenda.
 - **Elke lijn is te herleiden** tot de README en de productrepo. Geen verzonnen verbanden.
 - **Witte achtergrond in de SVG zelf**, voor het donkere thema van GitHub. `Tekening.achtergrond()` doet dit.
 - **Alleen toegestane kleurcombinaties.** `npuls_svg.check_kleur` stopt bij een verboden paar in een vak; zet hem ook in eigen tekenfuncties.
