@@ -1,0 +1,35 @@
+# Stroomschema van links naar rechts. Zie de skill stroomschema voor de velden.
+titel: Van data tot gesprek
+ondertitel: Gegevens die de instelling al heeft, worden een uitnodiging voor een gesprek.
+stand: november 2026
+vorm: stroom
+
+lagen:
+  - {id: bron, label: Gegevens, kleur: roze}
+  - {id: verwerking, label: Bewerking, kleur: oranje}
+  - {id: product, label: Uitkomst, kleur: groen}
+  - {id: gebruik, label: Gesprek, kleur: geel}
+
+knopen:
+  - id: gegevens
+    laag: bron
+    titel: Eigen gegevens
+    regels: [aanmelding, vooropleiding, verzuim]
+    accent: eerdere en huidig cohort
+  - id: signaleren
+    laag: verwerking
+    titel: Signaleren
+    regels: [leren van eerdere jaren, risico inschatten]
+  - id: ranglijst
+    laag: product
+    titel: Ranglijst
+    regels: [studenten op volgorde, van risico]
+  - id: gesprek
+    laag: gebruik
+    titel: Gesprek
+    regels: [SLB'er nodigt eerst de, bovenkant van de lijst uit]
+
+verbindingen:
+  - {van: gegevens, naar: signaleren}
+  - {van: signaleren, naar: ranglijst}
+  - {van: ranglijst, naar: gesprek}
