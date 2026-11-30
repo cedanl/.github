@@ -1,9 +1,9 @@
 """Gedeelde bouwstenen voor SVG-figuren in Npuls-huisstijl.
 
-Bron: cedanl/.github, .claude/skills/projectrepo/assets/figuur/npuls_svg.py
+Bron: cedanl/.github, .claude/skills/stroomschema/assets/npuls_svg.py
 Versie: 0.1.0
 Niet hier aanpassen. Wijzig de bron en kopieer opnieuw; de layout van een figuur
-staat in het eigen genereer_*.py-script naast dit bestand.
+staat in het script naast dit bestand.
 
 Kleuren en combinaties volgen vormgever-npuls-huisstijl/references/design-tokens.json.
 """
@@ -111,6 +111,8 @@ class Tekening:
         lines: [(tekst, vet)] of [(tekst, vet, kleur)].
         """
         dash = ' stroke-dasharray="6 5"' if dashed else ""
+        # De groep laat screenshot.py controleren of de tekst binnen het vak blijft.
+        self.out.append('<g class="vak">')
         self.out.append(
             f'<rect x="{cx - w / 2}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
             f'stroke="{ZWART}" stroke-width="1.6"{dash}/>'
@@ -127,6 +129,7 @@ class Tekening:
                 weight=600 if bold or kleur else 400,
                 fill=tekst,
             )
+        self.out.append("</g>")
 
     def path(self, d: str, dashed: bool = False, width: float = 2.2, pijl: bool = False) -> None:
         """Zwarte lijn; dashed = optioneel of alternatief, pijl = pijlpunt aan het eind."""

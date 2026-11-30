@@ -1,0 +1,28 @@
+# Boom: de eerste laag staat onderaan, de laatste bovenaan. Zie de skill stroomschema voor de velden.
+titel: Van DUO-bestand naar inzicht
+ondertitel: Lees van onder naar boven.
+stand: november 2026
+vorm: boom
+
+lagen:
+  - {id: bron, label: Bestand van DUO, kleur: roze}
+  - {id: verwerking, label: Bruikbaar maken, kleur: oranje}
+  - {id: product, label: Product, kleur: groen}
+
+knopen:
+  - {id: ro, laag: bron, titel: RO, regels: [registratieoverzicht], accent: max. 2 jaar}
+  - {id: tbg, laag: bron, titel: TBG-i, regels: [bekostiging], accent: 1 jaar, stippel: true}
+  - {id: afslag, laag: bron, titel: Afslag, regels: [registerlevering IP], accent: 1 oktober}
+  - {id: historie, laag: verwerking, titel: Inschrijvingshistorie, regels: [decoderen, controleren]}
+  - {id: bekostiging, laag: verwerking, titel: Bekostiging per inschrijving, regels: [samenvoegen]}
+  - {id: staat, laag: product, titel: [Staat van de, Onderwijsinstelling], regels: [studiesucces]}
+  - {id: dashboard, laag: product, titel: Bekostigingsdashboard, regels: [aantallen]}
+
+verbindingen:
+  - {van: ro, naar: historie}
+  - {van: tbg, naar: historie, soort: optioneel}
+  - {van: ro, naar: bekostiging}
+  - {van: tbg, naar: bekostiging}
+  - {van: afslag, naar: bekostiging}
+  - {van: historie, naar: staat}
+  - {van: bekostiging, naar: dashboard}

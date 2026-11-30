@@ -2,7 +2,7 @@
 name: projectrepo
 description: Zet een CEDA-projectrepo op, een documentatierepo die meerdere tools rond één opgave samenbrengt als productpagina met figuur in Npuls-huisstijl. Gebruik bij "nieuwe projectrepo", "zet een projectrepo op" of "maak een projectpagina". LET OP — een coderepo opzetten hoort bij `init-repo`; een docs-site bij `docs-setup`.
 allowed-tools: Read Write Edit Grep Glob Bash AskUserQuestion Skill
-compatibility: Requires git, the gh CLI, python3 and uv (for the Playwright screenshot)
+compatibility: Requires git and the gh CLI; figures via the stroomschema skill (python3, uv)
 metadata:
   ceda-id: ceda.projectrepo
   ceda-version: "0.1.0"
@@ -68,15 +68,11 @@ Loop `references/lessen.md` na vóór je de eerste versie laat zien. Daar staan 
 
 ### 6. Figuren
 
-Per figuur:
+Een stroom van bron naar product teken je met de skill `stroomschema`: die maakt de project-skill `update-<figuur>` met YAML-bestand, tekenscript en screenshotcontrole. Leg de vakken en hun labels eerst voor en wacht op akkoord.
 
-1. Leg de vakken en hun labels voor en wacht op akkoord. Pas daarna bouwen.
-2. Maak `.claude/skills/update-<figuur>/` en kopieer daarin `assets/figuur/npuls_svg.py` en `assets/figuur/screenshot.py`. Gebruik `assets/figuur/genereer_voorbeeld.py` als start voor `genereer_<figuur>.py` en `assets/figuur/skelet-skill.md` als `SKILL.md`.
-3. Vul het blok `GEGEVENS` en schrijf de layout met `Tekening` uit `npuls_svg.py`.
-4. Genereer naar `assets/<figuur>.svg` en controleer met de screenshot (zie Verificatie).
-5. Zet de uitvoer van `beschrijving()` als `alt` in de README.
+Een andere vorm (kaarten met het aanbod, een tijdlijn) schrijf je als eigen `genereer_<figuur>.py` in dezelfde project-skill, naast een kopie van `npuls_svg.py` uit de skill `stroomschema`. Zie daar de gotcha over een andere vorm.
 
-De README noemt de project-skill niet; hij is gereedschap voor wie de repo bijhoudt.
+Zet de alt-tekst die het script geeft bij het plaatje in de README. De README noemt de project-skill niet; hij is gereedschap voor wie de repo bijhoudt.
 
 ### 7. Controleren
 
@@ -94,18 +90,6 @@ Maak issues (met `write-issue`) voor wat buiten deze repo valt:
 - Een vermelding in de sectie "Projecten" van `profile/README.md` in `cedanl/.github`.
 - Een verwijzing naar de projectrepo bovenaan de README van elke productrepo.
 
-## Let op: de helpers zijn een kopie, de bron staat in deze skill
-
-`npuls_svg.py` en `screenshot.py` in een projectrepo zijn kopieën van `assets/figuur/` met bron en versie in de kop. Zo werkt de projectrepo ook voor wie deze skill niet heeft. Verbeter je iets, doe dat hier, verhoog `VERSIE` en kopieer opnieuw naar de projectrepo's. Wijzig nooit alleen de kopie.
-
-## Let op: GitHub toont de figuur in Arial
-
-GitHub laadt geen webfonts in een `<img>`. De SVG noemt General Sans, maar de lezer ziet Arial. Beoordeel de screenshot dus op Arial-breedtes: tekst die in General Sans net past, kan in Arial buiten het vak lopen.
-
-## Let op: een SVG zonder eigen achtergrond verdwijnt in het donkere thema
-
-Zwarte lijnen op een transparante achtergrond zijn onzichtbaar in het donkere thema van GitHub. `Tekening.achtergrond()` tekent het witte vlak; sla die aanroep nooit over.
-
 ## Verificatie
 
 `ceda-verifies: observable`. De projectrepo is klaar als:
@@ -114,10 +98,7 @@ Zwarte lijnen op een transparante achtergrond zijn onzichtbaar in het donkere th
 - [ ] `CLAUDE.md` een Inhoud en Afspraken heeft, met de README als primaire interface
 - [ ] de README de vaste onderdelen heeft: probleem, wat het is, figuur, tabel, waar we heen willen, presentaties, documentatie, contact
 - [ ] `docs/richting.md` en een spec in `docs/specs/` bestaan
-- [ ] elke figuur een project-skill heeft met `GEGEVENS`-blok, en zonder fout genereert (de kleurcheck in `npuls_svg.py` stopt bij een verboden combinatie)
-- [ ] er voor elke figuur een screenshot is bekeken zonder tekst buiten een vak:
-  `uv run --with playwright python .claude/skills/update-<figuur>/screenshot.py assets/<figuur>.svg /tmp/<figuur>.png`
-  (eerste keer: `uv run --with playwright playwright install chromium`)
+- [ ] elke figuur een project-skill heeft en de verificatie van `stroomschema` doorstaat (tekenen zonder melding, `screenshot.py` met exitcode 0)
 - [ ] `references/lessen.md` is nagelopen
 - [ ] alle links 200 geven
 
@@ -135,7 +116,3 @@ Zwarte lijnen op een transparante achtergrond zijn onzichtbaar in het donkere th
 - `assets/skelet-claude.md`: kopieer bij stap 5 als `CLAUDE.md`.
 - `assets/skelet-readme.md`: kopieer bij stap 5 als `README.md`.
 - `assets/skelet-richting.md`: kopieer bij stap 5 als `docs/richting.md`.
-- `assets/figuur/npuls_svg.py`: kopieer bij stap 6 ongewijzigd naar de project-skill. Kleuren, kleurcheck en de klasse `Tekening` (vak, lijn, legenda, kop, voet, SVG schrijven).
-- `assets/figuur/screenshot.py`: kopieer bij stap 6 ongewijzigd naar de project-skill. PNG op de grootte van de viewBox.
-- `assets/figuur/genereer_voorbeeld.py`: kopieer bij stap 6 als start voor `genereer_<figuur>.py`. Rij van vakken met pijlen.
-- `assets/figuur/skelet-skill.md`: kopieer bij stap 6 als `SKILL.md` van de project-skill.
