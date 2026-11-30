@@ -29,7 +29,7 @@ Gebruik dit als checklist bij elke ronde op README, docs en figuren. Elke regel 
 - **Alleen toegestane kleurcombinaties.** `npuls_svg.check_kleur` stopt bij een verboden paar in een vak; zet hem ook in eigen tekenfuncties.
 - **Tekst past niet? Kort de tekst in**, maak het vak niet breder.
 - **Een `<img>` met SVG is op GitHub niet klikbaar.** Links in een figuur werken daar niet; zet links in de tekst eronder.
-- **Alt-tekst in de README bijwerken** als de gegevens veranderen. `beschrijving()` in het script levert de tekst.
+- **Alt-tekst in de README bijwerken** als de gegevens veranderen. Het tekenscript geeft hem als regel `alt-tekst:`.
 - **Grenzen per figuur in de project-skill.** Komt er meer bij dan past, overleg over een andere indeling in plaats van volproppen.
 
 ## Werkwijze

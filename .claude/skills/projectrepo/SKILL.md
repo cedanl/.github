@@ -50,23 +50,15 @@ gh repo create cedanl/<naam> --public --license MIT --description "Projectrepo: 
 gh repo edit cedanl/<naam> --add-topic project
 ```
 
-De beschrijving begint altijd met "Projectrepo:" en het topic is altijd `project`. Daaraan herken je projectrepo's in de organisatie.
+De beschrijving begint altijd met "Projectrepo:" en het topic is altijd `project`. Daaraan herken je projectrepo's in de organisatie. Kloon de repo daarna.
 
-### 3. Klonen
-
-Kloon als zustermap in de workspace-root en zet Entire lokaal aan volgens de kloonregels in de globale `CLAUDE.md`. `.entire/` en `.claude/settings.json` gaan in `.git/info/exclude`, nooit in een commit. Voeg een `.gitignore` toe met `.DS_Store` en `__pycache__/` (de figuurscripts importeren een module). Eerste commit: `chore: start projectrepo`.
-
-### 4. Issue en branch
-
-Maak een issue met `write-issue` en werk op `docs/<nr>-<slug>`. Elke volgende ronde krijgt een eigen issue en branch; een gemergede branch hergebruik je niet.
-
-### 5. Pagina's schrijven
+### 3. Pagina's schrijven
 
 Begin bij `assets/skelet-claude.md`: vul de Inhoud en zet de domeinregels van dit project onder Afspraken. Schrijf daarna de README vanuit `assets/skelet-readme.md` en `docs/richting.md` vanuit `assets/skelet-richting.md`. Andere docs-pagina's (bijv. bronbestanden, documentatie per tool) maak je alleen als de README er anders te lang van wordt.
 
 Loop `references/lessen.md` na vóór je de eerste versie laat zien. Daar staan de correcties uit de eerste twee repo's.
 
-### 6. Figuren
+### 4. Figuren
 
 Een stroom van bron naar product teken je met de skill `stroomschema`: die maakt de project-skill `update-<figuur>` met YAML-bestand, tekenscript en screenshotcontrole. Leg de vakken en hun labels eerst voor en wacht op akkoord.
 
@@ -74,16 +66,16 @@ Een andere vorm (kaarten met het aanbod, een tijdlijn) schrijf je als eigen `gen
 
 Zet de alt-tekst die het script geeft bij het plaatje in de README. De README noemt de project-skill niet; hij is gereedschap voor wie de repo bijhoudt.
 
-### 7. Controleren
+### 5. Controleren
 
 - Alle links geven 200 (`curl -s -o /dev/null -w "%{http_code}" <url>`). Een link naar een presentatie die nog in een open PR van `clidev-presentaties` staat, meld je expliciet.
 - De checklist onder Verificatie is afgelopen.
 
-### 8. Draft-PR
+### 6. Pull request
 
-Maak de PR met `branch-pr`, als draft, met `Closes #<nr>` en een link "Bekijk op de branch" naar de README.
+Zet in de beschrijving een link naar de README op de branch. Een projectrepo is één leespagina; zo ziet de reviewer hem zoals hij straks op GitHub staat.
 
-### 9. Vervolg vastleggen
+### 7. Vervolg vastleggen
 
 Maak issues (met `write-issue`) voor wat buiten deze repo valt:
 
@@ -105,14 +97,13 @@ Maak issues (met `write-issue`) voor wat buiten deze repo valt:
 ## Important
 
 - Maak de repo pas aan na akkoord: `gh repo create` is publiek en direct zichtbaar in de organisatie.
-- Commit nooit `.claude/settings.json` of `.entire/` uit de projectrepo; die zijn lokaal.
 - Zet geen PDF's in de projectrepo. Presentaties staan in `cedanl/clidev-presentaties/exports/`.
 - Deze skill maakt geen productcode en geen docs-site. Daarvoor zijn `init-repo` en `docs-setup`.
 
 ## Gebundelde bestanden
 
-- `references/lessen.md`: lees bij stap 5 en vóór elke nieuwe ronde op README of figuur. Correcties uit de eerste twee projectrepo's, met reden.
+- `references/lessen.md`: lees bij stap 3 en vóór elke nieuwe ronde op README of figuur. Correcties uit de eerste twee projectrepo's, met reden.
 - `assets/skelet-spec.md`: kopieer bij stap 1 naar `docs/specs/`.
-- `assets/skelet-claude.md`: kopieer bij stap 5 als `CLAUDE.md`.
-- `assets/skelet-readme.md`: kopieer bij stap 5 als `README.md`.
-- `assets/skelet-richting.md`: kopieer bij stap 5 als `docs/richting.md`.
+- `assets/skelet-claude.md`: kopieer bij stap 3 als `CLAUDE.md`.
+- `assets/skelet-readme.md`: kopieer bij stap 3 als `README.md`.
+- `assets/skelet-richting.md`: kopieer bij stap 3 als `docs/richting.md`.
