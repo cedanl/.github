@@ -1,6 +1,6 @@
 {
   "name": "npuls-assets",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "files": [
     {
       "path": "ceda/teamfoto.png",
@@ -11,7 +11,7 @@
     {
       "path": "CHANGELOG.md",
       "type": "doc",
-      "sha256": "2414c2209738f8ce8717f2bfe21fe408514e3d67d618beb45a980c81ecb0c486",
+      "sha256": "18337e4eb588f39c1c4555561516420ee5c87693a6560e6fc12dcbd808fc4e2f",
       "description": "CHANGELOG.md"
     },
     {
@@ -551,7 +551,7 @@
     {
       "path": "VERSION",
       "type": "doc",
-      "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
+      "sha256": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
       "description": "VERSION"
     },
     {
@@ -683,7 +683,7 @@
     {
       "path": "web/npuls.css",
       "type": "css",
-      "sha256": "e6be6a2cb757fedf46cba0caba8cbeda20a258e4ca08f861f717ff697f545b96",
+      "sha256": "62d0bcbbb97de32dd8d553b2f4b7862ec40e99b21f51923bef6543130b3a76f4",
       "description": "CSS-variabelen, kleurcombinaties, typografie, logo en bogen"
     },
     {

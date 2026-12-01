@@ -143,7 +143,7 @@
     "_comment": "General Sans staat niet op Google Fonts; laad Plus Jakarta Sans als digitale vervanger. Cooper Light alleen via @font-face of als projectasset.",
     "google_fonts_import": "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');",
     "primary_stack": "'General Sans', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-    "secondary_stack": "'Cooper Light', 'Cooper Lt BT', Georgia, 'Times New Roman', serif"
+    "secondary_stack": "'Cooper Lt BT', 'Cooper Light BT', Georgia, 'Times New Roman', serif"
   },
   "neutrals": {
     "_comment": "Uitsluitend voor bodytekst, randen, subtiele scheidingslijnen en code-/tabelvlakken. Nooit als dominant achtergrondvlak — kleur blijft de persoonlijkheid van Npuls (zie colors.rules).",
@@ -208,7 +208,7 @@
     "--npuls-grijs-200": "#DCDCE0",
     "--npuls-grijs-600": "#5C5C66",
     "--npuls-font-primary": "'General Sans', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-    "--npuls-font-secondary": "'Cooper Light', 'Cooper Lt BT', Georgia, 'Times New Roman', serif",
+    "--npuls-font-secondary": "'Cooper Lt BT', 'Cooper Light BT', Georgia, 'Times New Roman', serif",
     "--npuls-space-xs": "4px",
     "--npuls-space-sm": "8px",
     "--npuls-space-md": "16px",

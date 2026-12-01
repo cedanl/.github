@@ -34,7 +34,7 @@ GRIJS = "#5C5C66"
 
 # GitHub laadt geen webfonts in een <img>; daar valt de tekst terug op Arial en Georgia.
 SANS = "'General Sans', 'Plus Jakarta Sans', Arial, Helvetica, sans-serif"
-SERIF = "'Cooper Light', 'Cooper Lt BT', Georgia, serif"
+SERIF = "'Cooper Lt BT', 'Cooper Light BT', Georgia, serif"
 
 PAYOFF = "Onderwijs bewegen."
 

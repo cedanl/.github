@@ -51,7 +51,7 @@ for (const vp of viewports) {
     const serif = await rendered('.lede') ?? await rendered('.pull');
     if (head !== null && !/General Sans/i.test(head)) report.errors.push(`koppen renderen in "${head}", niet in General Sans (npuls/ ontbreekt, of geen internet: npuls/web/npuls.css laadt General Sans via Fontshare)`);
     // Cooper Light zit niet in het assetpakket (licentie): alleen als hij lokaal geïnstalleerd is. Daarom waarschuwing.
-    if (serif !== null && !/Cooper/i.test(serif)) report.warnings.push(`.lede/.pull rendert in "${serif}", niet in Cooper Light (niet lokaal geïnstalleerd?)`);
+    if (serif !== null && (!/Cooper/i.test(serif) || /Black/i.test(serif))) report.warnings.push(`.lede/.pull rendert in "${serif}", niet in Cooper Light (niet lokaal geïnstalleerd?)`);
     await cdp.detach();
   }
 
