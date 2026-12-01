@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash Glob Grep
 compatibility: Requires node, python 3 en git. pptx-route ook python-pptx en PowerPoint (Windows) of LibreOffice. Npuls-assets via het versioned pakket van vormgever-npuls-huisstijl. playwright-chromium en pptxgenjs eenmalig via npm install in de renderers-map.
 metadata:
   ceda-id: ceda.cedapress
-  ceda-version: "0.3.1"
+  ceda-version: "0.5.0"
   ceda-type: workflow
   ceda-subtype: ""
   ceda-origin: own
@@ -56,6 +56,7 @@ deck *"Welk open-source model kan mijn LLM-wiki het beste onderhouden?"*, via cl
 | Deck in de **projectrepo**: `presentaties/YYMMDD_onderwerp/` | Deck staat bij het project; README-sectie "Presentaties" linkt |
 | Binaire exports (pdf, pptx, gebundelde html) niet in git → SharePoint | Repo blijft klein; exports zijn altijd opnieuw te maken |
 | Vaste CEDA-slides (Wie is CEDA, Wie zijn wij, Blijf in contact) zijn **optioneel**: de auteur kiest per deck met `vaste-slides: ja \| nee` in `bron.md`. Zijn ze er, dan als één blok vóór de afsluiter (Einddia) | Tekst van de slides ligt vast; de keuze niet. Past bij een extern publiek dat CEDA nog niet kent |
+| **Nieuw deck: vanaf slide 2 een referentiedeck volgen** (`references/referentiedeck.md`): B *CEDA ontwerpen* voor verhaal, visie en ontwerp; A *CEDA in 2027 prioriteren* voor werksessie, besluit en update. De titelslide volgt de bestaande instructies | Eén herkenbare CEDA-stijl: titels licht + vet, één illustratie per slide, scheiders per hoofdstuk. Bij bijwerken: stijl van het bestaande deck aanhouden |
 | Zakelijk, geen opvulling; elke bewering en elk cijfer tegen de bron getoetst vóór export | Geen LLM-fluff (sectiescheiders zonder inhoud, wervende ledes); tekst volgens `npuls-schrijfwijzer` |
 | Niet "klaar" melden zonder check, qa/render en alle screenshots bekeken | Overloop, botsingen en lege vlakken zie je niet in de broncode |
 
@@ -94,8 +95,15 @@ Niets gevonden of twijfel → vraag de gebruiker waar het deck moet komen. Maak 
 
 ### 3. Slideplan laten bevestigen
 
-Maak een **slideplan als tabel**: nr · patroon · label · titel met accentdeel · kerninhoud (ontwerpregels:
-`ontwerper-powerpoint` of `ontwerper-slides-html`). Vraag **één keer** of het klopt; verwerk de reactie. Zei de
+Bij een **nieuw** deck: kies met het doel uit de intake het referentiedeck in `references/referentiedeck.md`
+(B *CEDA ontwerpen* bij informeren/overtuigen met een verhaal; A *CEDA in 2027 prioriteren* bij workshop, besluit
+of update) en bekijk het: B via `references/referentiedeck-ceda-ontwerpen.jpg`, A via het `gh api`-commando daar.
+Slide 1 is de titelslide volgens de bestaande instructies; vanaf slide 2 volgt het plan de opbouw en patronen van
+de gekozen referentie (B: roze scheiders en illustratietegel + tekst, inzicht- en HKW-slides; A: agenda, gekleurde
+scheiders, kaarten, kerncijfers, werkvormen).
+
+Maak een **slideplan als tabel**: nr · patroon (referentiepatroon, bijv. `ref-b-tegel`, `ref-a-agenda`) · label · titel met
+accentdeel · kerninhoud. Noem boven de tabel welke referentie je volgt (ontwerpregels: `ontwerper-powerpoint` of `ontwerper-slides-html`). Vraag **één keer** of het klopt; verwerk de reactie. Zei de
 gebruiker "doe maar", of is er niemand: ga door. Het bevestigde slideplan schrijf je in stap 4 in `bron.md`.
 
 Verzin geen cijfers, namen of citaten: ontbreekt een cijfer, vraag ernaar of laat het kerncijfer-patroon weg.
@@ -123,15 +131,16 @@ env `NPULS_ASSETS_DIR`. Niet in het pakket: fonts (licentie; web via CDN in `npu
 `NPULS_FONTS_DIR` naar de communicatiekit) en Voor de CEDA-teamfoto: env `CEDA_TEAMFOTO`, anders `ceda/teamfoto.png` in het pakket, anders `img/team-groep.png` in de deckmap.
 
 **HTML** — componenten en slide-varianten: `references/html-componenten.md`; assets en illustraties:
-`references/html-assets.md`.
+`references/html-assets.md`; opbouw en patronen vanaf slide 2: `references/referentiedeck.md` (inclusief hoe je
+klassen die alleen in de referentiedecks staan als apart `<style>`/`<script>`-blok toevoegt).
 
 ```bash
 node <cp>/renderers/html/prepare.mjs presentaties/YYMMDD_onderwerp   # npuls-link, .gitignore, frame + bron-hash
 ```
 
 Vul `YYMMDD_onderwerp.html` uit de bron: `{{…}}`-placeholders, inhoudsslides op `<!-- INHOUD -->`, notes als
-HTML-commentaar boven de `<section>`, `::: html`-blokken als animatie/interactie. Raak `<style>` en `<script>`
-niet aan. Bron later gewijzigd → HTML bijwerken, daarna `check.mjs … --stempel`.
+HTML-commentaar boven de `<section>`, `::: html`-blokken als animatie/interactie. Raak de `<style>` en `<script>`
+van het frame niet aan; extra's uit het referentiedeck komen in een apart blok `data-bron="referentiedeck"`. Bron later gewijzigd → HTML bijwerken, daarna `check.mjs … --stempel`.
 
 **pptx** — slidetypes en velden: `references/pptx-slidetypes.md`. Start van
 `<cp>/renderers/pptx/voorbeeld.deck.mjs` → `YYMMDD_onderwerp.deck.mjs` in de deckmap, met `bron:` =
@@ -181,6 +190,8 @@ Npuls-fonts zien Calibri; stuur de PDF mee.
 
 - `assets.lock` — enige plek met de versie van het Npuls-assetpakket
 - `references/bronformaat.md` — lees altijd vóór je `bron.md` schrijft
+- `references/referentiedeck.md` — lees bij elk nieuw deck vóór het slideplan: welke referentie (A of B), patronen vanaf slide 2 en vertaling naar het frame
+- `references/referentiedeck-ceda-ontwerpen.jpg` — overzicht van de kernslides van referentie B (bekijken met Read)
 - `references/html-componenten.md`, `references/html-assets.md` — lees bij de HTML-route
 - `references/pptx-slidetypes.md` — lees bij de pptx-route
 - `scripts/parse_bron.py` — draaien: valideren, splitsen per vorm, hash; test: `python -m unittest <cp>/scripts/test_parse_bron.py`
