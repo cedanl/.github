@@ -1,27 +1,85 @@
 # Referentiedecks (cedapress)
 
-Elk **nieuw** deck volgt vanaf slide 2 een van de twee referentiedecks hieronder. De **titelslide valt hierbuiten**:
+Elk **nieuw** deck volgt vanaf slide 2 een van de drie referentiedecks hieronder. De **titelslide valt hierbuiten**:
 die volgt de bestaande instructies (frame, `s-roze lay-titel`, `presentaties.md`). Een bestaand deck bijwerken =
 de stijl van dat deck aanhouden.
 
 | Doel van het deck (intake) | Referentie | Karakter |
 |---|---|---|
+| CEDA, een project of tool presenteren aan een breed of extern publiek; keynote, evenement, Npuls-dag, kort (± 15 min) | **C — CEDA-keynote** | Helder en licht: witte slides, kaarten met gekleurde bovenrand, conclusieband onderaan, verzadigde stap-scheiders |
 | Informeren met een verhaal, visie, ontwerp of concept; overtuigen | **B — CEDA ontwerpen** | Rustig en redactioneel: veel wit, één illustratie per slide, lopende tekst, grote scheiders |
 | Workshop/meedoen, besluit vragen, update/voortgang, data en planning | **A — CEDA in 2027 prioriteren** | Dicht en geordend: kaarten, tabellen, kerncijfers, werkvormen met timer |
 
-Twijfel of een gemengd deck: B voor de verhaallijn en de scheiders, A-patronen voor de slides met cijfers,
-overzichten of werkvormen. Noem in het slideplan welke referentie je volgt.
+Twijfel of een gemengd deck: kies één referentie voor de opbouw, scheiders en typografie, en leen alleen losse
+patronen uit een andere (bijv. een A-werkvorm of C-keten in een B-deck). Noem in het slideplan welke referentie je
+volgt.
 
-**Gedeelde regels (A en B):**
-- **Titels in twee gewichten:** de aanloop licht, het kernwoord vet (`Een **speculatief ontwerp**`,
-  `Speculatief ontwerp voor **morgen**`). In HTML: `<h1><span class="licht">Een</span> speculatief ontwerp</h1>`.
-  Op inhoudsslides van A mag het kernwoord ook als `.hl` (accentkleur).
-- **Eén boodschap per slide**; een hoofdstuk opent met een eigen scheider.
-- **Illustraties alleen uit het assetpakket** (`npuls/illustraties/`), één per slide, nooit als achtergrond.
+**Gedeelde regels (A, B en C):**
+- **Eén boodschap per slide**; elk hoofdstuk opent met een eigen scheider (A: gekleurd met illustratie, B: lichtroze
+  met alleen een titel, C: verzadigd met `STAP n`).
+- **Bogen rechtsonder** (`<div class="deco bogen"></div>`) op witte en lichte inhoudsslides (B, C), oranje op wit,
+  zwart op geel/oranje, wit op blauw. Navigatie blijft linksonder.
+- **Nadruk op één manier per deck:** A kleurt het kernwoord (`.hl`), B maakt het vet in een lichte titel, C maakt
+  sleutelwoorden in de tekst blauw-vet en in de conclusieband geel-vet. Niet mengen.
+- **Illustraties alleen uit het assetpakket** (`npuls/illustraties/`), één per slide, nooit als achtergrond. Foto's
+  (team, sessies) mogen in C, in een afgeronde kader.
+- **Bewering in de slide:** staat de titel als onderwerp (B, C), dan draagt de subregel, de kop van de tekst of de
+  conclusieband de bewering. Een slide zonder bewering is opvulling.
 - **Sprekersnotities** boven elke `<section>`: `<!-- ========== N. NAAM ========== Notities: … -->`, met achtergrond,
   bronnen en wat afgeleid is.
 - **Afsluiter** volgens de bestaande instructies (Einddia, CC BY-SA). B laat zien dat de licentieregel de
-  referentietitel van het deck noemt: "Maak bij gebruik … vermelding van: <reeks>: <deck>. Utrecht: Npuls."
+  referentietitel van het deck noemt: "Maak bij gebruik … vermelding van: <reeks>: <deck>. Utrecht: Npuls." C zet er
+  een "Tot slot · Vragen?"-slide vóór.
+
+---
+
+## C — CEDA-keynote (presentatie over CEDA of een product, breed publiek)
+
+*CEDA — Eén keten, van ruwe data tot AI-toepassing*, Corneel den Hartogh (en Edwin Lieftink), twee versies:
+Npuls-dag 24 juni 2026 (17 slides) en 8 september 2026 (14 slides). Gemaakt in Slidev (clidev).
+
+- Pdf's: `exports/20260624_CEDA_Npuls_dag.pdf` en `exports/20260908_CEDA.pdf` in `cedanl/clidev-presentaties`
+- Bron (markdown met `np-*`-klassen): `260624_ceda.md` en `260908_ceda.md`, CSS in `style.css`, zelfde repo:
+
+```bash
+gh api repos/cedanl/clidev-presentaties/contents/260908_ceda.md -H "Accept: application/vnd.github.raw"
+```
+
+Overzicht van de kernslides: `references/referentiedeck-ceda-keynote.jpg` (N = Npuls-dag, S = september;
+nummer = slide). **Bekijk dat beeld met Read vóór het slideplan.**
+
+### Patronen (slide 2 en verder)
+
+| Slide(s) | Patroon | Hoe |
+|---|---|---|
+| N2 | **Wie zijn wij** (`ref-c-wij`) | Groepsfoto links in een afgeronde kader; rechts de sprekers met een gekleurde initiaal-cirkel (blauw, oranje), naam blauw-vet, rol grijs; onder de namen een conclusieband met de missie in één zin |
+| N3 | **Portretten** (`ref-c-portretten`) | Kop + subregel, daaronder 2 rijen vierkante, afgeronde portretfoto's, gecentreerd. Geen namen op de slide (in notes) |
+| N5 / S2 | **Citaat + tegenstelling** (`ref-c-citaat`) | Gecentreerde kicker (`WAAROM DIT ERTOE DOET`), het citaat in Cooper (secundaire font), blauw, groot; daaronder twee kaarten naast elkaar: de ongewenste route (oranje bovenrand) tegenover de gewenste (groene bovenrand), elk kop + één zin |
+| N6 / S3 | **Probleem + antwoord** (`ref-c-antwoord`) | Links 3 bullets (blauwe vierkante bullets, sleutelwoorden blauw-vet), rechts een kaart "Ons antwoord" met kop en 1–2 zinnen; onderaan de conclusieband |
+| N7 / S4 | **Keten** (`ref-c-keten`) | 3 kleine stapkaarten (blauw, oranje, groen bovenrand; naam in de kleur, één regel uitleg grijs) met pijlen ertussen; eronder een volle-breedte regel met groen vinkje voor wat dwars door de keten loopt ("Werkwijze & tools") |
+| N8, N10, N12 / S5, S7 | **Stap-scheider** (`ref-c-stap`) | Verzadigd (`s-geel` stap 1, `s-oranje` stap 2, `s-blauw` stap 3), alles gecentreerd: kicker `STAP n`, grote titel, één subregel. Volgorde en kleur volgen de keten. Bogen in contrast |
+| N9, N11 / S6, S8, S13 | **Kaarten met pil** (`ref-c-kaarten`) | Kop + grijze subregel, daaronder 2–3 witte kaarten met een gekleurde bovenrand (4px) en een pil in dezelfde kleur (`Snel`, `Studentprognose`, `Demo straks`), kop, 1–2 zinnen; namen van partners blauw-vet. Onderaan de conclusieband |
+| S12 | **Genummerde kaarten** (`ref-c-genummerd`) | Als `ref-c-kaarten`, maar met een gekleurd nummerrondje (1, 2) in plaats van een pil; voor "volgende stappen" |
+| S9 | **Live demo** (`ref-c-demo`) | Gecentreerd: kicker `LIVE`, titel "Demo: …", subregel, één illustratie in het midden (`gesprek` of vergelijkbaar). Geen bogen nodig bij een grote illustratie |
+| S11 | **Fotocollage** (`ref-c-collage`) | 4–6 foto's van sessies in een raster binnen een lichtroze, afgeronde kader; onderaan de conclusieband |
+| S14 | **Tot slot** (`ref-c-slot`) | Gecentreerd: kicker `TOT SLOT`, "Vragen?", subregel met waar je de sprekers vindt, illustratie (`team-rond-idee`) |
+
+### Stijlregels C
+
+- **Opbouw:** wie zijn wij → waarom (citaat) → probleem + antwoord → keten in stappen → per stap een scheider en
+  1–2 kaartenslides → werkwijze → wat instellingen al doen → volgende stap → wij staan niet alleen → tot slot.
+- **Inhoudsslides wit,** links uitgelijnd: titel in oranje (kort onderwerp: "Het dataprobleem", "1CijferHO Tool"),
+  direct eronder een grijze subregel van één zin met de bewering. Geen kicker-pil op inhoudsslides; een kicker alleen
+  op gecentreerde slides (citaat, demo, slot, stap).
+- **Kaarten:** wit, dunne grijze rand, afgerond, gekleurde bovenrand (blauw, oranje, groen afwisselend), kop in
+  donkerblauw, tekst grijs en klein. 2 of 3 naast elkaar, nooit 4+.
+- **Conclusieband:** op bijna elke inhoudsslide onderaan een afgeronde band over de breedte met een verloop van blauw
+  naar oranje, witte tekst, gecentreerd, één zin, het kernwoord geel-vet. Dat is de "dus" van de slide.
+- **Sleutelwoorden** in lopende tekst en bullets blauw-vet; bullets zijn kleine blauwe vierkantjes. Hooguit 3 per
+  alinea.
+- **Weinig tekst:** ± 30–50 woorden per slide buiten de band; een kaart heeft 1–2 zinnen.
+- **Herbruikbaar:** C is een vaste verhaallijn over CEDA. Voor een nieuw publiek pas je slides aan of laat je ze weg
+  (N2–N4 alleen bij een publiek dat het team niet kent), maar je houdt de volgorde.
 
 ---
 
@@ -47,6 +105,8 @@ Alleen als pdf (niet online). Overzicht van de kernslides: `references/referenti
 
 ### Stijlregels B
 
+- **Titels in twee gewichten:** de aanloop licht, het kernwoord vet (`Een **speculatief ontwerp**`,
+  `Speculatief ontwerp voor **morgen**`). In HTML: `<h1><span class="licht">Een</span> speculatief ontwerp</h1>`.
 - **Ritme:** scheider (`s-lroze`) → 1–4 tegel- of canvasslides op wit → volgende scheider. Achtergronden zijn bijna
   alleen wit en lichtroze; kleur zit in de tegels en canvassen (vooral groen, accenten oranje, blauw, geel).
 - **Lucht:** ruime marges, tekst in één kolom van maximaal ± 45 tekens breed, geen kaartenrasters, geen icoontjes.
@@ -98,7 +158,8 @@ gh api repos/cedanl/clidev-presentaties/contents/261118_ceda_2027_prioriteren.ht
 
 ## Vertalen naar het cedapress-frame
 
-Neem de **opbouw en patronen** over, niet de bestanden. A is gebouwd op het oudere clanna-frame, B in PowerPoint.
+Neem de **opbouw en patronen** over, niet de bestanden. A is gebouwd op het oudere clanna-frame, B in PowerPoint,
+C in Slidev met `np-*`-klassen.
 
 | Referentie | In cedapress |
 |---|---|
@@ -107,12 +168,17 @@ Neem de **opbouw en patronen** over, niet de bestanden. A is gebouwd op het oude
 | Hex-kleuren (bijv. `#C9A800` in A) | `var(--npuls-*)` / `var(--licht-*)`; `check.mjs` faalt op hex |
 | Klassen die het frame al heeft (`card`, `grid g2–g4`, `ico`, `kicker`, `hl`, `lede`, `split`, `bars`, `chip`, `chart-foot`, `minirow`, `illu`, `deco bogen`, `lay-sectie`) | Gebruik die van het frame |
 | Alleen in A: `agenda`, `items`, `tag`, `y27`, `footnote`, `g5`, `timer`, `fill-row`, `field`, `savebtn`, `savebar` | Kopieer de CSS (en voor timer, velden en download het script) uit A naar een **apart** blok `<style data-bron="referentiedeck">` / `<script data-bron="referentiedeck">` ná de frameblokken |
-| Nodig voor B: `licht` (titelgewicht 400), `ref-tegel` (vierkante afgeronde tegel met illustratie), `ref-canvas` (volle groene canvas over de breedte, witte tekst), `ref-wwwm` (Wie/Wil/Want/Maar-rijen met label) | Schrijf ze in hetzelfde aparte blok `<style data-bron="referentiedeck">`, alleen met `var(--npuls-*)` |
+| C: `np-card accent-*`, `np-badge`, `np-grid-2/3` | `card` met een bovenrand in de kleur (`ref-rand-blauw/oranje/groen`) en een pil-label `ref-pil` (klein, afgerond, achtergrond in dezelfde kleur, witte tekst); `grid g2/g3` |
+| C: `np-bottomline` | `ref-band`: afgeronde band, `linear-gradient(135deg, var(--npuls-blauw), var(--npuls-oranje))`, witte tekst, `strong` in `var(--npuls-geel)` |
+| C: `np-pipeline`, `np-step`, `np-arrow` | Het frame heeft `steps`; anders `ref-keten` met drie kleine kaarten en een pijl-icoon (`fa-arrow-right`) ertussen |
+| C: `eyebrow`, citaat in Cooper | `kicker` zonder pil (`ref-eyebrow`: hoofdletters, spatiëring, oranje) en `quote` uit `lay-quote` |
+| C: `np-bg` met `Slide1.PNG` | Niet overnemen: de titelslide komt uit het frame |
+| Nodig voor B: `licht` (titelgewicht 400), `ref-tegel` (vierkante afgeronde tegel met illustratie), `ref-canvas` (volle groene canvas over de breedte, witte tekst), `ref-wwwm` (Wie/Wil/Want/Maar-rijen met label) | Schrijf ze (en de `ref-*`-klassen voor C) in hetzelfde aparte blok `<style data-bron="referentiedeck">`, alleen met `var(--npuls-*)` |
 
 De bestaande `<style>` en `<script>` van het frame blijven onaangeroerd.
 
-Noteer per slide het referentiepatroon (bijv. `ref-b-tegel`, `ref-a-agenda`) in de patroonkolom van het slideplan
+Noteer per slide het referentiepatroon (bijv. `ref-c-kaarten`, `ref-b-tegel`, `ref-a-agenda`) in de patroonkolom van het slideplan
 en in de `Notes:` van `bron.md`. De sleutel `type` in `bron.md` blijft het echte HTML-component of pptx-slidetype
 (`bronformaat.md`). Bij de **pptx-route** neem je dezelfde opbouw over met de dichtstbijzijnde slidetypes uit
-`pptx-slidetypes.md` (B: sectiescheider, afbeelding + tekst; A: agenda, kaarten, kerncijfer); interactie (timer,
+`pptx-slidetypes.md` (C: sectiescheider, kaarten, citaat; B: sectiescheider, afbeelding + tekst; A: agenda, kaarten, kerncijfer); interactie (timer,
 invulvelden) valt daar weg.
