@@ -62,6 +62,16 @@ nav:
     - Overzicht: guides/index.md
     - Azure AI-modellen: guides/azure-ai.md
     - Entire CLI: guides/entire-cli.md
+    - CEDA-wiki:
+      - guides/ceda-wiki/index.md
+      - Aan de slag: guides/ceda-wiki/aan-de-slag.md
+      - Iets in de wiki zetten: guides/ceda-wiki/iets-in-de-wiki-zetten.md
+      - Hoe het werkt: guides/ceda-wiki/hoe-het-werkt.md
+      - Wat je tegen Claude zegt: guides/ceda-wiki/wat-zeg-je-tegen-claude.md
+      - Per situatie: guides/ceda-wiki/per-situatie.md
+      - De metrolijn in het kort: guides/ceda-wiki/metrolijn.md
+      - Skills en mappen: guides/ceda-wiki/skills-en-mappen.md
+      - Als het niet gaat zoals verwacht: guides/ceda-wiki/problemen.md
 
 extra:
   generator: false
