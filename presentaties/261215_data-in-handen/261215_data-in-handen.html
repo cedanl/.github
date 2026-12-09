@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wie heeft jouw data in handen?</title>
-<meta name="cedapress-bron" content="sha256:16985f1dd6a0b900">
+<meta name="cedapress-bron" content="sha256:5488dff1b4e8dd81">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -594,6 +594,26 @@ table.ref-prod{font-size:clamp(14px,1.35vw,26px)}
 table.ref-prod td{padding:.55em .7em;line-height:1.3}
 .ref-voet{margin-top:clamp(12px,2vh,24px);font-size:clamp(13px,1.1vw,18px);opacity:.75}
 table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
+/* v2: ruwe data, schermafbeeldingen en QR-codes */
+.ref-code{margin:0;background:var(--licht-blauw);border-radius:14px;padding:clamp(10px,1.2vw,20px) clamp(12px,1.4vw,24px);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11px,1.05vw,20px);line-height:1.6;white-space:pre;overflow:hidden;color:var(--npuls-zwart)}
+.ref-code b{color:var(--npuls-blauw)}
+.ref-cap{font-size:clamp(11px,.95vw,16px);opacity:.7;margin-top:.5em;line-height:1.35}
+.ref-shot{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.08);background:var(--npuls-wit)}
+.ref-shot.pve{max-height:min(58vh,600px);width:auto;max-width:100%;margin:0 auto}
+.ref-duo{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(10px,1.2vw,20px);align-items:start}
+.ref-prodkol{display:flex;flex-direction:column;gap:clamp(12px,2vh,24px)}
+.ref-link{display:flex;align-items:center;gap:clamp(12px,1.2vw,20px);background:var(--npuls-wit);border-radius:16px;padding:clamp(8px,.9vw,14px)}
+.ref-link img{width:clamp(76px,8vw,140px);height:auto;flex:none}
+.ref-link span{font-size:clamp(12px,1.05vw,18px);font-weight:600;line-height:1.35;word-break:break-word}
+.ref-link small{display:block;font-weight:400;opacity:.7}
+.ref-voet.qr{display:flex;align-items:center;gap:1.2em;opacity:1}
+.ref-voet.qr img{width:clamp(96px,8.5vw,160px);height:auto;border-radius:8px}
+.split.ref-5050{grid-template-columns:1fr 1fr}
+.ref-tl .tl-rij{height:clamp(50px,8vh,92px)}
+.ref-tl .tl-rij>b{font-size:clamp(14px,1.35vw,24px)}
+.ref-tl .tl-as span{font-size:clamp(11px,1vw,16px)}
+.ref-tl .tl-balk{font-size:clamp(11px,1vw,17px)}
+.split.ref-4060{grid-template-columns:.8fr 1.2fr}
 </style>
 </head>
 <body>
@@ -627,18 +647,18 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
 <section class="slide s-lgeel">
   <div class="slide-head">
     <span class="kicker">Doel en agenda · 40 min</span>
-    <h2>Vandaag: <span class="hl">één keten, vijf kaarten</span></h2>
-    <p class="sub">Uitkomst: per tafel een ingevulde ketenkaart, en zicht op welke CEDA-bouwsteen helpt waar de keten kwetsbaar is.</p>
+    <h2>Vandaag: één keten, <span class="hl">één kaart per tafel</span></h2>
+    <p class="sub">Uitkomst: per tafel een ingevulde ketenkaart met de drie kwetsbaarste plekken, en zicht op welke CEDA-bouwsteen daar helpt.</p>
   </div>
   <div class="body">
     <table class="agenda">
       <thead><tr><th style="width:10%">Tijd</th><th>Onderdeel</th><th style="width:22%">Werkvorm</th><th style="width:9%">Duur</th></tr></thead>
       <tbody>
-        <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 0–5</td><td><strong>CEDA</strong> en de DUO-bestanden</td><td>plenair</td><td>5 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 5–10</td><td><strong>De keten</strong> van RO tot dashboard, en het canvas</td><td>plenair</td><td>5 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 0–6</td><td><strong>CEDA</strong> en de DUO-bestanden</td><td>plenair</td><td>6 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 6–10</td><td><strong>De keten</strong> van RO tot dashboard, en het canvas</td><td>plenair</td><td>4 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 10–25</td><td><strong>Canvas invullen</strong></td><td>tafelgroepen van 5</td><td>15 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 25–35</td><td><strong>CEDA-producten</strong> in de keten</td><td>plenair</td><td>10 min</td></tr>
-        <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 35–40</td><td><strong>Afsluiten</strong></td><td>plenair</td><td>5 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 25–36</td><td><strong>CEDA-producten</strong> in de keten</td><td>plenair</td><td>11 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-geel)"></i>&nbsp; 36–40</td><td><strong>Afsluiten</strong></td><td>plenair</td><td>4 min</td></tr>
       </tbody>
     </table>
   </div>
@@ -651,7 +671,7 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
 <section class="slide s-lblauw" data-deel="CEDA">
   <div class="deco bogen"></div>
   <div class="slide-head">
-    <span class="kicker">CEDA · 5 min</span>
+    <span class="kicker">CEDA · 6 min</span>
     <h2>CEDA maakt de DUO-bestanden <span class="hl">bruikbaar</span></h2>
   </div>
   <div class="body">
@@ -663,9 +683,13 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
   </div>
 </section>
 
-<!-- ========== 4. HET PROBLEEM ==========
-  Notities: bron: README en docs/duo-bestanden.md. Daarom is de keten in het mbo langer dan in hbo/wo: eerst RO's
-  opvragen, bewaren en stapelen.
+<!-- ========== 4. HET PROBLEEM: ZO ZIET HET ERUIT ==========
+  Notities: bron RO-regels: data/01-raw/demo/h15/RO_27DV_20240731_20260324.csv in mbo-bekostiging-bestanden (verzonnen
+  data; BSN1 is geen echt nummer). Opbouw van het RO (VLP, PER, ISG, ISP, BPV, DIP, sluitrecord SLR): bijlage A.2 van de
+  presentatie "MBO en HO: wat is er mogelijk met de bekostigingsbestanden?". Pagina uit het PvE:
+  bestandsbeschrijving_beknopt.pdf in mbo-bekostiging-bestanden (uittreksel van PvE mbo-instellingen versie 4.9).
+  "19 versies sinds 2019": docs/richting.md in sectorale-informatievoorziening, geteld bij versie 4.8.3. Vertel: dit is wat
+  een instelling van DUO krijgt. Een tool of een collega moet het eerst leren lezen.
 -->
 <section class="slide s-wit" data-deel="CEDA">
   <div class="slide-head">
@@ -673,18 +697,54 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
     <h2>Gemaakt voor DUO, <span class="hl">niet voor analyse</span></h2>
   </div>
   <div class="body">
-    <div class="split">
-      <ul class="ticks">
-        <li><i class="fa-solid fa-circle"></i><span>Elke instelling leert de bestanden apart lezen, met eigen definities.</span></li>
-        <li><i class="fa-solid fa-circle"></i><span>Het mbo heeft geen studentenbestand zoals 1cijferHO in hbo en wo.</span></li>
-        <li><i class="fa-solid fa-circle"></i><span>Eén registratieoverzicht beslaat maximaal 2 jaar; studiesucces vraagt er 3 (6 jaar).</span></li>
-      </ul>
-      <img class="illu" src="npuls/illustraties/administratie.svg" alt="">
+    <div class="split ref-4060" style="grid-template-columns:1.5fr 1fr">
+      <div>
+        <pre class="ref-code"><b>VLP</b>|27DV|2024-07-31|2026-03-24|2026-03-25
+<b>PER</b>|BSN1||1987-11-23|V
+<b>ISG</b>|BSN1||C3|2023-01-30|2025-01-29|2025-01-16|08
+<b>ISP</b>|BSN1||C3|2023-01-30|25655|BBL||J||100A501|101X591||
+<b>BPV</b>|BSN1||C3|C1|2023-01-07|2023-02-01|2025-01-29|…
+<b>DIP</b>|BSN1||8286771|25655|2025-01-16||J|C3|100A501</pre>
+        <p class="ref-cap">Regels uit een registratieoverzicht (nepdata)</p>
+        <ul class="ticks" style="margin-top:clamp(12px,2vh,24px)">
+          <li><i class="fa-solid fa-circle"></i><span>Elke regel is een record: persoon, inschrijving, stage, diploma. Codes staan er zonder uitleg.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>De uitleg staat in het PvE van DUO: een pdf die vaak verandert.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>Elke instelling leert dit apart lezen, met eigen definities.</span></li>
+        </ul>
+      </div>
+      <div>
+        <img class="ref-shot pve" src="img/pve-ro-pagina.jpg" alt="Pagina 188 uit het PvE mbo-instellingen: tabel met velden van het registratieoverzicht">
+        <p class="ref-cap" style="text-align:center">PvE mbo-instellingen: 229 pagina's, 19 versies sinds 2019</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========== 5. SCHEIDER DEEL 1 ==========
+<!-- ========== 5. HET PROBLEEM: TE KORT ==========
+  Notities: bron: docs/duo-bestanden.md (RO: selectieperiode van maximaal 2 jaar) en README staat-van-onderwijsinstelling-mbo
+  en src/staat_mbo/definities.py. Diplomaresultaat: verlaters met een diploma op niveau 2, 3 of 4 uit het jaartijdvak of de
+  vijf jaar ervoor. Startersresultaat: een student is nieuw als hij op geen van de zes voorgaande 1 oktobers ingeschreven
+  was. Het driejaarscijfer telt drie jaartijdvakken op. Met minder dan zes jaar historie meldt Staat MBO dat
+  diplomaresultaat en startersresultaat onvolledig zijn; de README raadt 5 RO's aan (ongeveer 10 jaar). Noem op de slide
+  geen vast aantal RO's: hoeveel je nodig hebt hangt af van welk cijfer en welk jaar. De tijdlijn is een illustratie, geen schaal.
+-->
+<section class="slide s-lblauw" data-deel="CEDA">
+  <div class="slide-head">
+    <span class="kicker">Het probleem</span>
+    <h2>Eén registratieoverzicht is <span class="hl">te kort</span> voor studiesucces</h2>
+  </div>
+  <div class="body">
+    <div class="tijdlijn ref-tl" style="--n:6">
+      <div class="tl-as"><span></span><div><span>eerder</span><span></span><span></span><span></span><span></span><span style="text-align:right">nu</span></div></div>
+      <div class="tl-rij"><b>Eén RO<small>maximaal 2 jaar</small></b><div class="tl-baan"><i class="tl-balk" style="--van:4;--tot:6">RO</i></div></div>
+      <div class="tl-rij"><b>Studiesucces<small>kijkt jaren terug</small></b><div class="tl-baan"><i class="tl-balk licht" style="--van:0;--tot:6">diploma's en eerdere inschrijvingen</i></div></div>
+      <div class="tl-rij"><b>Dus stapelen<small>RO's achter elkaar</small></b><div class="tl-baan"><i class="tl-balk verwacht" style="--van:0;--tot:1.95">RO</i><i class="tl-balk verwacht" style="--van:2.05;--tot:3.95">RO</i><i class="tl-balk" style="--van:4.05;--tot:6">RO</i></div></div>
+    </div>
+    <div class="notitie" style="margin-top:clamp(18px,3vh,36px)"><p><strong>Waarom:</strong> de Regeling studiesucces mbo telt diploma's tot vijf jaar terug en kijkt of een student eerder al ingeschreven was. Het mbo heeft geen 1cijferHO met de hele historie: iemand moet de RO's opvragen, bewaren en stapelen.</p></div>
+  </div>
+</section>
+
+<!-- ========== 6. SCHEIDER DEEL 1 ==========
   Notities: patroon ref-a-scheider. Iedere tafel vult dezelfde keten in, voor de eigen instelling; zo zijn de kaarten te vergelijken.
 -->
 <section class="slide s-groen" data-deel="Keten">
@@ -700,25 +760,26 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
   </div>
 </section>
 
-<!-- ========== 6. ZES SCHAKELS ==========
-  Notities: bron: README (informatiestroom mbo: RO en TBG-i via inschrijvingshistorie, decoderen, controleren, RO's stapelen,
-  naar Staat van de Onderwijsinstelling MBO) en docs/duo-bestanden.md (RO via Mijn DUO, klaar de volgende werkdag; TBG-i
-  drie weken beschikbaar). Indicatoren uit de Regeling studiesucces mbo. "Gebruik: opleiding en bestuur" is afgeleid.
+<!-- ========== 7. ZES SCHAKELS ==========
+  Notities: bron: README sectorale-informatievoorziening (informatiestroom mbo: RO en TBG-i via inschrijvingshistorie,
+  decoderen, controleren, RO's stapelen, naar Staat van de Onderwijsinstelling MBO) en docs/duo-bestanden.md (RO via Mijn
+  DUO, klaar de volgende werkdag; TBG-i drie weken beschikbaar). De drie indicatoren komen uit de Regeling studiesucces mbo
+  (README staat-van-onderwijsinstelling-mbo). "Gebruik: opleiding en bestuur" is afgeleid.
 -->
 <section class="slide s-wit" data-deel="Keten">
   <div class="slide-head">
-    <span class="kicker">Keten · 5 min</span>
+    <span class="kicker">Keten · 4 min</span>
     <h2>Zes schakels <span class="hl">van RO tot dashboard</span></h2>
   </div>
   <div class="body">
     <div class="chain">
       <div class="node lblauw"><b>Bron</b><span>RO en TBG-i uit Mijn DUO</span></div>
       <div class="hop"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="node lgeel"><b>Opslag</b><span>3 RO's = 6 jaar</span></div>
+      <div class="node lgeel"><b>Opslag</b><span>Meerdere RO's, jaren terug</span></div>
       <div class="hop"><i class="fa-solid fa-arrow-right"></i></div>
       <div class="node lgroen"><b>Bewerking</b><span>Inlezen, decoderen, controleren, stapelen</span></div>
       <div class="hop"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="node lblauw"><b>Analyse</b><span>Diploma- en startersresultaat</span></div>
+      <div class="node lblauw"><b>Analyse</b><span>Jaar-, diploma- en startersresultaat</span></div>
       <div class="hop"><i class="fa-solid fa-arrow-right"></i></div>
       <div class="node lgeel"><b>Presentatie</b><span>Dashboard</span></div>
       <div class="hop"><i class="fa-solid fa-arrow-right"></i></div>
@@ -728,35 +789,37 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
   </div>
 </section>
 
-<!-- ========== 7. HET CANVAS ==========
-  Notities: canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). De drie soorten afhankelijkheid komen
-  uit de leerdoelen. Geen stickers: de impact bij uitval laat zien waar de keten kwetsbaar is.
+<!-- ========== 8. HET CANVAS ==========
+  Notities: canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). Per vakje: wie, en welk gevolg bij uitval
+  (stil, blind, vast, of geen). De gevolgen vervangen de inschatting in dagen: wat uitval kost hangt niet af van de tijd,
+  maar van wat er misgaat. Eén persoon geeft vaak stil of blind, een leverancier blind of vast, een gesloten formaat of
+  tool vast.
 -->
 <section class="slide s-lgroen" data-deel="Keten">
   <div class="slide-head">
     <span class="kicker">Het canvas</span>
-    <h2>Per schakel: wie heeft <span class="hl">data en kennis</span>?</h2>
+    <h2>Wie heeft het in handen, en <span class="hl">wat als die wegvalt</span>?</h2>
   </div>
   <div class="body">
-    <div class="split">
+    <div class="split ref-5050">
       <div class="steps">
-        <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span><div><div class="step-t">Wie beheert het?</div><p>Per schakel voor data en kennis.</p></div></div>
-        <div class="step"><span class="num" style="background:var(--npuls-oranje)">2</span><div><div class="step-t">Wat kost uitval?</div><p>Een dag, een week of een maand.</p></div></div>
+        <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span><div><div class="step-t">Wie beheert het?</div><p>Een team, een leverancier of één persoon. Voor data en voor kennis.</p></div></div>
+        <div class="step"><span class="num" style="background:var(--npuls-oranje)">2</span><div><div class="step-t">Wat gebeurt er als die wegvalt?</div><p>Schrijf het gevolg erbij.</p></div></div>
       </div>
       <div class="card">
         <div class="ico oranje"><i class="fa-solid fa-link-slash"></i></div>
-        <h3>Drie manieren om vast te zitten</h3>
+        <h3>Drie gevolgen</h3>
         <ul class="lijst">
-          <li>Een leverancier</li>
-          <li>Eén persoon</li>
-          <li>Een gesloten formaat of tool</li>
+          <li><strong>Stil:</strong> het cijfer komt niet.</li>
+          <li><strong>Blind:</strong> het cijfer komt wel, maar niemand kan het uitleggen of narekenen.</li>
+          <li><strong>Vast:</strong> overstappen kan alleen door opnieuw te beginnen.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== 8. SCHEIDER DEEL 2 ==========
+<!-- ========== 9. SCHEIDER DEEL 2 ==========
   Notities: patroon ref-a-scheider. Mensen van dezelfde instelling mogen samen aan een tafel; dan wordt de kaart concreter.
   Gemengde tafel: kies samen één instelling.
 -->
@@ -773,29 +836,30 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
   </div>
 </section>
 
-<!-- ========== 9. WERKVORM AAN TAFEL ==========
-  Notities: patroon ref-a-werkvorm. Hulpvragen per rij, afgeleid uit de keten op slide 6. Na 8 minuten: "zit je al bij de
-  bewerking?". De buffer van 5 minuten mag hier in. T = start/pauze, R = reset.
+<!-- ========== 10. WERKVORM AAN TAFEL ==========
+  Notities: patroon ref-a-werkvorm. Hulpvragen per rij, afgeleid uit de keten op slide 7. Na 8 minuten: "zit je al bij de
+  bewerking?". Laatste 2 minuten: drie vakjes omcirkelen, de belofte uit de carrouselpitch. De buffer van 5 minuten mag
+  hier in. T = start/pauze, R = reset.
 -->
 <section class="slide s-lgeel" data-deel="Aan tafel">
   <div class="headrow">
     <div class="slide-head">
       <span class="kicker">Aan tafel · 15 min</span>
       <h2>Vul het canvas voor <span class="hl">jullie RO-keten</span></h2>
-      <p class="sub">Hulpvragen per rij van het canvas.</p>
     </div>
     <div class="timer" data-min="15"><span class="t-display">15:00</span><button data-act="toggle">Start</button><button class="sec" data-act="reset" aria-label="Reset"><i class="fa-solid fa-rotate-left"></i></button></div>
   </div>
   <div class="body">
-    <div class="grid g2">
+    <div class="grid g3">
       <div class="card"><div class="ico blauw"><i class="fa-solid fa-database"></i></div><h3>Data</h3><p>Wie vraagt de registratieoverzichten op, en waar staan ze?</p></div>
       <div class="card"><div class="ico groen"><i class="fa-solid fa-brain"></i></div><h3>Kennis</h3><p>Wie weet hoe het diplomaresultaat wordt berekend?</p></div>
+      <div class="card"><div class="ico oranje"><i class="fa-regular fa-circle"></i></div><h3>Omcirkel</h3><p>Jullie drie kwetsbaarste vakjes.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ========== 10. SCHEIDER DEEL 3 ==========
-  Notities: patroon ref-a-scheider.
+<!-- ========== 11. SCHEIDER DEEL 3 ==========
+  Notities: patroon ref-a-scheider (s-blauw). Laat 2 of 3 tafels kort hun omcirkelde vakjes noemen.
 -->
 <section class="slide s-blauw" data-deel="Oplossingen">
   <div class="body">
@@ -803,17 +867,21 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
       <div>
         <span class="kicker">Deel 3</span>
         <h1 style="max-width:13ch">Waar helpt open source in de keten?</h1>
-        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">10 minuten: jullie kwetsbaarste schakels naast de CEDA-producten.</p>
+        <p class="lede" style="margin-top:clamp(14px,2vh,24px)">Jullie kwetsbaarste vakjes naast de CEDA-producten.</p>
       </div>
       <img class="illu" src="npuls/illustraties/verrekijker.svg" alt="">
     </div>
   </div>
 </section>
 
-<!-- ========== 11. CEDA-PRODUCTEN PER SCHAKEL ==========
-  Notities: bron: README (producten, "Hoe de tools met gegevens omgaan") en docs/duo-bestanden.md. Let op: Staat van de
-  Onderwijsinstelling MBO draait nu op demodata; de volgende stap is toetsen op echte data van één instelling
-  (docs/richting.md). Gebruik is geen CEDA-product: dat blijft van de instelling. Vraag per tafel welke schakel het kwetsbaarst is (uitval van een maand) en leg die naast deze tabel.
+<!-- ========== 12. CEDA-PRODUCTEN PER SCHAKEL ==========
+  Notities: bron: README's van de drie repo's. Bron-schakel: docs/duo-bestanden.md (sectorale-informatievoorziening) geeft
+  per bestand inhoud, periode en waar je het ophaalt; de veldbeschrijvingen per recordtype staan in de documentatie van
+  mbo-bekostiging-bestanden (cedanl.github.io/mbo-bekostiging-bestanden). Opslag: geen enkele tool bewaart de RO's;
+  mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept
+  mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard
+  van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is
+  geen CEDA-product: dat blijft van de instelling.
 -->
 <section class="slide s-lblauw" data-deel="Oplossingen">
   <div class="slide-head">
@@ -821,43 +889,122 @@ table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
     <h2>Voor bijna elke schakel is er <span class="hl">een open bouwsteen</span></h2>
   </div>
   <div class="body">
-    <table class="ref-prod">
-      <thead><tr><th style="width:14%">Schakel</th><th>Wat CEDA levert</th><th style="width:34%">Product</th></tr></thead>
+    <table class="ref-prod" style="font-size:clamp(12px,1.15vw,22px)">
+      <thead><tr><th style="width:13%">Schakel</th><th>Wat CEDA levert</th><th style="width:38%">Product</th></tr></thead>
       <tbody>
-<tr><td><b>Bron</b></td><td>Beschrijving van de DUO-bestanden</td><td>sectorale-informatievoorziening</td></tr>
-<tr><td><b>Opslag</b></td><td>Draait bij de instelling zelf</td><td>alle tools</td></tr>
-<tr><td><b>Bewerking</b></td><td>Inlezen, controleren, RO's stapelen</td><td>Staat van de Onderwijsinstelling MBO, mbo-bekostiging-bestanden</td></tr>
-<tr><td><b>Analyse</b></td><td>Indicatoren studiesucces mbo</td><td>Staat van de Onderwijsinstelling MBO</td></tr>
-<tr><td><b>Presentatie</b></td><td>Dashboard</td><td>Staat van de Onderwijsinstelling MBO</td></tr>
+<tr><td><b>Bron</b></td><td>Welke bestanden, wat erin staat, waar je ze haalt</td><td>sectorale-informatievoorziening</td></tr>
+<tr><td><b>Bron</b></td><td>Elk veld en elke code beschreven</td><td>documentatie mbo-bekostiging-bestanden</td></tr>
+<tr><td><b>Opslag</b></td><td>Geen product: bewaren blijft bij de instelling</td><td>—</td></tr>
+<tr><td><b>Bewerking</b></td><td>Inlezen, decoderen, controleren, stapelen</td><td>mbo-bekostiging-bestanden</td></tr>
+<tr><td><b>Analyse</b></td><td>Jaar-, diploma- en startersresultaat volgens de regeling</td><td>Staat van de Onderwijsinstelling MBO</td></tr>
+<tr><td><b>Presentatie</b></td><td>Dashboards voor studiesucces en bekostiging</td><td>Staat van de Onderwijsinstelling MBO, mbo-bekostiging-bestanden</td></tr>
 <tr><td><b>Kennis</b></td><td>Open code, documentatie, demodata</td><td>github.com/cedanl</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<!-- ========== 12. AFSLUITEN ==========
-  Notities: bron: README (demodata, contact), workshopbeschrijving (opbrengst, handout met QR-code). Zoeken we een eerste
-  instelling om Staat van de Onderwijsinstelling MBO op echte data te toetsen: vraag het hier (docs/richting.md).
+<!-- ========== 13. PRODUCT: DUO-BESTANDEN BESCHREVEN ==========
+  Notities: bron: docs/duo-bestanden.md en cedanl.github.io/mbo-bekostiging-bestanden/recordtypes/isg/ (screenshots
+  9 december 2026). Vertel: wie de RO voor het eerst opent, hoeft niet in het PvE te zoeken. De QR-code gaat naar het
+  overzicht; daar staan de links naar de details.
 -->
-<section class="slide s-lgroen" data-deel="Afsluiten">
+<section class="slide s-wit" data-deel="Oplossingen">
+  <div class="slide-head">
+    <span class="kicker">Bron</span>
+    <h2>De DUO-bestanden, <span class="hl">beschreven</span></h2>
+  </div>
+  <div class="body">
+    <div class="split ref-4060">
+      <div class="ref-prodkol">
+        <ul class="ticks">
+          <li><i class="fa-solid fa-circle"></i><span><strong>Overzicht:</strong> wat er in elk bestand staat en waar je het ophaalt.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span><strong>Detail:</strong> elk veld en elke code van RO, TBG-i en GRONDSLAG IP.</span></li>
+        </ul>
+        <div class="ref-link"><img src="img/qr-duo-bestanden.svg" alt="QR-code naar de beschrijving van de DUO-bestanden"><span>github.com/cedanl/<br>sectorale-informatievoorziening<small>docs/duo-bestanden.md</small></span></div>
+      </div>
+      <div class="ref-duo">
+        <div><img class="ref-shot" src="img/duo-bestanden-overzicht.jpg" alt="Schermafbeelding: overzicht van het registratieoverzicht en de TBG-i"><p class="ref-cap">Overzicht per bestand</p></div>
+        <div><img class="ref-shot" src="img/duo-bestanden-velden.jpg" alt="Schermafbeelding: velden van het ISG-record met formaat en definitie"><p class="ref-cap">Velden per record</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 14. PRODUCT: MBO-BEKOSTIGING-BESTANDEN ==========
+  Notities: bron: README mbo-bekostiging-bestanden. Screenshot: de app gedraaid met de demodata uit de repo (9 december
+  2026); de getallen zijn verzonnen. Draait lokaal, niet gehost. Persoonsgegevens worden standaard gepseudonimiseerd.
+  Staat MBO gebruikt deze tool onder de motorkap.
+-->
+<section class="slide s-lgroen" data-deel="Oplossingen">
+  <div class="slide-head">
+    <span class="kicker">Bewerking · Presentatie</span>
+    <h2>mbo-bekostiging-bestanden <span class="hl">maakt de ruwe bestanden werkbaar</span></h2>
+  </div>
+  <div class="body">
+    <div class="split ref-4060">
+      <div class="ref-prodkol">
+        <ul class="ticks">
+          <li><i class="fa-solid fa-circle"></i><span>Leest RO, TBG-i en GRONDSLAG IP in, vertaalt codes en controleert elk bestand.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>Stapelt de leveringen tot één datamodel.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>Dashboard met aantallen en de bekostigingstrechter.</span></li>
+        </ul>
+        <div class="ref-link"><img src="img/qr-mbo-bekostiging-bestanden.svg" alt="QR-code naar mbo-bekostiging-bestanden"><span>github.com/cedanl/<br>mbo-bekostiging-bestanden</span></div>
+      </div>
+      <div><img class="ref-shot" src="img/mbo-bekostiging-dashboard.jpg" alt="Schermafbeelding: dashboard van mbo-bekostiging-bestanden, tab Bekostiging, met demodata"><p class="ref-cap">Dashboard, tab Bekostiging (demodata)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 15. PRODUCT: STAAT VAN DE ONDERWIJSINSTELLING MBO ==========
+  Notities: bron: README staat-van-onderwijsinstelling-mbo en docs/richting.md in sectorale-informatievoorziening (volgende
+  stap: toetsen op echte data van één instelling). Screenshot: docs/vergelijking-ho-mbo/screenshots/
+  MBO_dashboard_studiesucces.png in de repo, demodata. Installeren met uv, starten met smbo dashboard; bestanden blijven op
+  de eigen computer. Zoekt een instelling een eerste toets: vraag het hier.
+-->
+<section class="slide s-lblauw" data-deel="Oplossingen">
+  <div class="slide-head">
+    <span class="kicker">Analyse · Presentatie</span>
+    <h2>Staat van de Onderwijsinstelling MBO <span class="hl">rekent studiesucces na</span></h2>
+  </div>
+  <div class="body">
+    <div class="split ref-4060">
+      <div class="ref-prodkol">
+        <ul class="ticks">
+          <li><i class="fa-solid fa-circle"></i><span>Jaar-, diploma- en startersresultaat volgens de Regeling studiesucces mbo.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>Cohorten en loopbanen: wie stapelt, wisselt of uitvalt.</span></li>
+          <li><i class="fa-solid fa-circle"></i><span>Indicatief, geen oordeel. Nu op demodata; we zoeken een instelling om het op echte data te toetsen.</span></li>
+        </ul>
+        <div class="ref-link"><img src="img/qr-staat-mbo.svg" alt="QR-code naar Staat van de Onderwijsinstelling MBO"><span>github.com/cedanl/<br>staat-van-onderwijsinstelling-mbo</span></div>
+      </div>
+      <div><img class="ref-shot" src="img/staat-mbo-studiesucces.jpg" alt="Schermafbeelding: pagina Studiesucces met jaarresultaat, diplomaresultaat en startersresultaat, demodata"><p class="ref-cap">Pagina Studiesucces (demodata)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 16. AFSLUITEN ==========
+  Notities: bron: README (demodata, contact), workshopbeschrijving (opbrengst, handout met QR-code). De QR-code gaat naar de
+  projectpagina met alle producten.
+-->
+<section class="slide s-lgeel" data-deel="Afsluiten">
   <div class="deco bogen"></div>
   <div class="slide-head">
-    <span class="kicker">Afsluiten · 5 min</span>
+    <span class="kicker">Afsluiten · 4 min</span>
     <h2>Je kaart is <span class="hl">het begin</span></h2>
   </div>
   <div class="body">
     <div class="grid g3">
       <div class="card"><div class="ico blauw"><i class="fa-solid fa-play"></i></div><h3>Probeer het</h3><p>Elke tool heeft demodata: je bekijkt hem zonder echte gegevens.</p></div>
       <div class="card"><div class="ico oranje"><i class="fa-solid fa-magnifying-glass"></i></div><h3>Quickscan</h3><p>Leg je kaart naast de quickscan digitale soevereiniteit.</p></div>
-      <div class="card"><div class="ico geel"><i class="fa-solid fa-camera"></i></div><h3>Sectorbeeld</h3><p>Met toestemming fotograferen we de kaarten; de kwetsbaarste schakels gaan in een verslag voor MBO Digitaal.</p></div>
+      <div class="card"><div class="ico geel"><i class="fa-solid fa-camera"></i></div><h3>Sectorbeeld</h3><p>Met toestemming fotograferen we de kaarten; de kwetsbaarste vakjes gaan in een verslag voor MBO Digitaal.</p></div>
     </div>
-    <p class="ref-voet">github.com/cedanl/sectorale-informatievoorziening · ceda@surf.nl</p>
+    <div class="ref-voet qr"><img src="img/qr-sectorale-informatievoorziening.svg" alt="QR-code naar de projectpagina"><span>github.com/cedanl/sectorale-informatievoorziening · ceda@surf.nl</span></div>
   </div>
 </section>
 
 
 
-<!-- ========== 13. AFSLUITING (template: Einddia) ==========
+<!-- ========== 17. AFSLUITING (template: Einddia) ==========
   Notities: bedank de deelnemers; kaarten blijven op tafel liggen voor de foto.
 -->
 <section class="slide s-roze lay-eind">
