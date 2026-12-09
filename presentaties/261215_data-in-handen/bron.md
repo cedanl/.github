@@ -128,14 +128,14 @@ Notes: Opent deel 3: van de keten naar wat CEDA bouwt. Bron: README sectorale-in
 type: tabel
 deel: Oplossingen
 label: CEDA-producten
-- Bron: sectorale-informatievoorziening · iedereen kan de bestanden vinden en opvragen
-- Bron: documentatie mbo-bekostiging-bestanden · niet meer zoeken in het PvE wat een veld betekent
-- Opslag: — · geen product: bewaren blijft bij de instelling
-- Bewerking: mbo-bekostiging-bestanden · niet afhankelijk van één collega of tool
-- Analyse: Staat van de Onderwijsinstelling MBO · je kunt elk cijfer narekenen
-- Presentatie: Staat MBO, mbo-bekostiging-bestanden · draait op je eigen computer
-- Kennis: github.com/cedanl · kennis zit niet in één hoofd
-Notes: Bron: README's van de drie repo's. Bron-schakel: docs/duo-bestanden.md (sectorale-informatievoorziening) geeft per bestand inhoud, periode en waar je het ophaalt; de veldbeschrijvingen per recordtype staan in de documentatie van mbo-bekostiging-bestanden (cedanl.github.io/mbo-bekostiging-bestanden). Opslag: geen enkele tool bewaart de RO's; mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is geen CEDA-product: dat blijft van de instelling. Kolom "Wat het oplost": afgeleid uit wat de tools doen (open code, openbare definities, draaien op de eigen computer).
+- Bron: welke bestanden, wat erin staat, waar je ze haalt · sectorale-informatievoorziening
+- Bron: elk veld en elke code beschreven · documentatie mbo-bekostiging-bestanden
+- Opslag: geen product, bewaren blijft bij de instelling · —
+- Bewerking: inlezen, decoderen, controleren, stapelen · mbo-bekostiging-bestanden
+- Analyse: jaar-, diploma- en startersresultaat volgens de regeling · Staat van de Onderwijsinstelling MBO
+- Presentatie: dashboards voor studiesucces en bekostiging · Staat MBO, mbo-bekostiging-bestanden
+- Kennis: open code, documentatie, demodata · github.com/cedanl
+Notes: Bron: README's van de drie repo's. Bron-schakel: docs/duo-bestanden.md (sectorale-informatievoorziening) geeft per bestand inhoud, periode en waar je het ophaalt; de veldbeschrijvingen per recordtype staan in de documentatie van mbo-bekostiging-bestanden (cedanl.github.io/mbo-bekostiging-bestanden). Opslag: geen enkele tool bewaart de RO's; mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is geen CEDA-product: dat blijft van de instelling. Wat elk product oplost staat op de productslides (regel "Lost op").
 
 ## Slide 14 — De DUO-bestanden, **beschreven**
 type: product

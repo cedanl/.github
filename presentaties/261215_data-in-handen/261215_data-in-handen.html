@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wie heeft jouw data in handen?</title>
-<meta name="cedapress-bron" content="sha256:23a61cd7c5a75c32">
+<meta name="cedapress-bron" content="sha256:b3fb3a6f2e63e6c9">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -593,8 +593,7 @@ table.agenda td{padding:clamp(11px,1.5vh,20px) 1em}
 table.ref-prod{font-size:clamp(14px,1.35vw,26px)}
 table.ref-prod td{padding:.55em .7em;line-height:1.3}
 .ref-voet{margin-top:clamp(12px,2vh,24px);font-size:clamp(13px,1.1vw,18px);opacity:.75}
-table.ref-prod td:nth-child(2){color:var(--npuls-blauw);font-weight:600}
-table.ref-prod td.ref-tegen{color:var(--npuls-zwart)}
+table.ref-prod td:last-child{color:var(--npuls-blauw);font-weight:600}
 /* v2: ruwe data, schermafbeeldingen en QR-codes */
 .ref-code{margin:0;background:var(--licht-blauw);border-radius:14px;padding:clamp(10px,1.2vw,20px) clamp(12px,1.4vw,24px);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11px,1.05vw,20px);line-height:1.6;white-space:pre;overflow:hidden;color:var(--npuls-zwart)}
 .ref-code b{color:var(--npuls-blauw)}
@@ -899,8 +898,7 @@ table.ref-prod td.ref-tegen{color:var(--npuls-zwart)}
   mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept
   mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard
   van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is
-  geen CEDA-product: dat blijft van de instelling. "Wat het oplost": afgeleid uit wat de tools doen (open code, openbare
-  definities, draaien op de eigen computer).
+  geen CEDA-product: dat blijft van de instelling. Wat elk product oplost staat op de productslides.
 -->
 <section class="slide s-lblauw" data-deel="Oplossingen">
   <div class="slide-head">
@@ -908,16 +906,16 @@ table.ref-prod td.ref-tegen{color:var(--npuls-zwart)}
     <h2>Voor bijna elke schakel is er <span class="hl">een open bouwsteen</span></h2>
   </div>
   <div class="body">
-    <table class="ref-prod" style="font-size:clamp(13px,1.3vw,24px)">
-      <thead><tr><th style="width:14%">Schakel</th><th style="width:38%">Product</th><th>Wat het oplost</th></tr></thead>
+    <table class="ref-prod" style="font-size:clamp(12px,1.15vw,22px)">
+      <thead><tr><th style="width:13%">Schakel</th><th>Wat CEDA levert</th><th style="width:38%">Product</th></tr></thead>
       <tbody>
-<tr><td><b>Bron</b></td><td>sectorale-informatievoorziening</td><td class="ref-tegen">Iedereen kan de bestanden vinden en opvragen</td></tr>
-<tr><td><b>Bron</b></td><td>documentatie mbo-bekostiging-bestanden</td><td class="ref-tegen">Niet meer zoeken in het PvE wat een veld betekent</td></tr>
-<tr><td><b>Opslag</b></td><td>—</td><td class="ref-tegen">Geen product: bewaren blijft bij de instelling</td></tr>
-<tr><td><b>Bewerking</b></td><td>mbo-bekostiging-bestanden</td><td class="ref-tegen">Niet afhankelijk van één collega of tool</td></tr>
-<tr><td><b>Analyse</b></td><td>Staat van de Onderwijsinstelling MBO</td><td class="ref-tegen">Je kunt elk cijfer narekenen</td></tr>
-<tr><td><b>Presentatie</b></td><td>Staat MBO, mbo-bekostiging-bestanden</td><td class="ref-tegen">Draait op je eigen computer</td></tr>
-<tr><td><b>Kennis</b></td><td>github.com/cedanl</td><td class="ref-tegen">Kennis zit niet in één hoofd</td></tr>
+<tr><td><b>Bron</b></td><td>Welke bestanden, wat erin staat, waar je ze haalt</td><td>sectorale-informatievoorziening</td></tr>
+<tr><td><b>Bron</b></td><td>Elk veld en elke code beschreven</td><td>documentatie mbo-bekostiging-bestanden</td></tr>
+<tr><td><b>Opslag</b></td><td>Geen product: bewaren blijft bij de instelling</td><td>—</td></tr>
+<tr><td><b>Bewerking</b></td><td>Inlezen, decoderen, controleren, stapelen</td><td>mbo-bekostiging-bestanden</td></tr>
+<tr><td><b>Analyse</b></td><td>Jaar-, diploma- en startersresultaat volgens de regeling</td><td>Staat van de Onderwijsinstelling MBO</td></tr>
+<tr><td><b>Presentatie</b></td><td>Dashboards voor studiesucces en bekostiging</td><td>Staat MBO, mbo-bekostiging-bestanden</td></tr>
+<tr><td><b>Kennis</b></td><td>Open code, documentatie, demodata</td><td>github.com/cedanl</td></tr>
 </tbody>
     </table>
   </div>
