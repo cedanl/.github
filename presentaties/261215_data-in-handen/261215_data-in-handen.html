@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wie heeft jouw data in handen?</title>
-<meta name="cedapress-bron" content="sha256:68e5fa69a4fb403e">
+<meta name="cedapress-bron" content="sha256:23a61cd7c5a75c32">
 <meta name="cedapress-fancy" content="B">
 <!--
   cedapress HTML-frame (overgenomen uit clanna-frame v2: delen-navigatie, datacomponenten, GSAP-animaties) —
@@ -593,8 +593,8 @@ table.agenda td{padding:clamp(11px,1.5vh,20px) 1em}
 table.ref-prod{font-size:clamp(14px,1.35vw,26px)}
 table.ref-prod td{padding:.55em .7em;line-height:1.3}
 .ref-voet{margin-top:clamp(12px,2vh,24px);font-size:clamp(13px,1.1vw,18px);opacity:.75}
-table.ref-prod td:nth-child(3){color:var(--npuls-blauw);font-weight:600}
-table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
+table.ref-prod td:nth-child(2){color:var(--npuls-blauw);font-weight:600}
+table.ref-prod td.ref-tegen{color:var(--npuls-zwart)}
 /* v2: ruwe data, schermafbeeldingen en QR-codes */
 .ref-code{margin:0;background:var(--licht-blauw);border-radius:14px;padding:clamp(10px,1.2vw,20px) clamp(12px,1.4vw,24px);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11px,1.05vw,20px);line-height:1.6;white-space:pre;overflow:hidden;color:var(--npuls-zwart)}
 .ref-code b{color:var(--npuls-blauw)}
@@ -657,7 +657,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
     <table class="agenda">
       <thead><tr><th style="width:10%">Tijd</th><th>Onderdeel</th><th style="width:22%">Werkvorm</th><th style="width:9%">Duur</th></tr></thead>
       <tbody>
-        <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 0–6</td><td><strong>Het probleem</strong>, en wie CEDA is</td><td>plenair</td><td>6 min</td></tr>
+        <tr><td><i class="swatch" style="background:var(--npuls-roze)"></i>&nbsp; 0–6</td><td><strong>Wie is CEDA</strong>, en het probleem</td><td>plenair</td><td>6 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-groen)"></i>&nbsp; 6–10</td><td><strong>De keten</strong> van RO tot dashboard, en het canvas</td><td>plenair</td><td>4 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-oranje)"></i>&nbsp; 10–25</td><td><strong>Canvas invullen</strong></td><td>tafelgroepen van 5</td><td>15 min</td></tr>
         <tr><td><i class="swatch" style="background:var(--npuls-blauw)"></i>&nbsp; 25–36</td><td><strong>Wat CEDA bouwt</strong> voor de keten</td><td>plenair</td><td>11 min</td></tr>
@@ -667,7 +667,24 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
   </div>
 </section>
 
-<!-- ========== 3. HET PROBLEEM: ZO ZIET HET ERUIT ==========
+<!-- ========== 3. WIE IS CEDA (vaste tekst, hier aan het begin) ==========
+  Notities: vaste CEDA-slide, tekst niet aanpassen. Eerst voorstellen; wat we voor de DUO-bestanden doen komt in deel 3.
+-->
+<section class="slide s-wit lay-partner" data-deel="Aanleiding">
+  <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
+  <div class="body">
+    <p class="label" style="color:var(--npuls-oranje)">Wie is CEDA · 6 min</p>
+    <h2 style="color:var(--npuls-blauw);margin-top:.4em;max-width:16ch">Centre of Educational Data Analytics</h2>
+    <p class="lede" style="margin-top:.8em">Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.</p>
+    <ul class="ceda-punten">
+      <li><span class="stip" style="background:var(--npuls-blauw)"></span>Data, analytics en generatieve AI in één keten</li>
+      <li><span class="stip" style="background:var(--npuls-oranje)"></span>Altijd in co-creatie met mbo, hbo en wo</li>
+      <li><span class="stip" style="background:var(--npuls-groen)"></span>Open source, voor elke instelling</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 4. HET PROBLEEM: ZO ZIET HET ERUIT ==========
   Notities: bron RO-regels: data/01-raw/demo/h15/RO_27DV_20240731_20260324.csv in mbo-bekostiging-bestanden (verzonnen
   data; BSN1 is geen echt nummer). Opbouw van het RO (VLP, PER, ISG, ISP, BPV, DIP, sluitrecord SLR): bijlage A.2 van de
   presentatie "MBO en HO: wat is er mogelijk met de bekostigingsbestanden?". Pagina uit het PvE:
@@ -677,7 +694,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
 -->
 <section class="slide s-wit" data-deel="Aanleiding">
   <div class="slide-head">
-    <span class="kicker">Het probleem · 6 min</span>
+    <span class="kicker">Het probleem</span>
     <h2>Gemaakt voor DUO, <span class="hl">niet voor analyse</span></h2>
   </div>
   <div class="body">
@@ -704,7 +721,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
   </div>
 </section>
 
-<!-- ========== 4. HET PROBLEEM: MEER DAN ÉÉN RO ==========
+<!-- ========== 5. HET PROBLEEM: MEER DAN ÉÉN RO ==========
   Notities: bron: docs/duo-bestanden.md (RO: selectieperiode van maximaal 2 jaar) en README staat-van-onderwijsinstelling-mbo
   en src/staat_mbo/definities.py. Achtergrond, niet op de slide: het diplomaresultaat telt diploma's uit het jaartijdvak of
   de vijf jaar ervoor; bij het startersresultaat is een student nieuw als hij op geen van de zes voorgaande 1 oktobers
@@ -723,23 +740,6 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
       <div class="card"><div class="ico oranje"><i class="fa-solid fa-layer-group"></i></div><h3>Dus stapelen</h3><p>Iemand moet de RO's opvragen, bewaren en aan elkaar plakken.</p></div>
     </div>
     <div class="notitie"><p>Hbo en wo krijgen met <strong>1cijferHO</strong> de hele historie in één bestand. Het mbo niet.</p></div>
-  </div>
-</section>
-
-<!-- ========== 5. WIE IS CEDA (vaste tekst, hier na het probleem) ==========
-  Notities: vaste CEDA-slide, tekst niet aanpassen. Kort: wie we zijn; wat we voor de DUO-bestanden doen komt in deel 3.
--->
-<section class="slide s-wit lay-partner" data-deel="Aanleiding">
-  <div class="partner-paneel"><img class="npuls-logo groot" src="npuls/vormen/npuls-logo.svg" alt="Npuls"></div>
-  <div class="body">
-    <p class="label" style="color:var(--npuls-oranje)">Wie is CEDA</p>
-    <h2 style="color:var(--npuls-blauw);margin-top:.4em;max-width:16ch">Centre of Educational Data Analytics</h2>
-    <p class="lede" style="margin-top:.8em">Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.</p>
-    <ul class="ceda-punten">
-      <li><span class="stip" style="background:var(--npuls-blauw)"></span>Data, analytics en generatieve AI in één keten</li>
-      <li><span class="stip" style="background:var(--npuls-oranje)"></span>Altijd in co-creatie met mbo, hbo en wo</li>
-      <li><span class="stip" style="background:var(--npuls-groen)"></span>Open source, voor elke instelling</li>
-    </ul>
   </div>
 </section>
 
@@ -789,10 +789,10 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
 </section>
 
 <!-- ========== 8. HET CANVAS ==========
-  Notities: canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). Per vakje: wie, en welk gevolg bij uitval
-  (stil, blind, vast, of geen). De gevolgen vervangen de inschatting in dagen: wat uitval kost hangt niet af van de tijd,
-  maar van wat er misgaat. Eén persoon geeft vaak stil of blind, een leverancier blind of vast, een gesloten formaat of
-  tool vast.
+  Notities: canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). Per vakje: wie, en wat er misgaat als die
+  wegvalt. De drie voorbeelden vervangen de inschatting in dagen: wat uitval kost hangt niet af van de tijd, maar van wat
+  er misgaat. Eén persoon: vaak komt het cijfer niet meer, of kan niemand het uitleggen. Een leverancier of gesloten tool:
+  vaak kan niemand het uitleggen, of kun je alleen weg door opnieuw te beginnen.
 -->
 <section class="slide s-lgroen" data-deel="Keten">
   <div class="slide-head">
@@ -807,11 +807,11 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
       </div>
       <div class="card">
         <div class="ico oranje"><i class="fa-solid fa-link-slash"></i></div>
-        <h3>Drie gevolgen</h3>
+        <h3>Wat kan er misgaan?</h3>
         <ul class="lijst">
-          <li><strong>Stil:</strong> het cijfer komt niet.</li>
-          <li><strong>Blind:</strong> het cijfer komt wel, maar niemand kan het uitleggen of narekenen.</li>
-          <li><strong>Vast:</strong> overstappen kan alleen door opnieuw te beginnen.</li>
+          <li>Het cijfer komt niet meer.</li>
+          <li>Het cijfer komt wel, maar niemand kan het uitleggen.</li>
+          <li>Overstappen kan alleen door opnieuw te beginnen.</li>
         </ul>
       </div>
     </div>
@@ -899,8 +899,8 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
   mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept
   mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard
   van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is
-  geen CEDA-product: dat blijft van de instelling. "Helpt tegen" verwijst naar de gevolgen op het canvas (stil, blind, vast);
-  afgeleid, zie bron.md.
+  geen CEDA-product: dat blijft van de instelling. "Wat het oplost": afgeleid uit wat de tools doen (open code, openbare
+  definities, draaien op de eigen computer).
 -->
 <section class="slide s-lblauw" data-deel="Oplossingen">
   <div class="slide-head">
@@ -908,17 +908,17 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
     <h2>Voor bijna elke schakel is er <span class="hl">een open bouwsteen</span></h2>
   </div>
   <div class="body">
-    <table class="ref-prod" style="font-size:clamp(12px,1.15vw,22px)">
-      <thead><tr><th style="width:12%">Schakel</th><th>Wat CEDA levert</th><th style="width:31%">Product</th><th style="width:12%">Helpt tegen</th></tr></thead>
+    <table class="ref-prod" style="font-size:clamp(13px,1.3vw,24px)">
+      <thead><tr><th style="width:14%">Schakel</th><th style="width:38%">Product</th><th>Wat het oplost</th></tr></thead>
       <tbody>
-<tr><td><b>Bron</b></td><td>Welke bestanden, wat erin staat, waar je ze haalt</td><td>sectorale-informatievoorziening</td><td class="ref-tegen">stil</td></tr>
-<tr><td><b>Bron</b></td><td>Elk veld en elke code beschreven</td><td>documentatie mbo-bekostiging-bestanden</td><td class="ref-tegen">blind</td></tr>
-<tr><td><b>Opslag</b></td><td>Geen product: bewaren blijft bij de instelling</td><td>—</td><td class="ref-tegen">—</td></tr>
-<tr><td><b>Bewerking</b></td><td>Inlezen, decoderen, controleren, stapelen</td><td>mbo-bekostiging-bestanden</td><td class="ref-tegen">stil, vast</td></tr>
-<tr><td><b>Analyse</b></td><td>Jaar-, diploma- en startersresultaat volgens de regeling</td><td>Staat van de Onderwijsinstelling MBO</td><td class="ref-tegen">blind</td></tr>
-<tr><td><b>Presentatie</b></td><td>Dashboards voor studiesucces en bekostiging</td><td>Staat MBO, mbo-bekostiging-bestanden</td><td class="ref-tegen">vast</td></tr>
-<tr><td><b>Kennis</b></td><td>Open code, documentatie, demodata</td><td>github.com/cedanl</td><td class="ref-tegen">stil, blind</td></tr>
-      </tbody>
+<tr><td><b>Bron</b></td><td>sectorale-informatievoorziening</td><td class="ref-tegen">Iedereen kan de bestanden vinden en opvragen</td></tr>
+<tr><td><b>Bron</b></td><td>documentatie mbo-bekostiging-bestanden</td><td class="ref-tegen">Niet meer zoeken in het PvE wat een veld betekent</td></tr>
+<tr><td><b>Opslag</b></td><td>—</td><td class="ref-tegen">Geen product: bewaren blijft bij de instelling</td></tr>
+<tr><td><b>Bewerking</b></td><td>mbo-bekostiging-bestanden</td><td class="ref-tegen">Niet afhankelijk van één collega of tool</td></tr>
+<tr><td><b>Analyse</b></td><td>Staat van de Onderwijsinstelling MBO</td><td class="ref-tegen">Je kunt elk cijfer narekenen</td></tr>
+<tr><td><b>Presentatie</b></td><td>Staat MBO, mbo-bekostiging-bestanden</td><td class="ref-tegen">Draait op je eigen computer</td></tr>
+<tr><td><b>Kennis</b></td><td>github.com/cedanl</td><td class="ref-tegen">Kennis zit niet in één hoofd</td></tr>
+</tbody>
     </table>
   </div>
 </section>
@@ -940,7 +940,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
           <li><i class="fa-solid fa-circle"></i><span><strong>Overzicht:</strong> wat er in elk bestand staat en waar je het ophaalt.</span></li>
           <li><i class="fa-solid fa-circle"></i><span><strong>Detail:</strong> elk veld en elke code van RO, TBG-i en GRONDSLAG IP.</span></li>
         </ul>
-        <div class="notitie ref-lost"><p><strong>Lost op:</strong> je hoeft niet in het PvE te zoeken wat een veld betekent. <em>Blind</em></p></div>
+        <div class="notitie ref-lost"><p><strong>Lost op:</strong> je hoeft niet in het PvE te zoeken wat een veld betekent.</p></div>
         <div class="ref-link"><img src="img/qr-duo-bestanden.svg" alt="QR-code naar de beschrijving van de DUO-bestanden"><span>github.com/cedanl/<br>sectorale-informatievoorziening<small>docs/duo-bestanden.md</small></span></div>
       </div>
       <div class="ref-duo">
@@ -968,7 +968,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
           <li><i class="fa-solid fa-circle"></i><span>Leest RO, TBG-i en GRONDSLAG IP in, vertaalt codes en controleert elk bestand.</span></li>
           <li><i class="fa-solid fa-circle"></i><span>Stapelt de leveringen tot één datamodel, met een dashboard erbij.</span></li>
         </ul>
-        <div class="notitie ref-lost"><p><strong>Lost op:</strong> het inlezen hangt niet meer af van één collega of een gesloten tool. <em>Stil, vast</em></p></div>
+        <div class="notitie ref-lost"><p><strong>Lost op:</strong> het inlezen hangt niet meer af van één collega of een gesloten tool.</p></div>
         <div class="ref-link"><img src="img/qr-mbo-bekostiging-bestanden.svg" alt="QR-code naar mbo-bekostiging-bestanden"><span>github.com/cedanl/<br>mbo-bekostiging-bestanden</span></div>
       </div>
       <div><img class="ref-shot" src="img/mbo-bekostiging-dashboard.jpg" alt="Schermafbeelding: dashboard van mbo-bekostiging-bestanden, tab Bekostiging, met demodata"><p class="ref-cap">Dashboard, tab Bekostiging (demodata)</p></div>
@@ -994,7 +994,7 @@ table.ref-prod td.ref-tegen{font-weight:600;color:var(--npuls-oranje)}
           <li><i class="fa-solid fa-circle"></i><span>Cohorten en loopbanen: wie stapelt, wisselt of uitvalt.</span></li>
           <li><i class="fa-solid fa-circle"></i><span>Indicatief, geen oordeel. Work in progress.</span></li>
         </ul>
-        <div class="notitie ref-lost"><p><strong>Lost op:</strong> je kunt narekenen hoe elk cijfer ontstaat. <em>Blind</em></p></div>
+        <div class="notitie ref-lost"><p><strong>Lost op:</strong> je kunt narekenen hoe elk cijfer ontstaat.</p></div>
         <div class="ref-link"><img src="img/qr-staat-mbo.svg" alt="QR-code naar Staat van de Onderwijsinstelling MBO"><span>github.com/cedanl/<br>staat-van-onderwijsinstelling-mbo</span></div>
       </div>
       <div><img class="ref-shot" src="img/staat-mbo-studiesucces.jpg" alt="Schermafbeelding: pagina Studiesucces met jaarresultaat, diplomaresultaat en startersresultaat, demodata"><p class="ref-cap">Pagina Studiesucces (demodata)</p></div>
