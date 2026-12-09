@@ -9,7 +9,7 @@ duur: 45
 spreker: CEDA (1 facilitator + 1 tafelhulp)
 datum: 2026-12-15
 vaste-slides: nee
-bronnen: workshopbeschrijving "CEDA-workshop 1: Wie heeft jouw data in handen?" (1 december 2026), https://github.com/cedanl/sectorale-informatievoorziening (README, docs/duo-bestanden.md, docs/richting.md), https://mbodigitaal.nl/themadag-digitale-autonomie-15-december-2026/
+bronnen: workshopbeschrijving "CEDA-workshop 1: Wie heeft jouw data in handen?" (1 december 2026), https://github.com/cedanl/sectorale-informatievoorziening (README, docs/duo-bestanden.md, docs/richting.md), https://github.com/cedanl/mbo-bekostiging-bestanden (README, docs, demodata), https://github.com/cedanl/staat-van-onderwijsinstelling-mbo (README, src/staat_mbo/definities.py), PvE mbo-instellingen versie 4.9 (bijlage 7), presentatie "MBO en HO: wat is er mogelijk met de bekostigingsbestanden?" (21 september 2026), https://mbodigitaal.nl/themadag-digitale-autonomie-15-december-2026/
 ---
 
 ## Slide 1 — Wie heeft jouw data in handen?
@@ -19,104 +19,168 @@ Lede: De keten van de DUO-bestanden, van registratieoverzicht tot dashboard
 Sub: 15 december 2026 · Woerden
 Notes: Welkom; stel facilitator en tafelhulp voor. Alle tafels tekenen vandaag dezelfde keten: de DUO-bestanden waarmee een mbo-instelling studiesucces volgt. Bron: workshopbeschrijving, projectrepo sectorale-informatievoorziening.
 
-## Slide 2 — Vandaag: één keten, vijf kaarten
+## Slide 2 — Vandaag: één keten, **één kaart per tafel**
 type: agenda
 label: Doel en agenda · 40 min
-Uitkomst: per tafel een ingevulde ketenkaart, en zicht op welke CEDA-bouwsteen helpt waar de keten kwetsbaar is.
-- 0–5 · CEDA en de DUO-bestanden · plenair · 5 min
-- 5–10 · De keten van RO tot dashboard en het canvas · plenair · 5 min
+Uitkomst: per tafel een ingevulde ketenkaart met de drie kwetsbaarste plekken, en zicht op welke CEDA-bouwsteen daar helpt.
+- 0–6 · Wie is CEDA, en het probleem · plenair · 6 min
+- 6–10 · De keten van RO tot dashboard en het canvas · plenair · 4 min
 - 10–25 · Canvas invullen · tafelgroepen van 5 · 15 min
-- 25–35 · CEDA-producten in de keten · plenair · 10 min
-- 35–40 · Afsluiten · plenair · 5 min
-Notes: Patroon ref-a-agenda. Het programma duurt 40 minuten; de sessie 45. De 5 minuten zijn buffer voor uitloop (meestal bij het invullen). Bij 5 tafels staan er 5 kaarten; bij 3 tafels 3.
+- 25–36 · Wat CEDA bouwt voor de keten · plenair · 11 min
+- 36–40 · Afsluiten · plenair · 4 min
+Notes: Patroon ref-a-agenda. Het programma duurt 40 minuten; de sessie 45. De 5 minuten zijn buffer voor uitloop (meestal bij het invullen).
 
-## Slide 3 — CEDA maakt de DUO-bestanden **bruikbaar**
-type: kaarten
-deel: CEDA
-label: CEDA · 5 min
-- Open source tools: lezen de DUO-bestanden in en maken er cijfers over studiesucces en bekostiging van.
-- Vaste definities: gedocumenteerd, dus cijfers zijn te vergelijken tussen instellingen.
-- Op je eigen computer: er gaan geen gegevens naar CEDA of naar een server.
-Notes: CEDA is een team binnen Npuls. Bron: README sectorale-informatievoorziening ("Wat we doen", "Hoe de tools met gegevens omgaan"). Cijfers zijn indicatief, geen officiële cijfers van DUO of de Inspectie.
+## Slide 3 — Wie is CEDA
+type: vast-wie-is-ceda
+deel: Aanleiding
+label: Wie is CEDA · 6 min
+Centre of Educational Data Analytics. Eén team binnen Npuls. Van ruwe data tot AI-toepassing, open source.
+- Data, analytics en generatieve AI in één keten
+- Altijd in co-creatie met mbo, hbo en wo
+- Open source, voor elke instelling
+Notes: Vaste CEDA-slide (tekst niet aanpassen), hier aan het begin in plaats van aan het eind: eerst voorstellen. Wat we voor de DUO-bestanden doen komt in deel 3.
 
 ## Slide 4 — Gemaakt voor DUO, **niet voor analyse**
 type: split
-deel: CEDA
+deel: Aanleiding
 label: Het probleem
-- Elke instelling leert de bestanden apart lezen, met eigen definities.
-- Het mbo heeft geen studentenbestand zoals 1cijferHO in hbo en wo.
-- Eén registratieoverzicht beslaat maximaal 2 jaar; studiesucces vraagt er 3 (6 jaar).
-Notes: Bron: README en docs/duo-bestanden.md. Daarom is de keten in het mbo langer dan in hbo/wo: eerst RO's opvragen, bewaren en stapelen. Illustratie administratie.
+Links: regels uit een registratieoverzicht (nepdata uit de demodata van mbo-bekostiging-bestanden):
+VLP|27DV|2024-07-31|2026-03-24|2026-03-25
+PER|BSN1||1987-11-23|V
+ISG|BSN1||C3|2023-01-30|2025-01-29|2025-01-16|08
+ISP|BSN1||C3|2023-01-30|25655|BBL||J||100A501|101X591||
+BPV|BSN1||C3|C1|2023-01-07|2023-02-01|2025-01-29|2024-08-30|2163|…
+DIP|BSN1||8286771|25655|2025-01-16||J|C3|100A501
+- Elke regel is een record: persoon, inschrijving, stage, diploma. Codes staan er zonder uitleg.
+- De uitleg staat in het PvE van DUO: een pdf die vaak verandert.
+- Elke instelling leert dit apart lezen, met eigen definities.
+Rechts: pagina 188 uit het PvE mbo-instellingen (versie 4.9), bijlage 7: velden van het registratieoverzicht. Onderschrift: PvE mbo-instellingen: 229 pagina's, 19 versies sinds 2019.
+Notes: Bron RO-regels: data/01-raw/demo/h15/RO_27DV_20240731_20260324.csv in mbo-bekostiging-bestanden (verzonnen data; BSN1 is geen echt nummer). Opbouw van het RO (VLP, PER, ISG, ISP, BPV, DIP, sluitrecord SLR): bijlage A.2 van de presentatie "MBO en HO: wat is er mogelijk met de bekostigingsbestanden?". Pagina uit het PvE: bestandsbeschrijving_beknopt.pdf in mbo-bekostiging-bestanden (uittreksel van PvE mbo-instellingen versie 4.9). "19 versies sinds 2019": docs/richting.md in sectorale-informatievoorziening, geteld bij versie 4.8.3. Vertel: dit is wat een instelling van DUO krijgt. Een tool of een collega moet het eerst leren lezen.
 
-## Slide 5 — Eén keten voor alle tafels
+## Slide 5 — Studiesucces vraagt **meer dan één RO**
+type: kaarten
+deel: Aanleiding
+label: Het probleem
+- Eén RO: maximaal 2 jaar. Je kiest de periode bij het aanvragen in Mijn DUO.
+- Studiesucces kijkt verder terug: diploma's en inschrijvingen van jaren geleden tellen mee.
+- Dus stapelen: iemand moet de RO's opvragen, bewaren en aan elkaar plakken.
+Notitie: Hbo en wo krijgen met 1cijferHO de hele historie in één bestand. Het mbo niet.
+Notes: Bron: docs/duo-bestanden.md (RO: selectieperiode van maximaal 2 jaar) en README staat-van-onderwijsinstelling-mbo en src/staat_mbo/definities.py. Achtergrond, niet op de slide: het diplomaresultaat telt diploma's uit het jaartijdvak of de vijf jaar ervoor; bij het startersresultaat is een student nieuw als hij op geen van de zes voorgaande 1 oktobers ingeschreven was. Met minder dan zes jaar historie meldt Staat MBO dat die cijfers onvolledig zijn; de README raadt 5 RO's aan (ongeveer 10 jaar). Noem geen vast aantal RO's: het hangt af van welk cijfer en welk jaar.
+
+## Slide 6 — Eén keten voor alle tafels
 type: scheider
 deel: Keten
 label: Deel 1
 Lede: Van registratieoverzicht tot studiesuccesdashboard.
 Notes: Patroon ref-a-scheider (s-groen). Iedere tafel vult dezelfde keten in, voor de eigen instelling; zo zijn de kaarten te vergelijken.
 
-## Slide 6 — Zes schakels **van RO tot dashboard**
+## Slide 7 — Zes schakels **van RO tot dashboard**
 type: keten
 deel: Keten
-label: Keten · 5 min
-Bron: RO en TBG-i uit Mijn DUO → Opslag: 3 RO's = 6 jaar → Bewerking: inlezen, decoderen, controleren, stapelen → Analyse: diploma- en startersresultaat → Presentatie: dashboard → Gebruik: opleiding en bestuur.
+label: Keten · 4 min
+Bron: RO en TBG-i uit Mijn DUO → Opslag: meerdere RO's, jaren terug → Bewerking: inlezen, decoderen, controleren, stapelen → Analyse: jaar-, diploma- en startersresultaat → Presentatie: dashboard → Gebruik: opleiding en bestuur.
 Per schakel de vraag: wie heeft de data en de kennis?
-Notes: Bron: README (informatiestroom mbo: RO en TBG-i via inschrijvingshistorie, decoderen, controleren, RO's stapelen, naar Staat van de Onderwijsinstelling MBO) en docs/duo-bestanden.md (RO via Mijn DUO, klaar de volgende werkdag; TBG-i drie weken beschikbaar). Indicatoren uit de Regeling studiesucces mbo. "Gebruik: opleiding en bestuur" is afgeleid.
+Notes: Bron: README sectorale-informatievoorziening (informatiestroom mbo: RO en TBG-i via inschrijvingshistorie, decoderen, controleren, RO's stapelen, naar Staat van de Onderwijsinstelling MBO) en docs/duo-bestanden.md (RO via Mijn DUO, klaar de volgende werkdag; TBG-i drie weken beschikbaar). De drie indicatoren komen uit de Regeling studiesucces mbo (README staat-van-onderwijsinstelling-mbo). "Gebruik: opleiding en bestuur" is afgeleid.
 
-## Slide 7 — Per schakel: wie heeft **data en kennis**?
+## Slide 8 — Per schakel: wie heeft het in handen, en **wat als die wegvalt**?
 type: stappen
 deel: Keten
 label: Het canvas
-1. Noteer per schakel wie de data en de kennis beheert.
-2. Schrijf erbij wat uitval kost: een dag, een week of een maand.
-Kaart: drie manieren om vast te zitten — leverancier · één persoon · gesloten formaat of tool.
-Notes: Canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). De drie soorten afhankelijkheid komen uit de leerdoelen. Geen stickers: de impact bij uitval laat zien waar de keten kwetsbaar is.
+1. Wie beheert het? Een team, een leverancier of één persoon. Voor data en voor kennis.
+2. Wat gebeurt er als die wegvalt? Schrijf het gevolg erbij.
+Kaart: wat kan er misgaan — Het cijfer komt niet meer · Het cijfer komt wel, maar niemand kan het uitleggen · Overstappen kan alleen door opnieuw te beginnen.
+Notes: Canvas op A3: zes schakels (kolommen), twee rijen (data, kennis). Per vakje: wie, en wat er misgaat als die wegvalt. De drie voorbeelden vervangen de inschatting in dagen: wat uitval kost hangt niet af van de tijd, maar van wat er misgaat. Eén persoon: vaak komt het cijfer niet meer, of kan niemand het uitleggen. Een leverancier of gesloten tool: vaak kan niemand het uitleggen, of kun je alleen weg door opnieuw te beginnen.
 
-## Slide 8 — Teken de keten van jouw instelling
+## Slide 9 — Teken de keten van jouw instelling
 type: scheider
 deel: Aan tafel
 label: Deel 2
 Lede: 15 minuten, tafels van vijf, dezelfde keten.
 Notes: Patroon ref-a-scheider (s-oranje). Mensen van dezelfde instelling mogen samen aan een tafel; dan wordt de kaart concreter. Gemengde tafel: kies samen één instelling.
 
-## Slide 9 — Vul het canvas voor **jullie RO-keten**
+## Slide 10 — Vul het canvas voor **jullie RO-keten**
 type: werkvorm
 deel: Aan tafel
 label: Aan tafel · 15 min
 Timer: 15 min
 - Data: wie vraagt de registratieoverzichten op, en waar staan ze?
 - Kennis: wie weet hoe het diplomaresultaat wordt berekend?
-Notes: Patroon ref-a-werkvorm. Hulpvragen per rij; afgeleid uit de keten op slide 6. Na 8 minuten: "zit je al bij de bewerking?". Buffer van 5 minuten mag hier in.
+- Omcirkel: jullie drie kwetsbaarste vakjes.
+Notes: Patroon ref-a-werkvorm. Hulpvragen per rij; afgeleid uit de keten op slide 7. Na 8 minuten: "zit je al bij de bewerking?". Laatste 2 minuten: drie vakjes omcirkelen, de belofte uit de carrouselpitch. Buffer van 5 minuten mag hier in.
 
-## Slide 10 — Waar helpt open source in de keten?
+## Slide 11 — Waar helpt open source in de keten?
 type: scheider
 deel: Oplossingen
 label: Deel 3
-Lede: 10 minuten: jullie kwetsbaarste schakels naast de CEDA-producten.
-Notes: Patroon ref-a-scheider (s-blauw).
+Lede: Jullie kwetsbaarste vakjes naast de CEDA-producten.
+Notes: Patroon ref-a-scheider (s-blauw). Laat 2 of 3 tafels kort hun omcirkelde vakjes noemen.
 
-## Slide 11 — Voor bijna elke schakel is er **een open bouwsteen**
+## Slide 12 — CEDA maakt de DUO-bestanden **bruikbaar**
+type: kaarten
+deel: Oplossingen
+label: Wat CEDA doet
+- Open source tools: lezen de DUO-bestanden in en maken er cijfers over studiesucces en bekostiging van.
+- Vaste definities: gedocumenteerd, dus cijfers zijn te vergelijken tussen instellingen.
+- Op je eigen computer: er gaan geen gegevens naar CEDA of naar een server.
+Notes: Opent deel 3: van de keten naar wat CEDA bouwt. Bron: README sectorale-informatievoorziening ("Wat we doen", "Hoe de tools met gegevens omgaan"). Cijfers zijn indicatief, geen officiële cijfers van DUO of de Inspectie.
+
+## Slide 13 — Voor bijna elke schakel is er **een open bouwsteen**
 type: tabel
 deel: Oplossingen
 label: CEDA-producten
-- Bron: beschrijving van de DUO-bestanden · sectorale-informatievoorziening
-- Opslag: draait bij de instelling zelf · alle tools
-- Bewerking: inlezen, controleren, RO's stapelen · Staat van de Onderwijsinstelling MBO, mbo-bekostiging-bestanden
-- Analyse: indicatoren studiesucces mbo · Staat van de Onderwijsinstelling MBO
-- Presentatie: dashboard · Staat van de Onderwijsinstelling MBO
+- Bron: welke bestanden, wat erin staat, waar je ze haalt · sectorale-informatievoorziening
+- Bron: elk veld en elke code beschreven · documentatie mbo-bekostiging-bestanden
+- Opslag: geen product, bewaren blijft bij de instelling · —
+- Bewerking: inlezen, decoderen, controleren, stapelen · mbo-bekostiging-bestanden
+- Analyse: jaar-, diploma- en startersresultaat volgens de regeling · Staat van de Onderwijsinstelling MBO
+- Presentatie: dashboards voor studiesucces en bekostiging · Staat MBO, mbo-bekostiging-bestanden
 - Kennis: open code, documentatie, demodata · github.com/cedanl
-Notes: Bron: README (producten, "Hoe de tools met gegevens omgaan") en docs/duo-bestanden.md. Let op: Staat van de Onderwijsinstelling MBO draait nu op demodata; de volgende stap is toetsen op echte data van één instelling (docs/richting.md). Gebruik is geen CEDA-product: dat blijft van de instelling. Vraag per tafel welke schakel het kwetsbaarst is (uitval van een maand) en leg die naast deze tabel.
+Notes: Bron: README's van de drie repo's. Bron-schakel: docs/duo-bestanden.md (sectorale-informatievoorziening) geeft per bestand inhoud, periode en waar je het ophaalt; de veldbeschrijvingen per recordtype staan in de documentatie van mbo-bekostiging-bestanden (cedanl.github.io/mbo-bekostiging-bestanden). Opslag: geen enkele tool bewaart de RO's; mbo-bekostiging-bestanden bewaart wel elke verwerkte levering als tabel op de eigen computer. Bewerking: Staat MBO roept mbo-bekostiging-bestanden aan om bestanden in te lezen en te controleren (src/staat_mbo/bron.py). Analyse: het dashboard van mbo-bekostiging-bestanden toont een benadering van jaar- en diplomaresultaat; Staat MBO volgt de regeling. Gebruik is geen CEDA-product: dat blijft van de instelling. Wat elk product oplost staat op de productslides (regel "Lost op").
 
-## Slide 12 — Je kaart is **het begin**
+## Slide 14 — De DUO-bestanden, **beschreven**
+type: product
+deel: Oplossingen
+label: Bron
+- Overzicht: wat er in elk bestand staat en waar je het ophaalt.
+- Detail: elk veld en elke code van RO, TBG-i en GRONDSLAG IP.
+Lost op: je hoeft niet in het PvE te zoeken wat een veld betekent.
+Link: github.com/cedanl/sectorale-informatievoorziening → docs/duo-bestanden.md (QR)
+Beeld: screenshot van docs/duo-bestanden.md (sectie Registratieoverzicht) en van de veldbeschrijving van het ISG-record in de documentatie van mbo-bekostiging-bestanden.
+Notes: Bron: docs/duo-bestanden.md en cedanl.github.io/mbo-bekostiging-bestanden/recordtypes/isg/ (screenshots 9 december 2026). Vertel: wie de RO voor het eerst opent, hoeft niet in het PvE te zoeken. De QR-code gaat naar het overzicht; daar staan de links naar de details.
+
+## Slide 15 — mbo-bekostiging-bestanden **maakt de ruwe bestanden werkbaar**
+type: product
+deel: Oplossingen
+label: Bewerking · Presentatie
+- Leest RO, TBG-i en GRONDSLAG IP in, vertaalt codes en controleert elk bestand.
+- Stapelt de leveringen tot één datamodel, met een dashboard erbij.
+Lost op: het inlezen hangt niet meer af van één collega of een gesloten tool.
+Link: github.com/cedanl/mbo-bekostiging-bestanden (QR)
+Beeld: screenshot van het dashboard, tab Bekostiging, met demodata.
+Notes: Bron: README mbo-bekostiging-bestanden. Screenshot: de app gedraaid met de demodata uit de repo (9 december 2026); de getallen zijn verzonnen. Draait lokaal, niet gehost. Persoonsgegevens worden standaard gepseudonimiseerd. Staat MBO gebruikt deze tool onder de motorkap.
+
+## Slide 16 — Staat van de Onderwijsinstelling MBO **rekent studiesucces na**
+type: product
+deel: Oplossingen
+label: Analyse · Presentatie
+- Jaar-, diploma- en startersresultaat volgens de Regeling studiesucces mbo.
+- Cohorten en loopbanen: wie stapelt, wisselt of uitvalt.
+- Indicatief, geen oordeel. Work in progress.
+Lost op: je kunt narekenen hoe elk cijfer ontstaat.
+Link: github.com/cedanl/staat-van-onderwijsinstelling-mbo (QR)
+Beeld: screenshot van de pagina Studiesucces, met demodata.
+Notes: Bron: README staat-van-onderwijsinstelling-mbo. Het product is in ontwikkeling; we werken eraan met instellingen. Screenshot: docs/vergelijking-ho-mbo/screenshots/MBO_dashboard_studiesucces.png in de repo, demodata. Installeren met uv, starten met smbo dashboard; bestanden blijven op de eigen computer.
+
+## Slide 17 — Je kaart is **het begin**
 type: kaarten
 deel: Afsluiten
-label: Afsluiten · 5 min
+label: Afsluiten · 4 min
 - Probeer het: elke tool heeft demodata, je kunt hem bekijken zonder echte gegevens.
 - Quickscan: leg je kaart naast de quickscan digitale soevereiniteit.
-- Sectorbeeld: met toestemming fotograferen we de kaarten; de kwetsbaarste schakels gaan in een verslag voor MBO Digitaal.
-Voet: github.com/cedanl/sectorale-informatievoorziening · ceda@surf.nl
-Notes: Bron: README (demodata, contact), workshopbeschrijving (opbrengst, handout met QR-code). Zoek je een eerste instelling om Staat van de Onderwijsinstelling MBO op echte data te toetsen: vraag het hier.
+- Sectorbeeld: met toestemming fotograferen we de kaarten; de kwetsbaarste vakjes gaan in een verslag voor MBO Digitaal.
+Voet: github.com/cedanl/sectorale-informatievoorziening (QR) · ceda@surf.nl
+Notes: Bron: README (demodata, contact), workshopbeschrijving (opbrengst, handout met QR-code). De QR-code gaat naar de projectpagina met alle producten.
 
-## Slide 13 — Onderwijs bewegen.
+## Slide 18 — Onderwijs bewegen.
 type: eind
 Notes: Einddia met CC BY-SA. Bedank de deelnemers; kaarten blijven op tafel liggen voor de foto.
