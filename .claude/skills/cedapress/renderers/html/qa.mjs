@@ -5,6 +5,7 @@
 //
 // Gebruik:
 //   node <cedapress>/renderers/html/qa.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html [--pdf] [--out dir]
+//   node <cedapress>/renderers/html/qa.mjs <gebundeld.html> --offline   # offline-test van een gebundeld bestand (bundle.mjs draait hem zelf)
 // Standaard naar <deckmap>/exports/qa (en <deckmap>/exports/<naam>.pdf).
 // Exit 1 als er fouten zijn.
 import { requireDep } from '../lib/deps.mjs';
@@ -24,6 +25,57 @@ mkdirSync(out, { recursive: true });
 let chromium;
 try { ({ chromium } = requireDep('playwright-chromium')); }
 catch (e) { console.error(e.message); process.exit(2); }
+
+if (args.includes('--offline')) {
+  // Offline-test: kopieer het bestand naar een lege map, open het zonder netwerk, blokkeer en log elk verzoek dat niet
+  // file: of data: is, loop alle slides langs en controleer Font Awesome, General Sans en GSAP. Elk extern verzoek is een FOUT.
+  const { mkdtempSync, copyFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const tmp = mkdtempSync(join(tmpdir(), 'cedapress-offline-'));
+  const copy = join(tmp, basename(file));
+  copyFileSync(resolve(file), copy);
+  const blocked = [], pageErrors = [], errors = [];
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, offline: true });
+  await context.route('**/*', (route) => {
+    const u = route.request().url();
+    if (u.startsWith('file:') || u.startsWith('data:')) return route.continue();
+    blocked.push(u);
+    return route.abort();
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => pageErrors.push(e.message));
+  await page.goto(pathToFileURL(copy).href);
+  await page.evaluate(() => document.fonts.ready);
+  const count = await page.evaluate(() => document.querySelectorAll('.slide').length);
+  await page.keyboard.press('Home');
+  for (let i = 1; i < count; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(120); }
+  const check = await page.evaluate(async () => {
+    const loaded = async (spec, family) => {
+      const faces = await document.fonts.load(spec);
+      return faces.some((f) => f.family.replace(/["']/g, '') === family && f.status === 'loaded');
+    };
+    return {
+      fa: (await loaded('900 1em "Font Awesome 6 Free"', 'Font Awesome 6 Free')) && (await loaded('400 1em "Font Awesome 6 Free"', 'Font Awesome 6 Free')),
+      general: (await loaded('400 1em "General Sans"', 'General Sans')) && (await loaded('600 1em "General Sans"', 'General Sans')),
+      gsap: typeof window.gsap,
+      icons: document.querySelectorAll('i.fa-solid, i.fa-regular').length,
+    };
+  });
+  const rendered = await page.evaluate(() => { const el = document.querySelector('h1,h2'); return el ? getComputedStyle(el).fontFamily : ''; });
+  for (const u of new Set(blocked)) errors.push(`extern verzoek: ${u}`);
+  if (!check.fa) errors.push('Font Awesome (fa-solid-900 en fa-regular-400) is niet ingebakken of laadt niet');
+  if (check.icons && !check.fa) errors.push(`${check.icons} iconen zonder Font Awesome`);
+  if (!check.general) errors.push('General Sans 400 en 600 zijn niet ingebakken of laden niet');
+  if (check.gsap !== 'object') errors.push(`GSAP is niet ingebakken (typeof gsap = ${check.gsap})`);
+  for (const e of pageErrors) errors.push(`scriptfout: ${e}`);
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
+  console.log(`offline-test: ${count} slides, ${new Set(blocked).size} externe verzoeken, Font Awesome ${check.fa ? 'ok' : 'FOUT'}, General Sans ${check.general ? 'ok' : 'FOUT'}, gsap ${check.gsap}`);
+  for (const e of errors) console.log(`FOUT  ${e}`);
+  if (!errors.length) console.log('✓ werkt zonder netwerk');
+  process.exit(errors.length ? 1 : 0);
+}
 
 const url = pathToFileURL(resolve(file)).href;
 const viewports = [{ w: 1920, h: 1080 }, { w: 1366, h: 768 }];

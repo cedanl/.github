@@ -173,11 +173,12 @@ bewering tegen de bronnen.
 ### 8. Exporteren en opslaan
 
 ```bash
-node <cp>/renderers/html/bundle.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html   # exports/…html, één bestand
+node <cp>/renderers/html/bundle.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html   # exports/…html, één bestand dat offline werkt; draait de offline-test zelf
 node <cp>/renderers/html/qa.mjs     presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html --pdf
 node <cp>/renderers/pptx/render.mjs presentaties/YYMMDD_onderwerp/exports/YYMMDD_onderwerp.pptx --pdf
 ```
 
+- **Gebundelde html:** bakt css, afbeeldingen, Font Awesome, GSAP en General Sans (400 en 600) in; Cooper Light niet (licentie, Georgia als fallback); een Mentimeter-embed blijft online. De eerste keer haalt `bundle.mjs` de webbestanden van de CDN's (daarna uit de cache `~/.cache/ceda/cedapress-web`). `qa.mjs <bestand> --offline` test het zonder netwerk en geeft een FOUT bij elk extern verzoek.
 - **In git** (projectrepo): `bron.md`, de HTML, de deck-spec, `img/`. Niet: `npuls`, `exports/`.
 - **SharePoint:** pdf, pptx, gebundelde html, per jaar en project (lokale OneDrive-sync; vraag het pad als het
   onbekend is). Upload via Graph API is nog niet beschikbaar.
