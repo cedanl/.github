@@ -178,7 +178,7 @@ node <cp>/renderers/html/qa.mjs     presentaties/YYMMDD_onderwerp/YYMMDD_onderwe
 node <cp>/renderers/pptx/render.mjs presentaties/YYMMDD_onderwerp/exports/YYMMDD_onderwerp.pptx --pdf
 ```
 
-- **Gebundelde html:** bakt css, afbeeldingen, Font Awesome, GSAP en General Sans (400 en 600) in; Cooper Light niet (licentie, Georgia als fallback); een Mentimeter-embed blijft online. De eerste keer haalt `bundle.mjs` de webbestanden van de CDN's (daarna uit de cache `~/.cache/ceda/cedapress-web`). `qa.mjs <bestand> --offline` test het zonder netwerk en geeft een FOUT bij elk extern verzoek.
+- **Gebundelde html:** bakt css, afbeeldingen, Font Awesome, GSAP en Plus Jakarta Sans (400 en 600, OFL) in; General Sans en Cooper Light niet (licentie ITF FFL 2.0 art. 03: insluiten mag alleen als het lettertype er niet uit te halen is, dus wel in pdf en pptx, niet in gedeelde html; General Sans alleen via local(), Georgia als fallback voor Cooper); een Mentimeter-embed blijft online. De eerste keer haalt `bundle.mjs` de webbestanden van de CDN's (daarna uit de cache `~/.cache/ceda/cedapress-web`). `qa.mjs <bestand> --offline` test het zonder netwerk en geeft een FOUT bij elk extern verzoek.
 - **In git** (projectrepo): `bron.md`, de HTML, de deck-spec, `img/`. Niet: `npuls`, `exports/`.
 - **SharePoint:** pdf, pptx, gebundelde html, per jaar en project (lokale OneDrive-sync; vraag het pad als het
   onbekend is). Upload via Graph API is nog niet beschikbaar.

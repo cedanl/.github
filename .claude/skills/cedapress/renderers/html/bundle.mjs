@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Maakt van een cedapress-HTML-deck één deelbaar bestand dat zonder netwerk werkt: npuls/web/npuls.css, alle lokale
 // afbeeldingen (assetpakket via npuls/, eigen afbeeldingen), Font Awesome (css + alleen fa-solid-900 en fa-regular-400
-// als woff2), GSAP (inline script) en General Sans 400 en 600 (woff2) worden ingebakken. Cooper Light blijft buiten
-// het bestand (licentie; Georgia als fallback). Mentimeter-embeds blijven online (waarschuwing).
+// als woff2), GSAP (inline script) en Plus Jakarta Sans 400 en 600 (OFL, woff2) worden ingebakken. General Sans en Cooper Light
+// blijven buiten het bestand (licentie; General Sans alleen via local(), Georgia als fallback voor Cooper). Mentimeter-embeds blijven online (waarschuwing).
 // Web-bestanden komen bij het bundelen van de CDN's en worden bewaard in een cache (env CEDAPRESS_WEB_CACHE, standaard
 // ~/.cache/ceda/cedapress-web), zodat bundelen daarna ook zonder netwerk werkt.
 // Na het bundelen draait de offline-test (qa.mjs --offline); --no-test slaat die over. Exit 1 bij een extern verzoek.
@@ -54,28 +54,42 @@ async function fontAwesome(href) {
   bytes += solid.length + regular.length; n += 2;
   return css + face(900) .replace('__FA900__', dataUri(solid, 'font/woff2')) + face(400).replace('__FA400__', dataUri(regular, 'font/woff2'));
 }
-// General Sans 400 en 600: de @import van Fontshare wordt een @font-face met woff2 als data-URI. De Google-@import (Plus Jakarta
-// Sans) vervalt. Let op: die URL bevat puntkomma's, dus de patronen hieronder stoppen op de sluitende quote, niet op de eerste ';'.
-async function generalSans(importUrl) {
+// Lettertypes in het gebundelde bestand. General Sans (ITF, FFL 2.0 art. 03) mag NIET ingebakken worden: insluiten mag alleen als het
+// lettertype er niet uit te halen is, en dat geldt voor pdf en pptx, niet voor gedeelde html. Daarom: een @font-face die alleen
+// local() probeert (wie General Sans geïnstalleerd heeft ziet het), en Plus Jakarta Sans (OFL) 400 en 600 ingebakken als vervanger
+// (alleen latin en latin-ext). Let op: de Google-URL bevat puntkomma's, dus de patronen stoppen op de sluitende quote, niet op ';'.
+const GENERAL_SANS_LOCAL = `@font-face{font-family:'General Sans';font-style:normal;font-weight:400;src:local('General Sans'),local('GeneralSans-Regular')}
+@font-face{font-family:'General Sans';font-style:normal;font-weight:600;src:local('General Sans Semibold'),local('GeneralSans-Semibold'),local('General Sans')}
+`;
+async function jakarta(importUrl) {
   const css = (await web(importUrl)).toString('utf8');
-  let out = '';
-  for (const m of css.matchAll(/@font-face\s*\{([^}]*)\}/g)) {
-    const w = /font-weight:\s*(\d+)/.exec(m[1])?.[1];
-    const u = /url\(['"]?([^'")]+\.woff2)['"]?\)/.exec(m[1])?.[1];
-    if (!u || !['400', '600'].includes(w)) continue;
-    const buf = await web(u.startsWith('//') ? 'https:' + u : u);
-    bytes += buf.length; n++;
-    out += `@font-face{font-family:'General Sans';font-style:normal;font-weight:${w};font-display:block;src:url(${dataUri(buf, 'font/woff2')}) format('woff2')}\n`;
+  const byUrl = new Map();
+  for (const m of css.matchAll(/\/\*\s*([\w-]+)\s*\*\/\s*@font-face\s*\{([^}]*)\}/g)) {
+    const w = /font-weight:\s*(\d+)/.exec(m[2])?.[1];
+    const u = /url\(['"]?([^'")]+\.woff2)['"]?\)/.exec(m[2])?.[1];
+    const range = /unicode-range:\s*([^;]+);/.exec(m[2])?.[1];
+    if (!u || !range || !['400', '600'].includes(w) || !['latin', 'latin-ext'].includes(m[1])) continue;
+    const e = byUrl.get(u) || { weights: [], range };
+    e.weights.push(Number(w));
+    byUrl.set(u, e);
   }
-  if (!out) { console.error('FOUT  geen General Sans 400/600 (woff2) in de Fontshare-css'); process.exit(2); }
-  return out;
+  let out = '';
+  for (const [u, e] of byUrl) { // variabel lettertype: één bestand voor 400 en 600 geeft één @font-face met gewichtsbereik
+    const buf = await web(u);
+    bytes += buf.length; n++;
+    const weight = e.weights.length > 1 ? `${Math.min(...e.weights)} ${Math.max(...e.weights)}` : e.weights[0];
+    out += `@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:${weight};font-display:block;src:url(${dataUri(buf, 'font/woff2')}) format('woff2');unicode-range:${e.range}}\n`;
+  }
+  if (!out) { console.error('FOUT  geen Plus Jakarta Sans 400/600 (woff2) in de Google-css'); process.exit(2); }
+  return GENERAL_SANS_LOCAL + out;
 }
 const imports = async (css) => {
   let res = '';
   const re = /@import\s+url\(\s*(['"]?)(https?:[^'")]*)\1\s*\)[^;]*;/g;
-  let last = 0, m;
+  let last = 0, m, done = false;
   while ((m = re.exec(css))) {
-    res += css.slice(last, m.index) + (/fontshare\.com/.test(m[2]) ? await generalSans(m[2]) : '');
+    res += css.slice(last, m.index);
+    if (/fonts\.googleapis\.com/.test(m[2]) && !done) { res += await jakarta(m[2]); done = true; } // Fontshare-import vervalt
     last = re.lastIndex;
   }
   return res + css.slice(last);

@@ -9,7 +9,7 @@
 // Standaard naar <deckmap>/exports/qa (en <deckmap>/exports/<naam>.pdf).
 // Exit 1 als er fouten zijn.
 import { requireDep } from '../lib/deps.mjs';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { resolve, basename, join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -28,7 +28,7 @@ catch (e) { console.error(e.message); process.exit(2); }
 
 if (args.includes('--offline')) {
   // Offline-test: kopieer het bestand naar een lege map, open het zonder netwerk, blokkeer en log elk verzoek dat niet
-  // file: of data: is, loop alle slides langs en controleer Font Awesome, General Sans en GSAP. Elk extern verzoek is een FOUT.
+  // file: of data: is, loop alle slides langs en controleer Font Awesome, Plus Jakarta Sans en GSAP en dat General Sans niet is ingebakken. Elk extern verzoek is een FOUT.
   const { mkdtempSync, copyFileSync, rmSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const tmp = mkdtempSync(join(tmpdir(), 'cedapress-offline-'));
@@ -57,7 +57,7 @@ if (args.includes('--offline')) {
     };
     return {
       fa: (await loaded('900 1em "Font Awesome 6 Free"', 'Font Awesome 6 Free')) && (await loaded('400 1em "Font Awesome 6 Free"', 'Font Awesome 6 Free')),
-      general: (await loaded('400 1em "General Sans"', 'General Sans')) && (await loaded('600 1em "General Sans"', 'General Sans')),
+      jakarta: (await loaded('400 1em "Plus Jakarta Sans"', 'Plus Jakarta Sans')) && (await loaded('600 1em "Plus Jakarta Sans"', 'Plus Jakarta Sans')),
       gsap: typeof window.gsap,
       icons: document.querySelectorAll('i.fa-solid, i.fa-regular').length,
     };
@@ -66,12 +66,14 @@ if (args.includes('--offline')) {
   for (const u of new Set(blocked)) errors.push(`extern verzoek: ${u}`);
   if (!check.fa) errors.push('Font Awesome (fa-solid-900 en fa-regular-400) is niet ingebakken of laadt niet');
   if (check.icons && !check.fa) errors.push(`${check.icons} iconen zonder Font Awesome`);
-  if (!check.general) errors.push('General Sans 400 en 600 zijn niet ingebakken of laden niet');
+  if (!check.jakarta) errors.push('Plus Jakarta Sans 400 en 600 zijn niet ingebakken of laden niet');
+  const generalEmbedded = [...readFileSync(copy, 'utf8').matchAll(/@font-face\s*\{[^}]*General Sans[^}]*\}/gi)].some((m) => /url\(/.test(m[0]));
+  if (generalEmbedded) errors.push('General Sans is ingebakken (licentie ITF FFL 2.0 art. 03: niet in gedeelde html; alleen local())');
   if (check.gsap !== 'object') errors.push(`GSAP is niet ingebakken (typeof gsap = ${check.gsap})`);
   for (const e of pageErrors) errors.push(`scriptfout: ${e}`);
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });
-  console.log(`offline-test: ${count} slides, ${new Set(blocked).size} externe verzoeken, Font Awesome ${check.fa ? 'ok' : 'FOUT'}, General Sans ${check.general ? 'ok' : 'FOUT'}, gsap ${check.gsap}`);
+  console.log(`offline-test: ${count} slides, ${new Set(blocked).size} externe verzoeken, Font Awesome ${check.fa ? 'ok' : 'FOUT'}, Plus Jakarta Sans ${check.jakarta ? 'ok' : 'FOUT'}, General Sans ${generalEmbedded ? 'INGEBAKKEN' : 'niet ingebakken'}, gsap ${check.gsap}`);
   for (const e of errors) console.log(`FOUT  ${e}`);
   if (!errors.length) console.log('✓ werkt zonder netwerk');
   process.exit(errors.length ? 1 : 0);
