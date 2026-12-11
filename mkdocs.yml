@@ -50,6 +50,10 @@ nav:
     - Migratie vanuit Cookiecutter: standards/migration-cookiecutter.md
   - Ontwikkelstack: tooling/index.md
   - Bijdragen: bijdragen/index.md
+  - Skills:
+    - CEDA-werklandkaart: ceda-werklandkaart.md
+    - Skills-landkaart: skills-landkaart.md
+    - Skill-bouwmodel: skill-bouwmodel.md
   - Werkafspraken:
     - Overzicht: werkafspraken/index.md
     - Devcontainer: werkafspraken/devcontainer.md
