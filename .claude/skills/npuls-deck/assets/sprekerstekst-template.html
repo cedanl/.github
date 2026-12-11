@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprekerstekst · Onderwerp × Partner · datum</title>
+<style>
+  :root{--blauw:#3D68EC;--oranje:#DD784B;--groen:#00AF81;--geel:#F4D74B;--roze:#F4D9DC;--rood:#D63B3B;--zwart:#000;--g100:#ECECEE;--g600:#5C5C66;--g800:#2B2B31;--l-blauw:#D6E2FD;--l-geel:#FCF5D4}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F6F6F8;color:var(--zwart);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:56px 28px 96px}
+  header{background:var(--blauw);color:var(--roze);border-radius:28px;padding:44px 48px;margin-bottom:28px}
+  header small{display:block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--geel)}
+  header h1{margin:10px 0 8px;font-size:44px;line-height:1.05;letter-spacing:-.03em;color:#fff}
+  header p{margin:0;max-width:680px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:#fff}
+  .tips{background:#fff;border-radius:22px;padding:26px 32px;margin-bottom:28px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .tips h2{margin:0 0 8px;font-size:20px}
+  .tips ul{margin:0;padding-left:20px}
+  .tips li{margin:4px 0}
+  nav.toc{background:#fff;border-radius:22px;padding:22px 32px;margin-bottom:36px;box-shadow:0 4px 12px rgba(0,0,0,.06);columns:2;column-gap:32px;font-size:15px}
+  nav.toc a{display:block;color:var(--g800);text-decoration:none;padding:3px 0;break-inside:avoid}
+  nav.toc a:hover{color:var(--blauw)}
+  nav.toc b{color:var(--blauw);display:inline-block;width:28px}
+  .act{margin:44px 0 16px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--oranje)}
+  section.s{background:#fff;border-radius:24px;padding:30px 36px 32px;margin-bottom:18px;box-shadow:0 4px 12px rgba(0,0,0,.06);break-inside:avoid}
+  .hd{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .nr{flex:none;width:46px;height:46px;border-radius:50%;background:var(--blauw);color:var(--geel);display:grid;place-items:center;font-weight:800;font-size:18px;align-self:center}
+  .hd h3{margin:0;font-size:25px;letter-spacing:-.02em;line-height:1.2;flex:1}
+  .t{font-size:13px;font-weight:800;color:var(--g600);background:var(--g100);border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .who{font-size:13px;font-weight:800;color:#fff;background:var(--oranje);border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .kern{margin:16px 0 14px;padding:12px 18px;background:var(--l-geel);border-radius:14px;font-weight:700}
+  .kern::before{content:"Kern · ";color:var(--oranje)}
+  .say p{margin:0 0 12px}
+  .say p:last-child{margin-bottom:0}
+  .do{margin-top:14px;font-size:15px;color:var(--g800);background:var(--l-blauw);border-radius:14px;padding:10px 16px}
+  .do::before{content:"Doen · ";font-weight:800;color:var(--blauw)}
+  .next{margin-top:14px;font-size:16px;color:var(--g600);font-style:italic;border-left:4px solid var(--groen);padding-left:14px}
+  .next::before{content:"Overgang → ";font-style:normal;font-weight:800;color:var(--groen)}
+  footer{margin-top:40px;font-size:14px;color:var(--g600);text-align:center}
+  @media print{
+    body{background:#fff;font-size:12.5pt}
+    .wrap{padding:0;max-width:none}
+    header{border-radius:0;padding:24px}
+    nav.toc,.tips{box-shadow:none;border:1px solid #ddd}
+    section.s{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <small>Sprekerstekst · verhaallijn</small>
+  <h1>Onderwerp × Partner</h1>
+  <p>Per slide: de kern, wat je kunt vertellen, wat je doet en hoe je naar de volgende slide gaat. Lees het niet voor; gebruik het als houvast in je eigen woorden.</p>
+  <div class="meta"><span>Datum</span><span>NN slides</span><span>± NN minuten + vragen</span></div>
+</header>
+
+<div class="tips">
+  <h2>De rode draad in één zin</h2>
+  <p style="margin:0 0 12px">Eén zin die het hele verhaal samenvat.</p>
+  <h2>Toon</h2>
+  <ul>
+    <li>Toonafspraak één.</li>
+    <li>Rustig tempo. Laat stiltes vallen na de kernzinnen.</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <a href="#s1"><b>1</b>Titel van slide 1</a>
+  <a href="#s2"><b>2</b>Titel van slide 2</a>
+</nav>
+
+<div class="act">Deel 1 · Naam van het deel</div>
+
+<section class="s" id="s1">
+  <div class="hd"><span class="nr">1</span><h3>Titel van slide 1</h3><span class="who">Spreker</span><span class="t">± 1 min</span></div>
+  <div class="kern">De ene zin die blijft hangen.</div>
+  <div class="say">
+    <p>"Uitgeschreven spreektekst, zoals je het zegt."</p>
+    <p>"Tweede alinea."</p>
+  </div>
+  <div class="do">Wat je doet: klikken, hoveren, pauzeren.</div>
+  <div class="next">De brug naar slide 2.</div>
+</section>
+
+<section class="s" id="s2">
+  <div class="hd"><span class="nr">2</span><h3>Titel van slide 2</h3><span class="t">± 2 min</span></div>
+  <div class="kern">De ene zin die blijft hangen.</div>
+  <div class="say">
+    <p>"Uitgeschreven spreektekst."</p>
+  </div>
+  <div class="do">Wat je doet.</div>
+</section>
+
+<footer>Sprekerstekst bij de presentatie Onderwerp × Partner · datum · alleen voor intern gebruik</footer>
+</div>
+</body>
+</html>
