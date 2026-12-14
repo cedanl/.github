@@ -6,6 +6,8 @@ icon: lucide/train-front
 
 De volledige werkwijze staat in [wiki/werkwijze/](https://github.com/cedanl/ceda-wiki/blob/main/wiki/werkwijze/README.md). Begin bij [metrolijn.md](https://github.com/cedanl/ceda-wiki/blob/main/wiki/werkwijze/metrolijn.md).
 
+Het volledige naslagwerk, met alle stations, artefacten en processen op één pagina, staat in [CEDA-metrolijn.html](https://htmlpreview.github.io/?https://github.com/cedanl/ceda-innovatiefunnel/blob/main/metrolijn/CEDA-metrolijn.html). De bron daarvan staat in de repo [cedanl/ceda-innovatiefunnel](https://github.com/cedanl/ceda-innovatiefunnel/tree/main/metrolijn).
+
 | Station | Werkvraag |
 |---|---|
 | 1 Signaal | Pakken we dit op? |
