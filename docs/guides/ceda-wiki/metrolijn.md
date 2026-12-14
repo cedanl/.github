@@ -28,3 +28,47 @@ De volledige werkwijze staat in [wiki/werkwijze/](https://github.com/cedanl/ceda
 **Status van een signaal:** `nieuw` (op de lijst), `ingecheckt` (incheckgesprek gevoerd), `gewogen` (besproken in de signaalweging).
 
 **Status van een project:** `actief`, `zijspoor`, `gestopt`, `samengevoegd` of `uitgefaseerd`.
+
+## Het overzicht van de lijn
+
+Welke projecten en signalen nu op welk station staan, zie je in het [overzicht van de metrolijn](https://github.com/cedanl/ceda-wiki/blob/main/wiki/metrolijn-overzicht.md). Na elke wijziging in de wiki maakt GitHub het overzicht automatisch opnieuw.
+
+Er is ook een presentatieversie: één HTML-bestand met de lijn, filters en per project de open punten voor de volgende poort. GitHub toont dat bestand alleen als broncode. Open het daarom op je eigen computer.
+
+**Vanuit de terminal (Mac)**
+
+1. Ga in de terminal naar de map `ceda-wiki` en haal de nieuwste stand op:
+
+    ```bash
+    git checkout main && git pull
+    ```
+
+2. Open het overzicht in je browser:
+
+    ```bash
+    open wiki/metrolijn-overzicht.html
+    ```
+
+**Vanuit PowerShell (Windows)**
+
+1. Ga in PowerShell naar de map `ceda-wiki` en wissel naar main:
+
+    ```powershell
+    git checkout main
+    ```
+
+2. Haal de nieuwste stand op:
+
+    ```powershell
+    git pull
+    ```
+
+3. Open het overzicht in je browser:
+
+    ```powershell
+    start wiki\metrolijn-overzicht.html
+    ```
+
+**Zonder terminal:** open [metrolijn-overzicht.html op GitHub](https://github.com/cedanl/ceda-wiki/blob/main/wiki/metrolijn-overzicht.html), klik rechtsboven op het download-icoon en open het gedownloade bestand in je browser.
+
+Het bestand werkt zonder internet. Je kunt het dus als bijlage in Teams of mail delen. De links naar projectpagina's werken alleen voor wie toegang heeft tot de repo.
