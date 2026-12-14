@@ -33,11 +33,15 @@ Het volledige naslagwerk, met alle stations, artefacten en processen op één pa
 
 ## Het overzicht van de lijn
 
-Welke projecten en signalen nu op welk station staan, zie je in het [overzicht van de metrolijn](https://github.com/cedanl/ceda-wiki/blob/main/wiki/metrolijn-overzicht.md). Na elke wijziging in de wiki maakt GitHub het overzicht automatisch opnieuw.
+**[Bekijk het overzicht van de metrolijn](metrolijn-overzicht.html)**: alle projecten en signalen per station, met filters en per project de open punten voor de volgende poort. De pagina wordt na elke wijziging in de wiki automatisch bijgewerkt. De links naar projectpagina's werken alleen als je toegang hebt tot de repo [cedanl/ceda-wiki](https://github.com/cedanl/ceda-wiki).
 
-Er is ook een presentatieversie: één HTML-bestand met de lijn, filters en per project de open punten voor de volgende poort. GitHub toont dat bestand alleen als broncode. Open het daarom op je eigen computer.
+In de wiki zelf staat dezelfde stand als [markdown-pagina](https://github.com/cedanl/ceda-wiki/blob/main/wiki/metrolijn-overzicht.md).
 
-**Vanuit de terminal (Mac)**
+**Op je eigen computer, ook zonder internet**
+
+Het overzicht is één HTML-bestand. Je kunt het als bijlage in Teams of mail delen.
+
+Op de Mac:
 
 1. Ga in de terminal naar de map `ceda-wiki` en haal de nieuwste stand op:
 
@@ -51,7 +55,7 @@ Er is ook een presentatieversie: één HTML-bestand met de lijn, filters en per 
     open wiki/metrolijn-overzicht.html
     ```
 
-**Vanuit PowerShell (Windows)**
+Op Windows:
 
 1. Ga in PowerShell naar de map `ceda-wiki` en wissel naar main:
 
@@ -70,7 +74,3 @@ Er is ook een presentatieversie: één HTML-bestand met de lijn, filters en per 
     ```powershell
     start wiki\metrolijn-overzicht.html
     ```
-
-**Zonder terminal:** open [metrolijn-overzicht.html op GitHub](https://github.com/cedanl/ceda-wiki/blob/main/wiki/metrolijn-overzicht.html), klik rechtsboven op het download-icoon en open het gedownloade bestand in je browser.
-
-Het bestand werkt zonder internet. Je kunt het dus als bijlage in Teams of mail delen. De links naar projectpagina's werken alleen voor wie toegang heeft tot de repo.

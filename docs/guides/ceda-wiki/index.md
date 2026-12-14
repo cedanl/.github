@@ -22,6 +22,7 @@ Je schrijft niet zelf in de wiki. Je plakt je tekst in Claude Code, Claude maakt
 | [Hoe het werkt](hoe-het-werkt.md) | De weg van je tekst naar de wiki, de begrippen en de regels. |
 | [Wat je tegen Claude zegt](wat-zeg-je-tegen-claude.md) | Voorbeeldzinnen en wat Claude bovenaan een notitie zet. |
 | [Per situatie](per-situatie.md) | Signaal, poortbesluit, projectnotitie, artefact, teamoverleg, lopende projecten. |
+| [Overzicht van de metrolijn](metrolijn-overzicht.html) | Alle projecten en signalen per station, automatisch bijgewerkt. |
 | [De metrolijn in het kort](metrolijn.md) | Stations, werkvragen, uitkomsten van een poort en statussen, en het overzicht van de lijn. |
 | [Skills en mappen](skills-en-mappen.md) | Alle skills en wat waar staat in de wiki. |
 | [Als het niet gaat zoals verwacht](problemen.md) | Wat je doet als een concept niet klopt of iets wordt overgeslagen. |
