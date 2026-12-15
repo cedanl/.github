@@ -7,8 +7,10 @@ cedanl/clidev-presentaties#16. Parser en validatie: `python <cedapress>/scripts/
 
 ## Plaats
 
+Kies de plek in deze volgorde (SKILL.md, stap 2): (1) projectrepo, (2) geen projectrepo maar wel een onderwerpmap in de werkmap, (3) de werkmap zelf. Nooit een worktree of nieuwe topmap alleen voor een deck.
+
 ```
-<projectrepo>/presentaties/YYMMDD_onderwerp/
+<plek>/YYMMDD_onderwerp/      # (1) <projectrepo>/presentaties/YYMMDD_onderwerp/ · (2) <onderwerpmap>/ · (3) <werkmap>/
   bron.md                              # inhoud (git)
   YYMMDD_onderwerp.html                # HTML-deck, draagt de bron-hash (git)
   YYMMDD_onderwerp.deck.mjs            # pptx-deckspec, draagt de bron-hash (git)
@@ -17,7 +19,9 @@ cedanl/clidev-presentaties#16. Parser en validatie: `python <cedapress>/scripts/
   exports/                             # pdf, pptx, gebundelde html: niet in git, naar SharePoint
 ```
 
-De README van de projectrepo krijgt onder `## Presentaties` één regel per deck met de link naar de map
+De export komt naast het deck. Meld het pad als twee korte regels (`cd <map>`, dan `open <bestand>`), niet als één lange regel.
+
+Bij plek (1) krijgt de README van de projectrepo onder `## Presentaties` één regel per deck met de link naar de map
 en naar de export op SharePoint.
 
 ## Opbouw

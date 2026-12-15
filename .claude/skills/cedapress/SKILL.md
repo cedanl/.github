@@ -53,7 +53,7 @@ deck *"Welk open-source model kan mijn LLM-wiki het beste onderhouden?"*, via cl
 | **`bron.md` is altijd verplicht** en wordt eerst geschreven; HTML en pptx komen er altijd uit | Eén waarheid. HTML of pptx nooit los bewerken; wijzigen = eerst `bron.md`, dan opnieuw bouwen |
 | HTML draagt `<meta name="cedapress-bron">`, deck-spec draagt `bron:` = hash van `bron.md` | `check.mjs` en `build.mjs` falen als de output achterloopt op de bron |
 | Npuls-assets alleen uit het assetpakket, versie in `assets.lock` | Eén bron; nooit meer `public/npuls` uit clidev-presentaties |
-| Deck in de **projectrepo**: `presentaties/YYMMDD_onderwerp/` | Deck staat bij het project; README-sectie "Presentaties" linkt |
+| Deck in de **projectrepo**: `presentaties/YYMMDD_onderwerp/`. Geen projectrepo: in de map van het onderwerp in de werkmap, anders in de werkmap zelf (stap 2). **Nooit** een worktree of nieuwe map op het hoogste niveau alleen voor een deck | Deck staat bij het project, of waar de gebruiker het verwacht en terugvindt; README-sectie "Presentaties" linkt |
 | Binaire exports (pdf, pptx, gebundelde html) niet in git → SharePoint | Repo blijft klein; exports zijn altijd opnieuw te maken |
 | Vaste CEDA-slides (Wie is CEDA, Wie zijn wij, Blijf in contact) zijn **optioneel**: de auteur kiest per deck met `vaste-slides: ja \| nee` in `bron.md`. Zijn ze er, dan als één blok vóór de afsluiter (Einddia) | Tekst van de slides ligt vast; de keuze niet. Past bij een extern publiek dat CEDA nog niet kent |
 | **Nieuw deck: vanaf slide 2 een referentiedeck volgen** (`references/referentiedeck.md`): C *CEDA-keynote* voor CEDA of een product presenteren aan een breed publiek; B *CEDA ontwerpen* voor verhaal, visie en ontwerp; A *CEDA in 2027 prioriteren* voor werksessie, besluit en update. De titelslide volgt de bestaande instructies | Eén herkenbare CEDA-stijl: scheider per hoofdstuk, één illustratie per slide, bogen, één manier van nadruk per deck. Bij bijwerken: stijl van het bestaande deck aanhouden |
@@ -88,10 +88,19 @@ Verder, in hetzelfde bericht en alleen wat ontbreekt:
 
 Plus: bronnen (lees ze zelf), spreker, datum. Een gevraagd aantal slides telt inhoudsslides.
 
-### 2. Projectrepo vinden
+### 2. Plek van het deck kiezen
 
-Zoek lokaal (`~/Projects/<repo>`, naam lijkt op het project) en anders `gh repo list cedanl --topic project`.
-Niets gevonden of twijfel → vraag de gebruiker waar het deck moet komen. Maak `presentaties/YYMMDD_onderwerp/`.
+Kies in deze volgorde:
+
+1. **Er is een projectrepo voor het project** (lokaal `~/Projects/<repo>`, naam lijkt op het project, of `gh repo list cedanl --topic project`): `presentaties/YYMMDD_onderwerp/` in die repo.
+2. **Geen projectrepo, wel een map voor het onderwerp in de werkmap** (bijvoorbeeld `mbo-digitaal/`): het deck komt in die map.
+3. **Geen van beide:** het deck komt in de werkmap zelf (de root van de workspace).
+
+Verder:
+- Maak **nooit** een git-worktree of een nieuwe map op het hoogste niveau alleen voor een deck.
+- Twijfel tussen 1 en 2: vraag het één keer.
+- Staat het deck al in een repo (bijvoorbeeld `cedanl/.github/presentaties/`): werk het bij op die plek, of vraag eerst of het naar de onderwerpmap moet.
+- De export (losse HTML of pdf) komt naast het deck, waar de gebruiker hem opent. Meld het pad als korte, kopieerbare opdracht in twee regels (eerst `cd <map>`, dan `open <bestand>`), niet als één lange regel.
 
 ### 3. Slideplan laten bevestigen
 
@@ -164,11 +173,12 @@ bewering tegen de bronnen.
 ### 8. Exporteren en opslaan
 
 ```bash
-node <cp>/renderers/html/bundle.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html   # exports/…html, één bestand
+node <cp>/renderers/html/bundle.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html   # exports/…html, één bestand dat offline werkt; draait de offline-test zelf
 node <cp>/renderers/html/qa.mjs     presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html --pdf
 node <cp>/renderers/pptx/render.mjs presentaties/YYMMDD_onderwerp/exports/YYMMDD_onderwerp.pptx --pdf
 ```
 
+- **Gebundelde html:** bakt css, afbeeldingen, Font Awesome, GSAP en Plus Jakarta Sans (400 en 600, OFL) in; General Sans en Cooper Light niet (licentie ITF FFL 2.0 art. 03: insluiten mag alleen als het lettertype er niet uit te halen is, dus wel in pdf en pptx, niet in gedeelde html; General Sans alleen via local(), Georgia als fallback voor Cooper); een Mentimeter-embed blijft online. De eerste keer haalt `bundle.mjs` de webbestanden van de CDN's (daarna uit de cache `~/.cache/ceda/cedapress-web`). `qa.mjs <bestand> --offline` test het zonder netwerk en geeft een FOUT bij elk extern verzoek.
 - **In git** (projectrepo): `bron.md`, de HTML, de deck-spec, `img/`. Niet: `npuls`, `exports/`.
 - **SharePoint:** pdf, pptx, gebundelde html, per jaar en project (lokale OneDrive-sync; vraag het pad als het
   onbekend is). Upload via Graph API is nog niet beschikbaar.
