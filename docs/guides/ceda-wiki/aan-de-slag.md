@@ -14,7 +14,7 @@ Eenmalig, per persoon. Daarna lever je alles aan via Claude Code.
     git clone https://github.com/cedanl/ceda-wiki.git
     ```
 
-2. **Start Claude Code** en zeg: "Draai onboard-bijdrager in ceda-wiki voor &lt;je voornaam&gt;". Claude maakt je eigen inbox in de map `inbox`, naast `ceda-wiki`.
+2. **Start Claude Code in de map `ceda-wiki`.** Ga in de terminal naar die map (`cd ceda-wiki`) en typ `claude`. Zeg daarna: "Draai onboard-bijdrager in ceda-wiki voor &lt;je voornaam&gt;". Claude maakt je eigen inbox in de map `inbox`, naast `ceda-wiki`.
 3. **Open Obsidian om te lezen.** Kies "Open folder as vault" en open de map `inbox` (je concepten). Doe hetzelfde voor de map `ceda-wiki` (de wiki).
 
 Klaar. Notities lever je aan in Claude Code, niet in Obsidian.

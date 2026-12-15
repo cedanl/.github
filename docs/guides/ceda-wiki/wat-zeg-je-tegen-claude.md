@@ -6,7 +6,7 @@ icon: lucide/message-square
 
 ## Wat je tegen Claude zegt
 
-Start Claude Code zoals altijd en noem `ceda-wiki` in je eerste zin. Je typt geen commando's: je zegt in gewone taal wat je wilt.
+Start Claude Code in de map `ceda-wiki`: ga in de terminal naar die map (`cd ceda-wiki`) en typ `claude`. Daarna typ je geen commando's: je zegt in gewone taal wat je wilt.
 
 | Je wilt | Zeg |
 |---|---|
