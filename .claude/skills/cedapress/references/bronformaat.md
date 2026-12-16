@@ -16,7 +16,7 @@ Kies de plek in deze volgorde (SKILL.md, stap 2): (1) projectrepo, (2) geen proj
   YYMMDD_onderwerp.deck.mjs            # pptx-deckspec, draagt de bron-hash (git)
   img/                                 # eigen afbeeldingen, los (git)
   npuls  -> assetpakket                # link, niet in git (prepare.mjs)
-  exports/                             # pdf, pptx, gebundelde html: niet in git, naar SharePoint
+  exports/                             # pdf, pptx: niet in git, naar SharePoint
 ```
 
 De export komt naast het deck. Meld het pad als twee korte regels (`cd <map>`, dan `open <bestand>`), niet als één lange regel.
