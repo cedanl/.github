@@ -153,6 +153,8 @@ Vul `YYMMDD_onderwerp.html` uit de bron: `{{…}}`-placeholders, inhoudsslides o
 HTML-commentaar boven de `<section>`, `::: html`-blokken als animatie/interactie. Raak de `<style>` en `<script>`
 van het frame niet aan; extra's uit het referentiedeck komen in een apart blok `data-bron="referentiedeck"`. Bron later gewijzigd → HTML bijwerken, daarna `check.mjs … --stempel`.
 
+**Deck delen vanuit git:** `npuls/` staat niet in git. De frame heeft daarom een terugval: ontbreekt `npuls/`, dan laadt het deck de huisstijl van jsDelivr (vaste versie uit `assets.lock`, in de meta `cedapress-npuls`; `prepare.mjs` houdt die bij). Zo toont het deck kleuren en beelden via htmlpreview (`https://htmlpreview.github.io/?<raw-github-url>`) of GitHub Pages. GitHubs eigen bestandsweergave toont altijd de broncode. Cooper Light zit niet in het pakket: Georgia als terugval.
+
 **pptx** — slidetypes en velden: `references/pptx-slidetypes.md`. Start van
 `<cp>/renderers/pptx/voorbeeld.deck.mjs` → `YYMMDD_onderwerp.deck.mjs` in de deckmap, met `bron:` =
 `parse_bron.py bron.md --hash`. Fonts: `node <cp>/renderers/pptx/install-fonts.mjs --check` (installeren na akkoord).
