@@ -41,7 +41,7 @@ bron.md  →  HTML-deck       (git, projectrepo)
 | `ontwerper-powerpoint`, `ontwerper-slides-html` | Edwin | algemene ontwerpregels voor elk deck: één boodschap per slide, max. ~50 woorden, titel als bewering, minimale lettergrootte, afwisseling, contrast. Voor kleur: kies uit de rollen van de huisstijl | hexcodes, kleurlijsten, Npuls-namen |
 | `cedapress` | Aslam | orkestreren en bouwen: `bron.md`, renderers, checks, `assets.lock`. Leest de tokens en `presentaties.md`, kopieert niets | eigen kleurtabellen of Npuls-regels |
 
-Een Npuls-afspraak wijzigen = `design-tokens.json` of `presentaties.md` aanpassen (Edwin), daarna een assetrelease en de pin in `cedapress/assets.lock` ophogen (Aslam).
+Een Npuls-afspraak wijzigen = `design-tokens.json` of `presentaties.md` aanpassen (Edwin), daarna een assetrelease; cedapress pakt de nieuwste release automatisch (`assets.lock` = `latest`, pinnen kan met een versienummer).
 
 **Met dank aan Janna Berkhout (KIS):** de HTML-frame (engine, slide-varianten, componenten, ritme) komt uit haar
 deck *"Welk open-source model kan mijn LLM-wiki het beste onderhouden?"*, via clanna. "clanna" blijft triggerwoord.
@@ -52,7 +52,7 @@ deck *"Welk open-source model kan mijn LLM-wiki het beste onderhouden?"*, via cl
 |---|---|
 | **`bron.md` is altijd verplicht** en wordt eerst geschreven; HTML en pptx komen er altijd uit | Eén waarheid. HTML of pptx nooit los bewerken; wijzigen = eerst `bron.md`, dan opnieuw bouwen |
 | HTML draagt `<meta name="cedapress-bron">`, deck-spec draagt `bron:` = hash van `bron.md` | `check.mjs` en `build.mjs` falen als de output achterloopt op de bron |
-| Npuls-assets alleen uit het assetpakket, versie in `assets.lock` | Eén bron; nooit meer `public/npuls` uit clidev-presentaties |
+| Npuls-assets alleen uit het assetpakket, versie in `assets.lock` (`latest` = nieuwste release) | Eén bron; nooit meer `public/npuls` uit clidev-presentaties |
 | Deck in de **projectrepo**: `presentaties/YYMMDD_onderwerp/`. Geen projectrepo: in de map van het onderwerp in de werkmap, anders in de werkmap zelf (stap 2). **Nooit** een worktree of nieuwe map op het hoogste niveau alleen voor een deck | Deck staat bij het project, of waar de gebruiker het verwacht en terugvindt; README-sectie "Presentaties" linkt |
 | Binaire exports (pdf, pptx) niet in git → SharePoint | Repo blijft klein; exports zijn altijd opnieuw te maken |
 | Vaste CEDA-slides (Wie is CEDA, Wie zijn wij, Blijf in contact) zijn **optioneel**: de auteur kiest per deck met `vaste-slides: ja \| nee` in `bron.md`. Zijn ze er, dan als één blok vóór de afsluiter (Einddia) | Tekst van de slides ligt vast; de keuze niet. Past bij een extern publiek dat CEDA nog niet kent |
@@ -137,7 +137,7 @@ fancy-niveau. Pas de bron aan als een slide de regels niet haalt (te veel tekst 
 ### 6. Renderen
 
 Eenmalig: `npm install --prefix <cp>/renderers` (playwright-chromium, pptxgenjs). Assets: de renderers roepen
-`vormgever-npuls-huisstijl/scripts/npuls_assets.py ensure` aan met de versie uit `assets.lock`; override met
+`vormgever-npuls-huisstijl/scripts/npuls_assets.py ensure` aan met de versie uit `assets.lock` (`latest` = nieuwste release, 1 uur gecachet; of een vast versienummer); override met
 env `NPULS_ASSETS_DIR`. Niet in het pakket: fonts (licentie; web via CDN in `npuls.css`, pptx via env
 `NPULS_FONTS_DIR` naar de communicatiekit) en Voor de CEDA-teamfoto: env `CEDA_TEAMFOTO`, anders `ceda/teamfoto.png` in het pakket, anders `img/team-groep.png` in de deckmap.
 
@@ -153,7 +153,7 @@ Vul `YYMMDD_onderwerp.html` uit de bron: `{{…}}`-placeholders, inhoudsslides o
 HTML-commentaar boven de `<section>`, `::: html`-blokken als animatie/interactie. Raak de `<style>` en `<script>`
 van het frame niet aan; extra's uit het referentiedeck komen in een apart blok `data-bron="referentiedeck"`. Bron later gewijzigd → HTML bijwerken, daarna `check.mjs … --stempel`.
 
-**Deck delen vanuit git:** `npuls/` staat niet in git. De frame heeft daarom een terugval: ontbreekt `npuls/`, dan laadt het deck de huisstijl van jsDelivr (vaste versie uit `assets.lock`, in de meta `cedapress-npuls`; `prepare.mjs` houdt die bij). Zo toont het deck kleuren en beelden via htmlpreview (`https://htmlpreview.github.io/?<raw-github-url>`) of GitHub Pages. GitHubs eigen bestandsweergave toont altijd de broncode. Cooper Light zit niet in het pakket: Georgia als terugval.
+**Deck delen vanuit git:** `npuls/` staat niet in git. De frame heeft daarom een terugval: ontbreekt `npuls/`, dan laadt het deck de huisstijl van jsDelivr (de concrete versie uit `assets.lock`, bij `latest` de zojuist bepaalde nieuwste release, in de meta `cedapress-npuls`; `prepare.mjs` houdt die bij). Zo toont het deck kleuren en beelden via htmlpreview (`https://htmlpreview.github.io/?<raw-github-url>`) of GitHub Pages. GitHubs eigen bestandsweergave toont altijd de broncode. Cooper Light zit niet in het pakket: Georgia als terugval.
 
 **pptx** — slidetypes en velden: `references/pptx-slidetypes.md`. Start van
 `<cp>/renderers/pptx/voorbeeld.deck.mjs` → `YYMMDD_onderwerp.deck.mjs` in de deckmap, met `bron:` =
@@ -201,7 +201,7 @@ Npuls-fonts zien Calibri; stuur de PDF mee.
 
 ## Bestanden
 
-- `assets.lock` — enige plek met de versie van het Npuls-assetpakket
+- `assets.lock` — enige plek met de versie van het Npuls-assetpakket (`latest` of een vast versienummer)
 - `references/bronformaat.md` — lees altijd vóór je `bron.md` schrijft
 - `references/referentiedeck.md` — lees bij elk nieuw deck vóór het slideplan: welke referentie (A, B of C), patronen vanaf slide 2 en vertaling naar het frame
 - `references/referentiedeck-ceda-keynote.jpg` — overzicht van de kernslides van referentie C (bekijken met Read)

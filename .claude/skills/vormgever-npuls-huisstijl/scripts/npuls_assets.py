@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Haal een vaste versie van het Npuls-assetpakket op en print het pad (alleen stdlib, Python 3.9+).
+"""Haal het Npuls-assetpakket op (vaste versie of de nieuwste release) en print het pad (alleen stdlib, Python 3.9+).
 
-  npuls_assets.py ensure --version 0.3.1 [--local <map>]   print absoluut pad naar de pakketmap
-  npuls_assets.py path <relatief> --version 0.3.1          print pad van een bestand in het pakket
+  npuls_assets.py ensure [--version latest|0.3.1] [--local <map>]   print absoluut pad naar de pakketmap
+  npuls_assets.py path <relatief> [--version latest|0.3.1]          print pad van een bestand in het pakket
+  npuls_assets.py resolve [--version latest|0.3.1]                  print alleen het concrete versienummer
 
+--version latest (standaard) zoekt de hoogste npuls-assets-vX.Y.Z-release (niet-draft, niet-prerelease) via de GitHub API.
+De uitkomst staat 1 uur in ~/.cache/ceda/npuls-assets/latest.json (env NPULS_ASSETS_TTL = seconden, 0 = altijd controleren).
+Lukt de API niet (offline, rate limit), dan: verlopen latest.json, anders de hoogste versie al in de cache, anders exit 2.
+Env GITHUB_TOKEN wordt als Bearer meegestuurd; env NPULS_ASSETS_API overschrijft de API-url (voor testen).
 --local <map> of env NPULS_ASSETS_DIR: gebruik een lokale npuls-assets/ (voor testen), geen download.
 Exit-codes: 0 ok, 1 bestand niet in pakket, 2 download mislukt (offline?), 3 verificatie mislukt, 4 ongeldige invoer.
 """
@@ -12,15 +17,20 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
-DEFAULT_VERSION = "0.3.1"
+DEFAULT_VERSION = "latest"
+API = "https://api.github.com/repos/cedanl/.github/releases?per_page=100"
+TAG_PREFIX = "npuls-assets-v"
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 URL = "https://github.com/cedanl/.github/releases/download/npuls-assets-v{v}/npuls-assets-{v}.zip"
 CACHE = Path.home() / ".cache" / "ceda" / "npuls-assets"
 
@@ -46,6 +56,72 @@ def verify(folder):
     return bad
 
 
+def vkey(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+def cached_versions():
+    """Versies waarvan de map al in de cache staat (met manifest.json), hoogste eerst."""
+    if not CACHE.is_dir():
+        return []
+    vs = [d.name for d in CACHE.iterdir() if SEMVER.match(d.name) and (d / "manifest.json").is_file()]
+    return sorted(vs, key=vkey, reverse=True)
+
+
+def fetch_latest():
+    """Hoogste npuls-assets-release via de GitHub API (numeriek semver; andere releases in de repo worden genegeerd)."""
+    req = urllib.request.Request(os.environ.get("NPULS_ASSETS_API") or API, headers={
+        "User-Agent": "npuls-assets-helper", "Accept": "application/vnd.github+json"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=20) as r:
+        releases = json.loads(r.read().decode("utf-8"))
+    found = []
+    for rel in releases:
+        tag = rel.get("tag_name") or ""
+        v = tag[len(TAG_PREFIX):]
+        if tag.startswith(TAG_PREFIX) and SEMVER.match(v) and not rel.get("draft") and not rel.get("prerelease"):
+            found.append(v)
+    if not found:
+        raise ValueError("geen npuls-assets-release gevonden")
+    return max(found, key=vkey)
+
+
+def resolve(version):
+    """Maak van 'latest' een concreet versienummer; een versienummer blijft ongewijzigd."""
+    if version != "latest":
+        return version
+    ttl = int(os.environ.get("NPULS_ASSETS_TTL", "3600"))
+    meta = CACHE / "latest.json"
+    stale = None
+    try:
+        d = json.loads(meta.read_text(encoding="utf-8"))
+        if SEMVER.match(str(d.get("version", ""))):
+            stale = d
+    except (OSError, ValueError):
+        pass
+    if stale and ttl > 0 and 0 <= time.time() - float(stale.get("checked", 0)) < ttl:
+        return stale["version"]
+    try:
+        v = fetch_latest()
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        if stale:
+            print(f"waarschuwing: nieuwste release opvragen mislukt ({e}); gebruik eerder bepaalde versie {stale['version']}", file=sys.stderr)
+            return stale["version"]
+        vs = cached_versions()
+        if vs:
+            print(f"waarschuwing: nieuwste release opvragen mislukt ({e}); gebruik hoogste versie in cache: {vs[0]}", file=sys.stderr)
+            return vs[0]
+        fail(2, f"nieuwste npuls-assets-release opvragen mislukt ({e}) en geen versie in de cache. Offline? Gebruik --version X.Y.Z, --local <map> of NPULS_ASSETS_DIR.")
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        meta.write_text(json.dumps({"version": v, "checked": time.time()}), encoding="utf-8")
+    except OSError:
+        pass
+    return v
+
+
 def ensure(version, local):
     local = local or os.environ.get("NPULS_ASSETS_DIR")
     if local:
@@ -53,6 +129,7 @@ def ensure(version, local):
         if not (folder / "manifest.json").is_file():
             fail(4, f"geen manifest.json in {folder}")
         return folder
+    version = resolve(version)
     folder = CACHE / version
     if (folder / "manifest.json").is_file() and not verify(folder):
         return folder
@@ -89,13 +166,19 @@ def ensure(version, local):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("ensure", "path"):
+    for name in ("ensure", "path", "resolve"):
         p = sub.add_parser(name)
         p.add_argument("--version", default=DEFAULT_VERSION)
-        p.add_argument("--local")
+        if name != "resolve":
+            p.add_argument("--local")
         if name == "path":
             p.add_argument("relative")
     a = ap.parse_args()
+    if a.version != "latest" and not SEMVER.match(a.version):
+        fail(4, f"ongeldige versie {a.version!r}: gebruik 'latest' of X.Y.Z")
+    if a.cmd == "resolve":
+        print(resolve(a.version))
+        return
     folder = ensure(a.version, a.local)
     if a.cmd == "ensure":
         print(folder)

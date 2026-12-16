@@ -8,7 +8,7 @@ Regels gebaseerd op de ontwerprichtlijnen van Edwin (ceda-powerpoint-maker 0.2.0
 
 - **`design-tokens.json`** is de enige bron van waarden: `slide_roles` (per achtergrond: `title`, `text`, `accent`, `accent_2`, `quote`, `marker`, `title_highlight`, `cards`, `deco`), `card_roles`, `tile_pairs`, `badge_fg`, `tints`, `component_defaults`, `colors.allowed_combinations` en `data_visualization`.
 - **`cedapress`** leest alleen dit bestand en `design-tokens.json` en kopieert niets: de PowerPoint-bouwer leest de tokens via `renderers/pptx/lib/tokens.mjs`, de HTML-frame gebruikt de klassen `.s-*`, `.card.<kleur>`, `.held.<kleur>` en `.ico.<kleur>` uit `web/npuls.css`, gegenereerd uit dezelfde tokens (`scripts/gen_npuls_css.py`).
-- **Een kleurafspraak wijzigen** (bijvoorbeeld de titelkleur op blauw): pas één regel in `design-tokens.json` aan, draai `bash scripts/build-npuls-assets.sh` (regenereert `npuls.css`) en maak een assetrelease; hoog daarna de pins op (`cedapress/assets.lock`, `DEFAULT_VERSION` in `scripts/npuls_assets.py`). Geen andere bestanden.
+- **Een kleurafspraak wijzigen** (bijvoorbeeld de titelkleur op blauw): pas één regel in `design-tokens.json` aan, draai `bash scripts/build-npuls-assets.sh` (regenereert `npuls.css`) en maak een assetrelease; cedapress pakt de nieuwste release automatisch (`cedapress/assets.lock` = `latest`, pinnen kan met een versienummer). Geen andere bestanden.
 - **Een kleurrol die niet in de tokens staat** geeft een FOUT: `build.mjs` (pptx) en `check.mjs` (HTML) controleren dat elke gebruikte kleur en kleurklasse in de tokens staat.
 
 ## Kleurrollen per achtergrond (OPP-20, OSH-19)

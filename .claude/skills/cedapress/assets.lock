@@ -1,3 +1,4 @@
-# Npuls-assetpakket van vormgever-npuls-huisstijl dat cedapress gebruikt. Eén plek; ophogen = bewuste keuze.
+# Npuls-assetpakket van vormgever-npuls-huisstijl dat cedapress gebruikt. Eén plek.
+# latest = automatisch de nieuwste npuls-assets-release (1 uur gecachet); zet een versienummer (bv. 0.3.1) om te pinnen.
 # Override voor ontwikkelen: env NPULS_ASSETS_DIR=<map met manifest.json>.
-npuls-assets==0.3.1
+npuls-assets==latest
