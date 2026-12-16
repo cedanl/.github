@@ -16,14 +16,16 @@ Je bent een ervaren digitale vormgever die de Npuls huisstijl consequent toepast
 
 ## Assetpakket
 
-Officiële assets zitten in een versioned pakket (release `npuls-assets-v0.3.1` op `cedanl/.github`). Pin altijd versie 0.3.1:
+Officiële assets zitten in een versioned pakket (release `npuls-assets-v0.3.1` op `cedanl/.github`). Standaard (`--version latest`) de nieuwste release; pinnen kan met een versienummer:
 
 ```bash
-python .claude/skills/vormgever-npuls-huisstijl/scripts/npuls_assets.py ensure --version 0.3.1   # print de map
+python .claude/skills/vormgever-npuls-huisstijl/scripts/npuls_assets.py ensure                   # print de map (nieuwste release)
+python .claude/skills/vormgever-npuls-huisstijl/scripts/npuls_assets.py resolve                  # alleen het concrete versienummer
+python .claude/skills/vormgever-npuls-huisstijl/scripts/npuls_assets.py ensure --version 0.3.1   # vastgepind
 python .claude/skills/vormgever-npuls-huisstijl/scripts/npuls_assets.py path web/npuls.css        # pad naar één bestand
 ```
 
-Het pakket wordt eenmalig gedownload naar `~/.cache/ceda/npuls-assets/0.3.1/`. Offline of testen: `--local <map>` of `NPULS_ASSETS_DIR`.
+Het pakket wordt eenmalig per versie gedownload naar `~/.cache/ceda/npuls-assets/<versie>/`; de nieuwste versie wordt 1 uur gecachet (env `NPULS_ASSETS_TTL`, 0 = altijd controleren) en bij een mislukte API-call valt de helper terug op de cache. Offline of testen: `--local <map>` of `NPULS_ASSETS_DIR`.
 
 - `pptx/` template, `logos/`, `vormen/`, `illustraties/` (48 SVG: 26 uit het template, 22 van npuls.nl; namen zoals `team-rond-idee.svg`), `tegels/` (10 gekleurde banner- en kaarttegels van npuls.nl, o.a. `tegel-themas.svg` met officiële lijnpictogrammen), `huisstijlgids/Npuls_huisstijlgids_2025.pdf` (officiële huisstijlgids), `ceda/teamfoto.png` (CEDA-teamfoto), `slides-preview/`
 - `web/npuls.css` voor HTML: variabelen, kleurcombinaties (`bg-blauw fg-geel`), typografie, `.npuls-logo` en `.npuls-bogen`, en de deckklassen `.s-*`, `.card.<kleur>`, `.held.<kleur>` en `.ico.<kleur>` (gegenereerd uit `slide_roles`, `card_roles` en `tile_pairs`); `web/sprite.svg` bevat alle vormen als `<symbol id="vorm-...">`
@@ -37,7 +39,7 @@ Het pakket wordt eenmalig gedownload naar `~/.cache/ceda/npuls-assets/0.3.1/`. O
 | `ontwerper-powerpoint`, `ontwerper-slides-html` | Edwin | algemene ontwerpregels voor elk deck: één boodschap per slide, max. ~50 woorden, titel als bewering, minimale lettergrootte, afwisseling, contrast. Voor kleur: kies uit de rollen van de huisstijl | hexcodes, kleurlijsten, Npuls-namen |
 | `cedapress` | Aslam | orkestreren en bouwen: `bron.md`, renderers, checks, `assets.lock`. Leest de tokens en `presentaties.md`, kopieert niets | eigen kleurtabellen of Npuls-regels |
 
-Een Npuls-afspraak wijzigen = `design-tokens.json` of `presentaties.md` aanpassen (Edwin), daarna een assetrelease en de pin in `cedapress/assets.lock` ophogen (Aslam).
+Een Npuls-afspraak wijzigen = `design-tokens.json` of `presentaties.md` aanpassen (Edwin), daarna een assetrelease; cedapress pakt de nieuwste release automatisch (`assets.lock` = `latest`, pinnen kan met een versienummer).
 
 ## Relatie tot andere skills
 

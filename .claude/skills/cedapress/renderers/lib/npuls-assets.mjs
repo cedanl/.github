@@ -4,6 +4,7 @@
 // cedapress/assets.lock. Volgorde:
 //   1. env NPULS_ASSETS_DIR (override, bv. een lokale checkout van het pakket)
 //   2. python <vormgever>/scripts/npuls_assets.py ensure --version <lock>  → laatste regel stdout = cachepad
+//      (lock = `latest` → nieuwste npuls-assets-release, 1 uur gecachet; of een vast versienummer)
 // Nooit meer assets uit de presentatierepo of uit de skillmap van vormgever-npuls-huisstijl.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,11 +15,36 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const SKILL_DIR = resolve(HERE, '..', '..');
 
-export function lockedVersion() {
+function lockSpec() {
   const lock = readFileSync(join(SKILL_DIR, 'assets.lock'), 'utf8');
-  const m = lock.match(/^npuls-assets\s*==\s*([0-9][\w.+-]*)\s*$/m);
-  if (!m) throw new Error(`assets.lock: geen regel "npuls-assets==<versie>" in ${join(SKILL_DIR, 'assets.lock')}`);
+  const m = lock.match(/^npuls-assets\s*==\s*(latest|[0-9][\w.+-]*)\s*$/m);
+  if (!m) throw new Error(`assets.lock: geen regel "npuls-assets==<versie|latest>" in ${join(SKILL_DIR, 'assets.lock')}`);
   return m[1];
+}
+
+function runHelper(args) {
+  const helper = helperScript();
+  if (!helper) throw new Error('vormgever-npuls-huisstijl/scripts/npuls_assets.py niet gevonden — installeer vormgever-npuls-huisstijl of zet NPULS_ASSETS_DIR');
+  const py = process.platform === 'win32' ? 'python' : 'python3';
+  const r = spawnSync(py, [helper, ...args], { encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  if (r.error || r.status !== 0) throw new Error(`npuls_assets.py ${args.join(' ')} faalde:\n${r.stderr || r.error?.message || ''}`);
+  return r.stdout.trim().split(/\r?\n/).pop().trim();
+}
+
+let resolvedVersion;
+/** Concreet versienummer (nooit "latest"): bij latest de nieuwste release via de helper, met override uit de manifest.json van NPULS_ASSETS_DIR. */
+export function lockedVersion() {
+  if (resolvedVersion) return resolvedVersion;
+  const env = process.env.NPULS_ASSETS_DIR;
+  if (env) {
+    const manifest = join(env, 'manifest.json');
+    if (existsSync(manifest)) {
+      const v = JSON.parse(readFileSync(manifest, 'utf8')).version;
+      if (v) return (resolvedVersion = String(v));
+    }
+  }
+  const spec = lockSpec();
+  return (resolvedVersion = spec === 'latest' ? runHelper(['resolve', '--version', 'latest']) : spec);
 }
 
 function helperScript() {
@@ -41,12 +67,7 @@ export function npulsAssetsDir() {
     return (cached = resolve(env));
   }
   const version = lockedVersion();
-  const helper = helperScript();
-  if (!helper) throw new Error('vormgever-npuls-huisstijl/scripts/npuls_assets.py niet gevonden — installeer vormgever-npuls-huisstijl of zet NPULS_ASSETS_DIR');
-  const py = process.platform === 'win32' ? 'python' : 'python3';
-  const r = spawnSync(py, [helper, 'ensure', '--version', version], { encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
-  if (r.error || r.status !== 0) throw new Error(`npuls_assets.py ensure --version ${version} faalde:\n${r.stderr || r.error?.message || ''}`);
-  const dir = r.stdout.trim().split(/\r?\n/).pop().trim();
+  const dir = runHelper(['ensure', '--version', version]);
   if (!existsSync(dir)) throw new Error(`npuls_assets.py gaf "${dir}", maar dat pad bestaat niet`);
   return (cached = resolve(dir));
 }
