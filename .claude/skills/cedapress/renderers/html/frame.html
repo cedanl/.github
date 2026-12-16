@@ -542,7 +542,8 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
    De klasse .rijk staat op body als fancy C en de animatie aan staat (niet STIL: print, reduced motion, qa, ?stil).
    ============================================================ */
 .rijk .bar-fill{transition:none;width:var(--w)}
-.rijk .bar-row>*,.rijk .chart g[data-reeks]{transition:opacity .2s ease}
+/* de overgang alleen onder de muis: .bar-name krijgt bij binnenkomst een GSAP-tween op opacity, een CSS-transition zou die vertragen */
+.rijk .bars:hover .bar-row>*,.rijk .chart g[data-reeks]{transition:opacity .2s ease}
 .rijk .bars:has(.bar-row:hover) .bar-row:not(:hover)>*{opacity:.35}
 .rijk .chart:has(g[data-reeks]:hover) g[data-reeks]:not(:hover){opacity:.35}
 .rijk [data-stap]{transition:opacity .4s ease,transform .4s ease}
@@ -661,6 +662,7 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
   .tip-pop,.tip-i,.nv-kop button,.timer button,.savebar{display:none}
   .nv-tekst:empty::before{content:none}
   [data-stap].wacht{opacity:1!important;transform:none!important}
+  .rijk *{transition:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   .slide,.bar-fill,.tip-pop,[data-stap]{transition:none}
@@ -856,8 +858,9 @@ const MENTI = { url: '' };
     if(STIL) return;
     wis(slide);
     const r={ctx:null,tl:null,fin:[],stap:[]};
-    r.ctx=gsap.context(()=>{ if(RIJK) rijk(slide,r); else klassiek(slide); },slide);
     ctxs.set(slide,r);
+    try{ r.ctx=gsap.context(()=>{ if(RIJK) rijk(slide,r); else klassiek(slide); },slide); }
+    catch(e){ console.error('cedapress: animatie overgeslagen',e); if(r.tl) r.tl.progress(1); r.fin.forEach(f=>f()); } // fout in een patroon: direct het eindbeeld, en go() loopt door
   }
   function klassiek(slide){
     const items=[...slide.querySelectorAll(IN)].filter(el=>!el.parentElement.closest('[data-a],.grid>*,.vn-paneel'));
@@ -1109,7 +1112,7 @@ const MENTI = { url: '' };
   document.addEventListener('touchend',e=>{
     if(x0===null)return;
     const dx=e.changedTouches[0].clientX-x0;
-    if(Math.abs(dx)>55) go(dx<0?i+1:i-1);
+    if(Math.abs(dx)>55){ if(dx<0) vooruit(); else go(i-1); }
     x0=null;
   },{passive:true});
 

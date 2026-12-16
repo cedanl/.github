@@ -180,7 +180,7 @@ De bestaande `<style>` en `<script>` van het frame blijven onaangeroerd.
 
 ### Leenbare C-patronen (beweging en interactie)
 
-Fancy C heeft een bewegingslaag in de frame (zie `html-componenten.md`, "Beweging en interactie" en "Patronen voor fancy C"). Daaruit leen je in elk referentiedeck: `pat-grafiek-zij` (grafiek met kerncijfers en tooltip), `pat-vragen` (vier vragen met antwoord op klik), `pat-spreker` (kop met spreker, kaarten per onderwerp) en `pat-notities` (drie vragen en een live notitieveld). Voorbeeld: `examples/261216_rijk/`. De look blijft die van het gekozen referentiedeck: alleen tokens, geen eigen kleur, font of logo.
+Fancy C heeft een bewegingslaag in de frame (zie `html-componenten.md`, "Beweging en interactie" en "Patronen voor fancy C"). Daaruit leen je in elk referentiedeck: `pat-grafiek-zij` (grafiek met kerncijfers en tooltip), `pat-vragen` (vier vragen met antwoord op klik), `pat-spreker` (kop met spreker, kaarten per onderwerp) en `pat-notities` (drie vragen en een live notitieveld); in een A- of B-deck zonder tooltip, notitieveld en `data-stap`. Voorbeeld: `examples/261216_rijk/`. De look blijft die van het gekozen referentiedeck: alleen tokens, geen eigen kleur, font of logo.
 
 Noteer per slide het referentiepatroon (bijv. `ref-c-kaarten`, `ref-b-tegel`, `ref-a-agenda`) in de patroonkolom van het slideplan
 en in de `Notes:` van `bron.md`. De sleutel `type` in `bron.md` blijft het echte HTML-component of pptx-slidetype

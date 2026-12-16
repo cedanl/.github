@@ -362,7 +362,7 @@ Alleen bij `fancy: C` (`<meta name="cedapress-fancy" content="C">`, de frame zet
 
 ## Patronen voor fancy C
 
-Opgebouwd uit bestaande componenten, met de beweging van hierboven. Lenen mag ook in een B-deck, behalve tooltip en notitieveld.
+Opgebouwd uit bestaande componenten, met de beweging van hierboven. Lenen mag ook in een B-deck, behalve tooltip, notitieveld en `data-stap` (alleen C; `check.mjs` geeft anders een fout).
 
 **pat-grafiek-zij.** `split` 2fr/1fr: links een `.card` met `.chart-wrap` en `svg.chart` en onder `.chart-foot` met `.src`; rechts 3 of 4 kaarten met `.stat`, precies één held `card blauw`. Tooltip op één van de andere kaarten.
 
