@@ -1,7 +1,13 @@
 {
   "name": "npuls-assets",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "files": [
+    {
+      "path": "ceda/ceda-logo.png",
+      "type": "ceda",
+      "sha256": "29ee4e6d7aac58dfda562b40b609c1d8c83056631fd4cd6c31322db0145f94e4",
+      "description": "Eigen CEDA-asset (ceda-logo.png)"
+    },
     {
       "path": "ceda/teamfoto.png",
       "type": "ceda",
@@ -11,7 +17,7 @@
     {
       "path": "CHANGELOG.md",
       "type": "doc",
-      "sha256": "18337e4eb588f39c1c4555561516420ee5c87693a6560e6fc12dcbd808fc4e2f",
+      "sha256": "b87dce9f057c0134e2b55978e0960e71a895c4adece2723ebe6d2db0f4817f68",
       "description": "CHANGELOG.md"
     },
     {
@@ -365,7 +371,7 @@
     {
       "path": "README.md",
       "type": "doc",
-      "sha256": "b9be7fdb6b2e3f33eb97c2de5d705c07e44b9d036419b421901a86cfe24f1e5c",
+      "sha256": "4b2c1f4e4247e930bbd5fb33657d6509b0419f825b7727c78f4484dcea275a7d",
       "description": "README.md"
     },
     {
@@ -551,7 +557,7 @@
     {
       "path": "VERSION",
       "type": "doc",
-      "sha256": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
+      "sha256": "511a100eedfb9ea66441e5d506392dba2d8aa290f98c4c544c70ae75ec3c3396",
       "description": "VERSION"
     },
     {
@@ -683,7 +689,7 @@
     {
       "path": "web/npuls.css",
       "type": "css",
-      "sha256": "62d0bcbbb97de32dd8d553b2f4b7862ec40e99b21f51923bef6543130b3a76f4",
+      "sha256": "145fae7613a92996eb752e0b782ecf558064f169bec6eca0fcbf32736f1fac1b",
       "description": "CSS-variabelen, kleurcombinaties, typografie, logo en bogen"
     },
     {
