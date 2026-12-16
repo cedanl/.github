@@ -18,7 +18,7 @@ Notes: Testdeck met neutrale voorbeeldgegevens; geen echte inhoud. Gebruik `?sti
 
 ## Slide 2 — De groei loopt door, de doorlooptijd niet mee
 type: chart
-Staafgrafiek met lijn en drie kerncijfers; tooltip "Zo lees je het".
+Staafgrafiek met lijn en drie kerncijfers; wijs de doorlooptijd aan voor de uitleg "Zo lees je het".
 Notes: Patroon pat-grafiek-zij. Voorbeeldgegevens, niet echt. Tooltip: Elke staaf is een maand; de oranje lijn volgt het aantal aanvragen. Hoe steiler de lijn, hoe sneller de groei.
 
 ## Slide 3 — Vier vragen die elke lezer stelt
@@ -48,7 +48,7 @@ Notes: Balken groeien, daarna de NU-lijn.
 
 ## Slide 8 — Drie sessies, één spreker
 type: cards
-Spreker met drie onderwerpen.
+Spreker met drie onderwerpen, naast een illustratie.
 Notes: Patroon pat-spreker. Naam en initialen zijn voorbeeldwaarden.
 
 ## Slide 9 — Wat neem jij hieruit mee?
