@@ -367,7 +367,7 @@ Opgebouwd uit bestaande componenten, met de beweging van hierboven. Lenen mag oo
 **pat-grafiek-zij.** `split` 2fr/1fr: links een `.card` met `.chart-wrap` en `svg.chart` en onder `.chart-foot` met `.src`; rechts 3 of 4 kaarten met `.stat`, precies één held `card blauw`. Tooltip op één van de andere kaarten.
 
 ```html
-<div class="split" style="grid-template-columns:2fr 1fr;align-items:stretch">
+<div class="split grafiek">
   <div class="card lblauw"><div class="chart-wrap"><svg class="chart" viewBox="0 0 1000 420">…</svg></div><div class="chart-foot"><span class="src">Bron: …</span></div></div>
   <div class="grid">
     <div class="card blauw"><div class="stat"><span class="big-num">1.503</span><span class="cap">Label</span></div></div>
@@ -441,3 +441,6 @@ Nagebouwd uit het officiële pptx-template (`npuls/pptx/Npuls_powerpoint-templat
 - `--npuls-grijs` alleen als layout-vlak (band, driehoek, vormen, stappen), nooit als kaart.
 - Grote opsomming op een verzadigde slide: `<ul class="ticks groot">`.
 - Navigatie staat linksonder; rechtsonder is voor de bogen.
+- Maten staan in de frame, niet inline: tijdlijn, chain/hop, `steps.kol`, voor/na, grafieklabels, chips, notitieveld en heldenkaart zijn ruim genoeg voor 1920x1080. Gebruik geen `style="font-size..."` of padding op die componenten.
+- Kleurmodifiers (geen inline kleur): `.big-num`, `.label` en `.chip b` met `blauw`, `oranje` of `groen`. De annotatie `.ann` in een grafiek is standaard blauw.
+- Layoutmodifiers: `split breed` (1,5fr/1fr), `split grafiek` (2fr/1fr, gelijke hoogte), `grid kol` (ruimere kaartstapel), `slide-head met-spreker` (kop met spreker-chip rechts), `illu onder` (kleine illustratie onder een lijst), `bars groot` (grote scorebalken).

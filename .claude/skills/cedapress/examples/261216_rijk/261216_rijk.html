@@ -150,7 +150,7 @@ strong{font-weight:600}
   padding:clamp(16px,1.9vw,42px);
   display:flex;flex-direction:column;gap:.55em;
 }
-.card.row{flex-direction:row;align-items:center;gap:1.2em}
+.card.row{flex-direction:row;align-items:center;gap:clamp(18px,2vw,40px)}
 .card p{opacity:.85}
 .card h3{letter-spacing:-.01em}
 
@@ -174,7 +174,7 @@ strong{font-weight:600}
 
 /* componenten uit ceda-powerpoint-maker (Edwin): stapkolom, kerncijfer naast lead, heldenkaart, notitiebalk,
    inzichtregel, lijstkaart, pillenkaart. Kleuren alleen via tokens. */
-.steps.kol{flex-direction:row;align-items:stretch}
+.steps.kol{flex-direction:row;align-items:stretch;margin-top:clamp(14px,2.4vh,30px);min-height:clamp(150px,30vh,340px)}
 .steps.kol .step{flex:1;flex-direction:column;gap:.7em;padding:clamp(14px,1.6vw,30px)}
 .steps.kol .num{width:clamp(34px,3.4vw,66px);height:clamp(34px,3.4vw,66px);font-size:clamp(14px,1.35vw,26px)}
 .lead-cijfer{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(22px,3.4vw,64px);align-items:center}
@@ -183,7 +183,7 @@ strong{font-weight:600}
 .lead-cijfer .big-num{font-size:clamp(64px,10.5vw,200px)}
 .lead-cijfer .stat .cap{font-size:clamp(12px,1.2vw,24px);opacity:1}
 .lead-cijfer .card .big-num{color:var(--npuls-oranje)}
-.held{border-radius:20px;padding:clamp(22px,3vw,56px);display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(18px,2.4vw,44px);align-items:center;min-height:50vh}
+.held{border-radius:20px;padding:clamp(22px,3vw,56px);display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(18px,2.4vw,44px);align-items:center;min-height:clamp(260px,56vh,620px)}
 .held .eyebrow{font-size:clamp(11px,1.05vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.8em}
 .held .vraag{font-family:var(--font-secundair);font-weight:300;font-size:clamp(24px,2.9vw,56px);line-height:1.2}
 .held img{width:100%;max-height:44vh;object-fit:contain}
@@ -216,7 +216,7 @@ strong{font-weight:600}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   column-gap:clamp(10px,1.1vw,18px);row-gap:clamp(8px,1.25vh,17px);align-items:center}
 .bar-row{display:contents}
-.bars.groot{row-gap:clamp(18px,3.4vh,44px)}
+.bars.groot{row-gap:clamp(12px,2.6vh,30px)}
 .bars.groot .bar-track{height:clamp(36px,5vw,96px)}
 /* kaart naast een grafiek die zegt wat opvalt: even hoog als de grafiek, zoals in de pptx */
 .card.takeaway{min-height:clamp(200px,46vh,500px);justify-content:center}
@@ -255,27 +255,31 @@ strong{font-weight:600}
 .menti-hint{flex-shrink:0;font-size:clamp(10px,.85vw,13px);opacity:.6;text-align:center}
 
 /* procesketen: node → hop → node */
-.chain{display:flex;align-items:stretch;gap:clamp(6px,.75vw,12px)}
-.node{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--npuls-wit);border-radius:14px;padding:clamp(9px,.85vw,14px) clamp(10px,.95vw,16px);min-width:0}
+.chain{display:flex;align-items:stretch;gap:clamp(6px,.75vw,12px);min-height:clamp(90px,19vh,220px)}
+.node{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--npuls-wit);border-radius:14px;padding:clamp(12px,1.4vw,28px);min-width:0}
 .node b{display:block;font-size:clamp(16px,1.8vw,38px);font-weight:600}
 .node span{display:block;font-size:clamp(14px,1.5vw,30px);opacity:.7;margin-top:.15em;line-height:1.35}
 .node.lblauw{background:var(--licht-blauw)}
 .node.lgeel{background:var(--licht-geel)}
 .node.lgroen{background:var(--licht-groen)}
-.hop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;flex-shrink:0;padding:0 .1em;color:var(--accent-2)}
-.hop b{font-size:clamp(10px,1vw,20px);font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-.hop i{font-size:clamp(12px,1vw,15px)}
+.hop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;flex-shrink:0;padding:0 .5em;color:var(--accent-2)}
+.hop b{font-size:clamp(14px,1.1vw,22px);font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.hop i{font-size:clamp(16px,1.5vw,30px)}
 
 /* grafiek (inline SVG) */
 .chart-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .chart{width:100%;height:auto;max-height:100%;display:block}
-.chart .ax{font-family:var(--font-primair);font-size:15px;font-weight:500;fill:var(--npuls-zwart);opacity:.5}
-.chart .ann{font-family:var(--font-primair);font-size:15px;font-weight:600;opacity:.85}
-.chart-foot{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.6vw,28px);margin-top:clamp(8px,1.2vh,16px)}
+.chart .ax{font-family:var(--font-primair);font-size:26px;font-weight:500;fill:var(--npuls-zwart);opacity:.5}
+.chart .ann{font-family:var(--font-primair);font-size:30px;font-weight:600;opacity:.85;fill:var(--npuls-blauw)}
+.chart-foot{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.6vw,28px);margin-top:clamp(14px,2.4vh,30px)}
 .chip{display:inline-flex;align-items:baseline;gap:.5em;background:var(--npuls-wit);border-radius:14px;padding:.55em .95em}
 .chip b{font-size:clamp(18px,2vw,42px);font-weight:600;letter-spacing:-.02em}
-.chip span{font-size:clamp(11px,.88vw,13.5px);font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.65}
-.src{font-size:clamp(10.5px,.85vw,13px);opacity:.55;margin-left:auto}
+.chip b.blauw,.big-num.blauw,.label.blauw{color:var(--npuls-blauw)}
+.chip b.oranje,.big-num.oranje,.label.oranje{color:var(--npuls-oranje)}
+.chip b.groen,.big-num.groen,.label.groen{color:var(--npuls-groen)}
+.chip .ico{border-radius:99px;width:clamp(34px,3vw,56px);height:clamp(34px,3vw,56px)}
+.chip span{font-size:clamp(14px,1vw,20px);font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.65}
+.src{font-size:clamp(14px,1vw,20px);opacity:.55;margin-left:auto}
 
 /* tabel: rijen als witte pillen */
 table{width:100%;border-collapse:separate;border-spacing:0 clamp(5px,.5vw,10px);font-size:clamp(14px,1.5vw,32px)}
@@ -297,6 +301,7 @@ tr td:last-child{border-radius:0 12px 12px 0}
 .big-num{font-size:clamp(40px,5vw,76px);font-weight:600;line-height:.95;letter-spacing:-.03em}
 .stat{display:flex;flex-direction:column;gap:.25em}
 .stat .cap{font-size:clamp(12px,.95vw,22px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.stat .label{margin-top:.4em}
 
 ul.ticks{list-style:none;display:flex;flex-direction:column;gap:.55em}
 ul.ticks li{display:flex;gap:.7em;align-items:flex-start}
@@ -305,6 +310,12 @@ ul.ticks.groot{gap:.8em}
 ul.ticks.groot li{font-size:clamp(18px,1.9vw,30px);line-height:1.3}
 
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,58px);align-items:center;flex:1;min-height:0}
+.split.breed{grid-template-columns:1.5fr 1fr}
+.split.grafiek{grid-template-columns:2fr 1fr;align-items:stretch}
+.slide-head.met-spreker{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2vw,32px);max-width:none}
+.illu.onder{max-height:28vh;width:auto;margin-top:clamp(12px,2vh,28px)}
+.label+ul.ticks{margin-top:.6em}
+.grid.kol{gap:clamp(12px,2vh,26px)}
 
 /* Npuls-illustraties (npuls/illustraties) */
 .illu{display:block;width:100%;height:auto;max-height:min(52vh,520px);object-fit:contain}
@@ -485,39 +496,39 @@ ul.ticks.groot li{font-size:clamp(18px,1.9vw,30px);line-height:1.3}
 .seg.volgend,.swatch.volgend{background:repeating-linear-gradient(135deg,var(--licht-oranje) 0 6px,var(--npuls-oranje) 6px 8px)}
 
 /* tijdlijn met NU-lijn: --n kolommen op de as, balken met --van/--tot (in kolommen) */
-.tijdlijn{--n:12;--naam:clamp(130px,15vw,260px);--gat:clamp(10px,1.2vw,20px);position:relative}
+.tijdlijn{--n:12;--naam:clamp(160px,17vw,340px);--gat:clamp(10px,1.2vw,20px);position:relative;margin-bottom:clamp(30px,5vh,60px)}
 .tl-as,.tl-rij{display:grid;grid-template-columns:var(--naam) 1fr;column-gap:var(--gat);align-items:center}
 .tl-as>div{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:2px solid var(--npuls-blauw)}
-.tl-as span{font-size:clamp(9.5px,.78vw,12.5px);font-weight:600;opacity:.65;padding-bottom:.35em;white-space:nowrap}
-.tl-rij{height:clamp(42px,6vh,64px);border-bottom:1px solid rgba(0,0,0,.08)}
-.tl-rij>b{font-weight:600;font-size:clamp(12.5px,1.05vw,16px);line-height:1.2}
+.tl-as span{font-size:clamp(13px,1.15vw,24px);font-weight:600;opacity:.65;padding-bottom:.35em;white-space:nowrap}
+.tl-rij{height:clamp(70px,15vh,170px);border-bottom:1px solid rgba(0,0,0,.08)}
+.tl-rij>b{font-weight:600;font-size:clamp(16px,1.7vw,34px);line-height:1.2}
 .tl-rij>b small{display:block;font-weight:400;font-size:.78em;opacity:.65}
 .tl-baan{position:relative;height:100%}
 .tl-balk{position:absolute;top:22%;bottom:22%;left:calc(var(--van) / var(--n) * 100%);width:calc((var(--tot) - var(--van)) / var(--n) * 100%);
   border-radius:10px;background:var(--npuls-blauw);color:var(--npuls-wit);font-style:normal;font-weight:600;
-  font-size:clamp(10.5px,.85vw,13px);display:flex;align-items:center;justify-content:flex-end;padding:0 .8em;white-space:nowrap;transform-origin:left}
+  font-size:clamp(14px,1.3vw,26px);display:flex;align-items:center;justify-content:flex-end;padding:0 .8em;white-space:nowrap;transform-origin:left}
 .tl-balk.verwacht{background:repeating-linear-gradient(135deg,var(--npuls-oranje) 0 12px,var(--licht-oranje) 12px 24px);color:var(--npuls-zwart)}
 .tl-balk.licht{background:var(--licht-groen);color:var(--npuls-zwart);border:2px dashed var(--npuls-groen)}
 .tl-nu{position:absolute;top:0;bottom:0;border-left:2px dashed var(--npuls-oranje);pointer-events:none;
   left:calc(var(--naam) + var(--gat) + (100% - var(--naam) - var(--gat)) * var(--op) / var(--n))}
-.tl-nu span{position:absolute;bottom:-1.6em;left:0;transform:translateX(-50%);font-size:clamp(10px,.8vw,12.5px);font-weight:600;
+.tl-nu span{position:absolute;bottom:-1.6em;left:0;transform:translateX(-50%);font-size:clamp(14px,1.15vw,24px);font-weight:600;
   letter-spacing:.08em;text-transform:uppercase;color:var(--npuls-oranje);white-space:nowrap}
 
 /* voor/na: twee panelen met een stroom van nodes en de gevolgen */
 .voorna{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,1.6vw,28px);align-items:stretch}
-.vn-paneel{background:var(--npuls-wit);border-radius:20px;padding:clamp(14px,1.4vw,24px);display:flex;flex-direction:column;gap:clamp(8px,1.1vh,14px)}
+.vn-paneel{background:var(--npuls-wit);border-radius:20px;padding:clamp(18px,2.2vw,44px);display:flex;flex-direction:column;gap:clamp(12px,2vh,26px)}
 .vn-paneel.na{box-shadow:inset 0 0 0 3px var(--npuls-groen)}
-.vn-kop{display:flex;align-items:center;gap:.7em;font-weight:600;font-size:clamp(14px,1.18vw,18px)}
-.vn-flow{display:flex;flex-direction:column;align-items:stretch;gap:clamp(3px,.5vh,6px)}
+.vn-kop{display:flex;align-items:center;gap:.7em;font-weight:600;font-size:clamp(18px,1.9vw,38px)}
+.vn-flow{display:flex;flex-direction:column;align-items:stretch;gap:clamp(6px,1.2vh,14px)}
 .vn-flow .node{background:var(--licht-blauw);flex:none}
 .vn-paneel.voor .vn-flow .node{background:var(--licht-oranje)}
-.vn-flow>i{align-self:center;font-size:clamp(11px,.9vw,14px);opacity:.55}
+.vn-flow>i{align-self:center;font-size:clamp(16px,1.5vw,30px);opacity:.55}
 .vn-gevolg{list-style:none;display:flex;flex-direction:column;gap:.35em;margin-top:auto;padding-top:.5em;border-top:1px solid rgba(0,0,0,.08)}
 .vn-gevolg li{display:flex;gap:.6em;align-items:flex-start}
 .vn-gevolg li i{margin-top:.3em;font-size:.85em}
 .voor .vn-gevolg li i{color:var(--npuls-oranje)}
 .na .vn-gevolg li i{color:var(--npuls-groen)}
-.vn-pijl{display:grid;place-items:center;font-size:clamp(20px,2vw,32px);color:var(--accent)}
+.vn-pijl{display:grid;place-items:center;font-size:clamp(28px,3.2vw,64px);color:var(--accent)}
 
 /* risicotabel: table.risico, stip in de eerste kolom geeft het niveau */
 .niv{display:inline-block;width:.75em;height:.75em;border-radius:99px;margin-right:.55em;vertical-align:.02em}
@@ -572,7 +583,7 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
 .tip.omhoog .tip-pop{top:auto;bottom:calc(100% + 8px)}
 
 /* live notitieveld (alleen fancy C): bewaard in localStorage, kopieer en wis */
-.notitieveld{gap:clamp(8px,1vh,14px);min-height:clamp(220px,40vh,460px)}
+.notitieveld{gap:clamp(8px,1vh,14px);min-height:clamp(220px,52vh,560px)}
 .nv-kop{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
 .nv-kop .label{margin-right:auto}
 .nv-kop button{border:0;cursor:pointer;font-family:inherit}
@@ -651,7 +662,7 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
 }
 @media (max-width:820px){
   .g4,.g3{grid-template-columns:repeat(2,1fr)}
-  .split{grid-template-columns:1fr;align-items:start}
+  .split,.split.breed,.split.grafiek{grid-template-columns:1fr;align-items:start}
 }
 @media print{
   body{overflow:visible;background:var(--npuls-wit)}
@@ -697,7 +708,7 @@ Notities: Voorbeeldgegevens, niet echt. Staven = aanvragen per maand, oranje lij
     <h2>De groei loopt door, <span class="hl">de doorlooptijd niet mee</span></h2>
   </div>
   <div class="body">
-    <div class="split" style="grid-template-columns:2fr 1fr;align-items:stretch">
+    <div class="split grafiek">
       <div class="card lblauw">
         <div class="chart-wrap">
           <svg class="chart" viewBox="0 0 1000 420" role="img" aria-label="Aanvragen per maand, januari tot en met juni">
@@ -718,25 +729,25 @@ Notities: Voorbeeldgegevens, niet echt. Staven = aanvragen per maand, oranje lij
               <circle cx="720" cy="70" r="9" style="fill:var(--npuls-oranje)"/>
               <circle cx="870" cy="24" r="9" style="fill:var(--npuls-oranje)"/>
             </g>
-            <text class="ann" x="80" y="62" style="fill:var(--npuls-blauw);font-size:30px">Elke maand meer aanvragen</text>
-            <text class="ax" style="font-size:26px" x="120" y="395" text-anchor="middle">jan</text>
-            <text class="ax" style="font-size:26px" x="270" y="395" text-anchor="middle">feb</text>
-            <text class="ax" style="font-size:26px" x="420" y="395" text-anchor="middle">mrt</text>
-            <text class="ax" style="font-size:26px" x="570" y="395" text-anchor="middle">apr</text>
-            <text class="ax" style="font-size:26px" x="720" y="395" text-anchor="middle">mei</text>
-            <text class="ax" style="font-size:26px" x="870" y="395" text-anchor="middle">jun</text>
+            <text class="ann" x="80" y="62">Elke maand meer aanvragen</text>
+            <text class="ax" x="120" y="395" text-anchor="middle">jan</text>
+            <text class="ax" x="270" y="395" text-anchor="middle">feb</text>
+            <text class="ax" x="420" y="395" text-anchor="middle">mrt</text>
+            <text class="ax" x="570" y="395" text-anchor="middle">apr</text>
+            <text class="ax" x="720" y="395" text-anchor="middle">mei</text>
+            <text class="ax" x="870" y="395" text-anchor="middle">jun</text>
           </svg>
         </div>
-        <div class="chart-foot"><span class="src" style="font-size:clamp(14px,1vw,20px)">Bron: voorbeeldgegevens</span></div>
+        <div class="chart-foot"><span class="src">Bron: voorbeeldgegevens</span></div>
       </div>
       <div class="grid">
         <div class="card blauw"><div class="stat"><span class="big-num">1.503</span><span class="cap">Aanvragen in juni</span></div></div>
         <div class="card lgeel tip" tabindex="0">
-          <div class="stat"><span class="big-num" style="color:var(--npuls-oranje)">6,5</span><span class="cap">Dagen doorlooptijd</span><span class="label" style="color:var(--npuls-blauw);margin-top:.4em"><i class="fa-solid fa-hand-pointer"></i>Wijs aan voor uitleg</span></div>
+          <div class="stat"><span class="big-num oranje">6,5</span><span class="cap">Dagen doorlooptijd</span><span class="label blauw"><i class="fa-solid fa-hand-pointer"></i>Wijs aan voor uitleg</span></div>
           <span class="tip-i ico geel" aria-hidden="true"><i class="fa-solid fa-question"></i></span>
           <div class="tip-pop" role="tooltip"><span class="label">Zo lees je het</span><p>Elke staaf is een maand; de oranje lijn volgt het aantal aanvragen. Hoe steiler de lijn, hoe sneller de groei.</p></div>
         </div>
-        <div class="card lgroen"><div class="stat"><span class="big-num" style="color:var(--npuls-groen)">80%</span><span class="cap">Binnen de norm</span></div></div>
+        <div class="card lgroen"><div class="stat"><span class="big-num groen">80%</span><span class="cap">Binnen de norm</span></div></div>
       </div>
     </div>
   </div>
@@ -767,19 +778,19 @@ Notities: Voorbeeldgegevens. Beweeg de muis over een balk: de rest dimt. De balk
     <h2>Vier van de vijf varianten <span class="hl">halen de norm</span></h2>
   </div>
   <div class="body">
-    <div class="split" style="grid-template-columns:1.5fr 1fr">
+    <div class="split breed">
       <div>
-        <div class="bars groot" style="row-gap:clamp(12px,2.6vh,30px)">
+        <div class="bars groot">
           <div class="bar-row win"><div class="bar-name">Variant A</div><div class="bar-track"><div class="bar-fill" style="--w:92%;background:var(--npuls-blauw)"></div></div><div class="bar-val">92%</div></div>
           <div class="bar-row"><div class="bar-name">Variant B</div><div class="bar-track"><div class="bar-fill" style="--w:85%;background:var(--npuls-blauw)"></div></div><div class="bar-val">85%</div></div>
           <div class="bar-row"><div class="bar-name">Variant C</div><div class="bar-track"><div class="bar-fill" style="--w:78%;background:var(--npuls-blauw)"></div></div><div class="bar-val">78%</div></div>
           <div class="bar-row"><div class="bar-name">Variant D</div><div class="bar-track"><div class="bar-fill" style="--w:64%;background:var(--npuls-groen)"></div></div><div class="bar-val">64%</div></div>
           <div class="bar-row ref"><div class="bar-name">Variant E <span class="tag">afgeraden</span></div><div class="bar-track"><div class="bar-fill" style="--w:41%;background:var(--npuls-oranje)"></div></div><div class="bar-val">41%</div></div>
         </div>
-        <div class="chart-foot" style="margin-top:clamp(14px,2.4vh,30px)">
-          <span class="chip"><b style="color:var(--npuls-blauw)">1.503</b><span style="font-size:clamp(13px,1vw,20px)">Beoordelingen</span></span>
-          <span class="chip"><b style="color:var(--npuls-oranje)">6,5</b><span style="font-size:clamp(13px,1vw,20px)">Gemiddeld cijfer</span></span>
-          <span class="src" style="font-size:clamp(14px,1vw,20px)">Bron: voorbeeldgegevens</span>
+        <div class="chart-foot">
+          <span class="chip"><b class="blauw">1.503</b><span>Beoordelingen</span></span>
+          <span class="chip"><b class="oranje">6,5</b><span>Gemiddeld cijfer</span></span>
+          <span class="src">Bron: voorbeeldgegevens</span>
         </div>
       </div>
       <img class="illu" src="npuls/illustraties/financien-analyse.svg" alt="">
@@ -796,14 +807,14 @@ Notities: Kolommen komen van links naar rechts, de pijlen volgen direct, de stap
     <h2>Van idee naar gebruik <span class="hl">in drie stappen</span></h2>
   </div>
   <div class="body">
-    <div class="chain" style="min-height:clamp(90px,19vh,220px)">
-      <div class="node lblauw" style="padding:clamp(12px,1.4vw,28px)"><b>Idee</b><span>Eén zin</span></div>
-      <div class="hop" style="padding:0 .5em"><b style="font-size:clamp(14px,1.1vw,22px)">toets</b><i class="fa-solid fa-arrow-right" style="font-size:clamp(16px,1.5vw,30px)"></i></div>
-      <div class="node lgeel" style="padding:clamp(12px,1.4vw,28px)"><b>Proef</b><span>Klein beginnen</span></div>
-      <div class="hop" style="padding:0 .5em"><b style="font-size:clamp(14px,1.1vw,22px)">besluit</b><i class="fa-solid fa-arrow-right" style="font-size:clamp(16px,1.5vw,30px)"></i></div>
-      <div class="node lgroen" style="padding:clamp(12px,1.4vw,28px)"><b>Gebruik</b><span>Voor iedereen</span></div>
+    <div class="chain">
+      <div class="node lblauw"><b>Idee</b><span>Eén zin</span></div>
+      <div class="hop"><b>toets</b><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="node lgeel"><b>Proef</b><span>Klein beginnen</span></div>
+      <div class="hop"><b>besluit</b><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="node lgroen"><b>Gebruik</b><span>Voor iedereen</span></div>
     </div>
-    <div class="steps kol" style="margin-top:clamp(14px,2.4vh,30px);min-height:clamp(150px,30vh,340px)">
+    <div class="steps kol">
       <div class="step"><span class="num" style="background:var(--npuls-blauw);color:var(--npuls-wit)">1</span><div class="step-t">Beschrijven</div><p>Wat verandert er?</p></div>
       <div class="step"><span class="num" style="background:var(--npuls-geel)">2</span><div class="step-t">Uitproberen</div><p>Met een kleine groep.</p></div>
       <div class="step"><span class="num" style="background:var(--npuls-groen)">3</span><div class="step-t">Uitrollen</div><p>Met een vaste eigenaar.</p></div>
@@ -820,15 +831,15 @@ Notities: Twee panelen met een pijl ertussen; het tweede paneel volgt direct na 
   </div>
   <div class="body">
     <div class="voorna">
-      <div class="vn-paneel voor" style="padding:clamp(18px,2.2vw,44px);gap:clamp(12px,2vh,26px)">
-        <p class="vn-kop" style="font-size:clamp(18px,1.9vw,38px)"><span class="pill oranje">Nu</span> Via een omweg</p>
-        <div class="vn-flow" style="gap:clamp(6px,1.2vh,14px)"><div class="node" style="padding:clamp(12px,1.4vw,26px)"><b>Aanvraag</b></div><i class="fa-solid fa-arrow-down" style="font-size:clamp(16px,1.5vw,30px)"></i><div class="node" style="padding:clamp(12px,1.4vw,26px)"><b>Handmatig doorgeven</b></div></div>
+      <div class="vn-paneel voor">
+        <p class="vn-kop"><span class="pill oranje">Nu</span> Via een omweg</p>
+        <div class="vn-flow"><div class="node"><b>Aanvraag</b></div><i class="fa-solid fa-arrow-down"></i><div class="node"><b>Handmatig doorgeven</b></div></div>
         <ul class="vn-gevolg"><li><i class="fa-solid fa-xmark"></i><span>Wachten op een mail</span></li></ul>
       </div>
-      <div class="vn-pijl" style="font-size:clamp(28px,3.2vw,64px)"><i class="fa-solid fa-arrow-right"></i></div>
-      <div class="vn-paneel na" style="padding:clamp(18px,2.2vw,44px);gap:clamp(12px,2vh,26px)">
-        <p class="vn-kop" style="font-size:clamp(18px,1.9vw,38px)"><span class="pill groen">Straks</span> Direct</p>
-        <div class="vn-flow" style="gap:clamp(6px,1.2vh,14px)"><div class="node" style="padding:clamp(12px,1.4vw,26px)"><b>Aanvraag</b></div><i class="fa-solid fa-arrow-down" style="font-size:clamp(16px,1.5vw,30px)"></i><div class="node" style="padding:clamp(12px,1.4vw,26px)"><b>Automatisch</b></div></div>
+      <div class="vn-pijl"><i class="fa-solid fa-arrow-right"></i></div>
+      <div class="vn-paneel na">
+        <p class="vn-kop"><span class="pill groen">Straks</span> Direct</p>
+        <div class="vn-flow"><div class="node"><b>Aanvraag</b></div><i class="fa-solid fa-arrow-down"></i><div class="node"><b>Automatisch</b></div></div>
         <ul class="vn-gevolg"><li><i class="fa-solid fa-check"></i><span>Zelfde dag een antwoord</span></li></ul>
       </div>
     </div>
@@ -844,12 +855,12 @@ Notities: De balken groeien van links, daarna zakt de NU-lijn in beeld en ploppe
     <h2>De uitrol loopt <span class="hl">tot en met het najaar</span></h2>
   </div>
   <div class="body">
-    <div class="tijdlijn" style="--n:12;--naam:clamp(160px,17vw,340px);margin-bottom:clamp(30px,5vh,60px)">
-      <div class="tl-as"><span></span><div><span style="font-size:clamp(13px,1.15vw,24px)">jan</span><span style="font-size:clamp(13px,1.15vw,24px)">feb</span><span style="font-size:clamp(13px,1.15vw,24px)">mrt</span><span style="font-size:clamp(13px,1.15vw,24px)">apr</span><span style="font-size:clamp(13px,1.15vw,24px)">mei</span><span style="font-size:clamp(13px,1.15vw,24px)">jun</span><span style="font-size:clamp(13px,1.15vw,24px)">jul</span><span style="font-size:clamp(13px,1.15vw,24px)">aug</span><span style="font-size:clamp(13px,1.15vw,24px)">sep</span><span style="font-size:clamp(13px,1.15vw,24px)">okt</span><span style="font-size:clamp(13px,1.15vw,24px)">nov</span><span style="font-size:clamp(13px,1.15vw,24px)">dec</span></div></div>
-      <div class="tl-rij" style="height:clamp(70px,15vh,170px)"><b style="font-size:clamp(16px,1.7vw,34px)">Proef<small>kleine groep</small></b><div class="tl-baan"><i class="tl-balk" style="font-size:clamp(14px,1.3vw,26px);--van:0;--tot:5">5 mnd</i></div></div>
-      <div class="tl-rij" style="height:clamp(70px,15vh,170px)"><b style="font-size:clamp(16px,1.7vw,34px)">Uitrol<small>alle teams</small></b><div class="tl-baan"><i class="tl-balk" style="font-size:clamp(14px,1.3vw,26px);--van:4;--tot:9">5 mnd</i></div></div>
-      <div class="tl-rij" style="height:clamp(70px,15vh,170px)"><b style="font-size:clamp(16px,1.7vw,34px)">Beheer<small>vaste eigenaar</small></b><div class="tl-baan"><i class="tl-balk verwacht" style="font-size:clamp(14px,1.3vw,26px);--van:8.5;--tot:12">± 3 mnd</i></div></div>
-      <div class="tl-nu" style="--op:6"><span style="font-size:clamp(14px,1.15vw,24px)">nu</span></div>
+    <div class="tijdlijn">
+      <div class="tl-as"><span></span><div><span>jan</span><span>feb</span><span>mrt</span><span>apr</span><span>mei</span><span>jun</span><span>jul</span><span>aug</span><span>sep</span><span>okt</span><span>nov</span><span>dec</span></div></div>
+      <div class="tl-rij"><b>Proef<small>kleine groep</small></b><div class="tl-baan"><i class="tl-balk" style="--van:0;--tot:5">5 mnd</i></div></div>
+      <div class="tl-rij"><b>Uitrol<small>alle teams</small></b><div class="tl-baan"><i class="tl-balk" style="--van:4;--tot:9">5 mnd</i></div></div>
+      <div class="tl-rij"><b>Beheer<small>vaste eigenaar</small></b><div class="tl-baan"><i class="tl-balk verwacht" style="--van:8.5;--tot:12">± 3 mnd</i></div></div>
+      <div class="tl-nu" style="--op:6"><span>nu</span></div>
     </div>
   </div>
 </section>
@@ -858,19 +869,19 @@ Notities: De balken groeien van links, daarna zakt de NU-lijn in beeld en ploppe
 Notities: Naam en initialen zijn voorbeeldwaarden. Het chipje rechtsboven laat zien wie spreekt; de kaarten zijn de onderwerpen. -->
 <section class="slide s-lroze">
   <div class="deco bogen"></div>
-  <div class="slide-head" style="display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,2vw,32px);max-width:none">
+  <div class="slide-head met-spreker">
     <div>
       <span class="kicker">Sessie</span>
       <h2>Drie sessies, <span class="hl">één spreker</span></h2>
     </div>
-    <span class="chip"><span class="ico blauw" style="border-radius:99px;width:clamp(34px,3vw,56px);height:clamp(34px,3vw,56px)">AB</span><b>A. Voorbeeld</b><span style="font-size:clamp(13px,1vw,20px)">Spreker</span></span>
+    <span class="chip"><span class="ico blauw">AB</span><b>A. Voorbeeld</b><span>Spreker</span></span>
   </div>
   <div class="body">
-    <div class="split" style="grid-template-columns:1.5fr 1fr">
-      <div class="grid" style="gap:clamp(12px,2vh,26px)">
-        <div class="card row" style="gap:clamp(18px,2vw,40px)"><span class="big-num" style="color:var(--npuls-blauw)">1</span><div><span class="label" style="color:var(--npuls-blauw)">Sessie 1</span><h3>Aanleiding</h3><p>Waarom we dit doen.</p></div></div>
-        <div class="card row" style="gap:clamp(18px,2vw,40px)"><span class="big-num" style="color:var(--npuls-oranje)">2</span><div><span class="label" style="color:var(--npuls-oranje)">Sessie 2</span><h3>Aanpak</h3><p>Hoe het in de praktijk gaat.</p></div></div>
-        <div class="card row" style="gap:clamp(18px,2vw,40px)"><span class="big-num" style="color:var(--npuls-groen)">3</span><div><span class="label" style="color:var(--npuls-groen)">Sessie 3</span><h3>Resultaat</h3><p>Wat het oplevert.</p></div></div>
+    <div class="split breed">
+      <div class="grid kol">
+        <div class="card row"><span class="big-num blauw">1</span><div><span class="label blauw">Sessie 1</span><h3>Aanleiding</h3><p>Waarom we dit doen.</p></div></div>
+        <div class="card row"><span class="big-num oranje">2</span><div><span class="label oranje">Sessie 2</span><h3>Aanpak</h3><p>Hoe het in de praktijk gaat.</p></div></div>
+        <div class="card row"><span class="big-num groen">3</span><div><span class="label groen">Sessie 3</span><h3>Resultaat</h3><p>Wat het oplevert.</p></div></div>
       </div>
       <img class="illu" src="npuls/illustraties/presentator.svg" alt="">
     </div>
@@ -888,14 +899,14 @@ Notities: Wat je typt blijft bewaard in deze browser (localStorage) en gaat niet
     <div class="split">
       <div>
         <p class="label">Denk hierbij aan</p>
-        <ul class="ticks groot" style="margin-top:.6em">
+        <ul class="ticks groot">
           <li><i class="fa-solid fa-circle"></i><span>Wat was nieuw voor jou?</span></li>
           <li><i class="fa-solid fa-circle"></i><span>Wat ga je als eerste doen?</span></li>
           <li><i class="fa-solid fa-circle"></i><span>Waar heb je hulp bij nodig?</span></li>
         </ul>
-        <img class="illu" style="max-height:28vh;width:auto;margin-top:clamp(12px,2vh,28px)" src="npuls/illustraties/team-rond-idee.svg" alt="">
+        <img class="illu onder" src="npuls/illustraties/team-rond-idee.svg" alt="">
       </div>
-      <div class="card notitieveld" style="min-height:clamp(220px,52vh,560px)">
+      <div class="card notitieveld">
         <div class="nv-kop"><span class="label">Notities</span><button class="pill blauw" data-nv="kopieer">Kopieer</button><button class="pill oranje" data-nv="wis">Wissen</button></div>
         <div class="nv-tekst" contenteditable data-key="meenemen" data-ph="Klik hier om notities te maken…"></div>
       </div>
@@ -911,7 +922,7 @@ Notities: Heldenkaart met illustratie; de illustratie komt licht gedraaid binnen
     <h2>Eén vraag voor de zaal</h2>
   </div>
   <div class="body">
-    <div class="held blauw" style="min-height:clamp(260px,56vh,620px)">
+    <div class="held blauw">
       <div><p class="eyebrow">Vraag</p><p class="vraag">Welke beweging zou jij als eerste in je eigen deck inzetten?</p></div>
       <img src="npuls/illustraties/gloeilamp.svg" alt="">
     </div>
