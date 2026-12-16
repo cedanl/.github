@@ -555,7 +555,7 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
 .tip .tip-i{position:absolute;top:clamp(10px,1vw,18px);right:clamp(10px,1vw,18px);width:clamp(26px,2.2vw,42px);height:clamp(26px,2.2vw,42px);font-size:clamp(11px,.95vw,18px);cursor:help}
 .tip-pop{
   position:absolute;z-index:8;right:clamp(10px,1vw,18px);
-  top:calc(clamp(10px,1vw,18px) + clamp(26px,2.2vw,42px) + 6px);
+  top:calc(100% + 8px);
   width:clamp(230px,22vw,430px);
   display:flex;flex-direction:column;gap:.4em;
   background:var(--npuls-blauw);color:var(--npuls-wit);
@@ -568,7 +568,7 @@ table.risico td:last-child{color:var(--npuls-blauw);font-weight:600}
 .tip:hover .tip-pop,.tip:focus-within .tip-pop{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .tip.dicht .tip-pop{opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none}
 .tip.links .tip-pop{right:auto;left:clamp(10px,1vw,18px)}
-.tip.omhoog .tip-pop{top:auto;bottom:clamp(10px,1vw,18px)}
+.tip.omhoog .tip-pop{top:auto;bottom:calc(100% + 8px)}
 
 /* live notitieveld (alleen fancy C): bewaard in localStorage, kopieer en wis */
 .notitieveld{gap:clamp(8px,1vh,14px);min-height:clamp(220px,40vh,460px)}
