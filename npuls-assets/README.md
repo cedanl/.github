@@ -10,7 +10,7 @@ Versioned pakket met officiele Npuls-assets (PowerPoint, HTML-decks, webpagina's
 | `illustraties/` | 48 illustraties (SVG) met betekenisvolle namen, bv. `team-rond-idee.svg` | 26 uit potx slide 18 en 19, 22 van npuls.nl; herkomst en oude namen per bestand in `illustraties-mapping.json` |
 | `tegels/` | 10 gekleurde banner- en kaarttegels (SVG), o.a. `tegel-themas.svg` met lijnpictogrammen | npuls.nl; herkomst per bestand in `tegels-mapping.json` |
 | `huisstijlgids/` | `Npuls_huisstijlgids_2025.pdf`, de officiële Npuls-huisstijlgids | npuls.nl |
-| `ceda/` | Eigen CEDA-assets: `teamfoto.png` (groepsfoto van het team). Het CEDA-logo volgt nog (TODO) | CEDA |
+| `ceda/` | Eigen CEDA-assets: `teamfoto.png` (groepsfoto van het team) en `ceda-logo.png` (officieel CEDA-logo, PNG 456×416; SVG volgt nog) | CEDA |
 | `vormen/` | Vormen en tegels (SVG), o.a. `bogen.svg` | Npuls-communicatiekit; identiek aan de graphics in de slideLayouts van de potx |
 | `logos/` | Logo's en beeldmerken (PNG), logo op roze (JPG) | Npuls-communicatiekit |
 | `slides-preview/` | PNG-previews van de templateslides | uit het template |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- **Nieuw `ceda/ceda-logo.png`:** het officiële CEDA-logo (PNG, 456×416, uit cedanl/CEDA-verhaal). Een vectorversie (SVG) is er nog niet.
+
 ## 0.3.1
 
 - **Font:** `--npuls-font-secondary` begint nu met `'Cooper Lt BT'` (de naam van het Npuls-lettertypebestand) in plaats van `'Cooper Light'`. Windows koppelde `'Cooper Light'` aan Cooper Black (Office-font), waardoor ledes en citaten zwaar en vet renderden.
