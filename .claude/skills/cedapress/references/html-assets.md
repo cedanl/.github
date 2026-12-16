@@ -2,6 +2,8 @@
 
 Alle paden zijn **relatief vanaf de deckmap**; `npuls/` is de link naar het Npuls-assetpakket die `renderers/html/prepare.mjs` aanmaakt (niet in git, versie uit `assets.lock`). Spaties in bestandsnamen als `%20` schrijven.
 
+**Terugval bij delen:** ontbreekt `npuls/` (deck uit git, htmlpreview, GitHub Pages, los bestand), dan herschrijft het script in de frame elk `npuls/…`-pad naar `https://cdn.jsdelivr.net/gh/cedanl/.github@npuls-assets-v<versie>/npuls-assets/…` (tag van het assetpakket, versie uit de meta `cedapress-npuls`, bijgehouden door `prepare.mjs`). Met `npuls/` aanwezig doet het niets en komt er geen verzoek. Ook `<use href="npuls/web/sprite.svg#…">` werkt dan: het script haalt de sprite één keer op en zet hem inline. De teamfoto `img/team-groep.png` valt terug op `ceda/teamfoto.png` uit hetzelfde pakket. Bekijken via `https://htmlpreview.github.io/?<raw-github-url>` of GitHub Pages; GitHubs eigen bestandsweergave toont altijd de broncode. Cooper Light zit niet in het pakket (Georgia als terugval).
+
 ## Fonts — zitten al in de frame
 
 `npuls/web/npuls.css` (de frame linkt die al) is gegenereerd uit design-tokens.json (enige bron voor kleuren; de frame bevat geen eigen hex-kleuren, `check.mjs` meldt ze als fout; `bundle.mjs` bakt de css in) en laadt General Sans via Fontshare, met Plus Jakarta Sans als vervanger. `bundle.mjs` bakt Plus Jakarta Sans 400 en 600 (OFL), Font Awesome en GSAP in het gebundelde bestand, zodat het offline werkt; General Sans mag daar niet in (licentie ITF FFL 2.0 art. 03), de css probeert alleen `local()`: wie het lettertype geïnstalleerd heeft ziet General Sans. Cooper Light zit niet in het pakket (licentie): alleen zichtbaar als hij lokaal geïnstalleerd is; anders Georgia. Zie `fonts.md` in het pakket.
