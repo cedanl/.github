@@ -167,7 +167,8 @@ C in Slidev met `np-*`-klassen.
 | A: `public/npuls/...` | `npuls/...` (de link die `prepare.mjs` maakt; zie `html-assets.md`) |
 | Hex-kleuren (bijv. `#C9A800` in A) | `var(--npuls-*)` / `var(--licht-*)`; `check.mjs` faalt op hex |
 | Klassen die het frame al heeft (`card`, `grid g2–g4`, `ico`, `kicker`, `hl`, `lede`, `split`, `bars`, `chip`, `chart-foot`, `minirow`, `illu`, `deco bogen`, `lay-sectie`) | Gebruik die van het frame |
-| Alleen in A: `agenda`, `items`, `tag`, `y27`, `footnote`, `g5`, `timer`, `fill-row`, `field`, `savebtn`, `savebar` | Kopieer de CSS (en voor timer, velden en download het script) uit A naar een **apart** blok `<style data-bron="referentiedeck">` / `<script data-bron="referentiedeck">` ná de frameblokken |
+| Alleen in A: `agenda`, `items`, `tag`, `y27`, `footnote`, `g5` | Kopieer de CSS uit A naar een **apart** blok `<style data-bron="referentiedeck">` ná de frameblokken |
+| In A: `timer`, `fill-row`, `field`, `savebtn`, `savebar` en het script erbij | Zitten in de frame (timer, invulvelden, verslag-download): niet meer kopiëren. Een deck dat de kopie nog heeft werkt door |
 | C: `np-card accent-*`, `np-badge`, `np-grid-2/3` | `card` met een bovenrand in de kleur (`ref-rand-blauw/oranje/groen`) en een pil-label `ref-pil` (klein, afgerond, achtergrond in dezelfde kleur, witte tekst); `grid g2/g3` |
 | C: `np-bottomline` | `ref-band`: afgeronde band, `linear-gradient(135deg, var(--npuls-blauw), var(--npuls-oranje))`, witte tekst, `strong` in `var(--npuls-geel)` |
 | C: `np-pipeline`, `np-step`, `np-arrow` | Het frame heeft `steps`; anders `ref-keten` met drie kleine kaarten en een pijl-icoon (`fa-arrow-right`) ertussen |
@@ -176,6 +177,10 @@ C in Slidev met `np-*`-klassen.
 | Nodig voor B: `licht` (titelgewicht 400), `ref-tegel` (vierkante afgeronde tegel met illustratie), `ref-canvas` (volle groene canvas over de breedte, witte tekst), `ref-wwwm` (Wie/Wil/Want/Maar-rijen met label) | Schrijf ze (en de `ref-*`-klassen voor C) in hetzelfde aparte blok `<style data-bron="referentiedeck">`, alleen met `var(--npuls-*)` |
 
 De bestaande `<style>` en `<script>` van het frame blijven onaangeroerd.
+
+### Leenbare C-patronen (beweging en interactie)
+
+Fancy C heeft een bewegingslaag in de frame (zie `html-componenten.md`, "Beweging en interactie" en "Patronen voor fancy C"). Daaruit leen je in elk referentiedeck: `pat-grafiek-zij` (grafiek met kerncijfers en tooltip), `pat-vragen` (vier vragen met antwoord op klik), `pat-spreker` (kop met spreker, kaarten per onderwerp) en `pat-notities` (drie vragen en een live notitieveld). Voorbeeld: `examples/261216_rijk/`. De look blijft die van het gekozen referentiedeck: alleen tokens, geen eigen kleur, font of logo.
 
 Noteer per slide het referentiepatroon (bijv. `ref-c-kaarten`, `ref-b-tegel`, `ref-a-agenda`) in de patroonkolom van het slideplan
 en in de `Notes:` van `bron.md`. De sleutel `type` in `bron.md` blijft het echte HTML-component of pptx-slidetype
