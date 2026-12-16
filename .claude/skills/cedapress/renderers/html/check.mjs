@@ -89,6 +89,8 @@ if (/fonts\.googleapis\.com/.test(html)) errors.push('Google Fonts gevonden — 
 if (!/<link[^>]+href=["']npuls\/web\/npuls\.css["']/.test(html)) errors.push('link naar npuls/web/npuls.css ontbreekt — start vanuit renderers/html/frame.html');
 if (/public\/npuls\//.test(html)) errors.push('pad public/npuls/ gevonden — assets komen uit het pakket via npuls/ (prepare.mjs)');
 
+if (!/<meta name="cedapress-npuls"/.test(html) || !/cedapressNpuls/.test(html)) warns.push('de terugval naar de huisstijl op jsDelivr ontbreekt (meta cedapress-npuls + script): zonder npuls/ ziet het deck er kaal uit in htmlpreview en als los bestand. Neem het blok over uit renderers/html/frame.html en draai prepare.mjs');
+
 // 4. Geen achtergebleven placeholders
 for (const m of html.matchAll(/\{\{[A-Z_]+\}\}/g)) errors.push(`regel ${lineOf(m.index)}: placeholder ${m[0]} niet ingevuld`);
 

@@ -4,11 +4,12 @@
 //   - .gitignore in de deckmap: npuls, exports/ en de teamfoto niet in git (assets uit het pakket, exports naar SharePoint)
 //   - CEDA-teamfoto (env CEDA_TEAMFOTO of ceda/teamfoto.png uit het pakket) naar img/team-groep.png
 //   - zonder deck-HTML: kopieer frame.html als <mapnaam>.html en vul {{BRON_HASH}} in
+//   - bestaand deck: meta cedapress-npuls (versie voor de jsDelivr-terugval) bijwerken naar de versie uit assets.lock
 // Gebruik: node <cedapress>/renderers/html/prepare.mjs presentaties/YYMMDD_onderwerp
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { npulsAssetsDir, npulsPaths } from '../lib/npuls-assets.mjs';
+import { lockedVersion, npulsAssetsDir, npulsPaths } from '../lib/npuls-assets.mjs';
 import { bronHash } from '../lib/bron.mjs';
 
 const dir = process.argv[2];
@@ -48,7 +49,14 @@ if (!existsSync(bron)) { console.error(`FOUT  ${bron} ontbreekt — schrijf eers
 if (!existsSync(html)) {
   copyFileSync(join(dirname(fileURLToPath(import.meta.url)), 'frame.html'), html);
   const fancy = (readFileSync(bron, 'utf8').match(/^fancy:\s*([ABC])\b/m) || [, 'B'])[1];
-  writeFileSync(html, readFileSync(html, 'utf8').replace('{{BRON_HASH}}', bronHash(bron)).replace('{{FANCY}}', fancy));
+  writeFileSync(html, readFileSync(html, 'utf8').replace('{{BRON_HASH}}', bronHash(bron)).replace('{{FANCY}}', fancy).replace('{{NPULS_VERSION}}', lockedVersion()));
   console.log(`✓ frame gekopieerd → ${html}`);
+}
+// bestaand deck: alleen de versie in de meta cedapress-npuls bijwerken (placeholder of oudere versie)
+{
+  const src = readFileSync(html, 'utf8'), v = lockedVersion();
+  const upd = src.replace(/(<meta name="cedapress-npuls" content=")[^"]*(")/, `$1${v}$2`);
+  if (upd !== src) { writeFileSync(html, upd); console.log(`✓ meta cedapress-npuls → ${v}`); }
+  else if (!/name="cedapress-npuls"/.test(src)) console.log('WAARSCHUWING  deck mist de jsDelivr-terugval (meta cedapress-npuls + script): neem ze over uit renderers/html/frame.html');
 }
 console.log(`bron-hash: ${bronHash(bron)}`);

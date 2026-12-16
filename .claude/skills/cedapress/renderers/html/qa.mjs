@@ -60,11 +60,15 @@ if (args.includes('--offline')) {
       jakarta: (await loaded('400 1em "Plus Jakarta Sans"', 'Plus Jakarta Sans')) && (await loaded('600 1em "Plus Jakarta Sans"', 'Plus Jakarta Sans')),
       gsap: typeof window.gsap,
       icons: document.querySelectorAll('i.fa-solid, i.fa-regular').length,
+      css: getComputedStyle(document.documentElement).getPropertyValue('--npuls-blauw').trim() !== '',
+      kapot: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => (i.getAttribute('src') || '').slice(0, 60)),
     };
   });
   const rendered = await page.evaluate(() => { const el = document.querySelector('h1,h2'); return el ? getComputedStyle(el).fontFamily : ''; });
   for (const u of new Set(blocked)) errors.push(`extern verzoek: ${u}`);
   if (!check.fa) errors.push('Font Awesome (fa-solid-900 en fa-regular-400) is niet ingebakken of laadt niet');
+  if (!check.css) errors.push('npuls.css is niet toegepast (custom property --npuls-blauw ontbreekt): deck zonder huisstijl, FOUT');
+  if (check.kapot.length) errors.push(`${check.kapot.length} afbeelding(en) met naturalWidth 0: ${check.kapot.join(', ')}`);
   if (check.icons && !check.fa) errors.push(`${check.icons} iconen zonder Font Awesome`);
   if (!check.jakarta) errors.push('Plus Jakarta Sans 400 en 600 zijn niet ingebakken of laden niet');
   const generalEmbedded = [...readFileSync(copy, 'utf8').matchAll(/@font-face\s*\{[^}]*General Sans[^}]*\}/gi)].some((m) => /url\(/.test(m[0]));
@@ -73,7 +77,7 @@ if (args.includes('--offline')) {
   for (const e of pageErrors) errors.push(`scriptfout: ${e}`);
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });
-  console.log(`offline-test: ${count} slides, ${new Set(blocked).size} externe verzoeken, Font Awesome ${check.fa ? 'ok' : 'FOUT'}, Plus Jakarta Sans ${check.jakarta ? 'ok' : 'FOUT'}, General Sans ${generalEmbedded ? 'INGEBAKKEN' : 'niet ingebakken'}, gsap ${check.gsap}`);
+  console.log(`offline-test: ${count} slides, ${new Set(blocked).size} externe verzoeken, Font Awesome ${check.fa ? 'ok' : 'FOUT'}, Plus Jakarta Sans ${check.jakarta ? 'ok' : 'FOUT'}, General Sans ${generalEmbedded ? 'INGEBAKKEN' : 'niet ingebakken'}, gsap ${check.gsap}, npuls.css ${check.css ? 'ok' : 'FOUT'}, ${check.kapot.length} kapotte afbeeldingen`);
   for (const e of errors) console.log(`FOUT  ${e}`);
   if (!errors.length) console.log('✓ werkt zonder netwerk');
   process.exit(errors.length ? 1 : 0);

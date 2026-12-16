@@ -15,7 +15,37 @@
 -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <!-- fonts (via CDN-@import) en basistokens uit het assetpakket -->
-<link rel="stylesheet" href="npuls/web/npuls.css">
+<meta name="cedapress-npuls" content="{{NPULS_VERSION}}">
+<!-- Terugval: ontbreekt npuls/ (deck uit git, htmlpreview of los bestand), dan komt de huisstijl van jsDelivr. Mét npuls/ gebeurt er niets. -->
+<script>
+(function () {
+  var v = document.querySelector('meta[name=cedapress-npuls]').content, done = 0,
+      CDN = 'https://cdn.jsdelivr.net/gh/cedanl/.github@npuls-assets-v' + v + '/npuls-assets/',
+      fix = function (s) { return s.replace(/(^|[\s("',])npuls\//g, '$1' + CDN); };
+  window.cedapressNpuls = function () {
+    if (done++) return;
+    var css = document.getElementById('npuls-css'), sprite = 0;
+    if (css) css.href = CDN + 'web/npuls.css';
+    document.querySelectorAll('use').forEach(function (u) { // cross-origin <use> werkt niet: sprite één keer inlinen
+      var h = u.getAttribute('href') || '';
+      if (h.indexOf('npuls/') === 0 && h.indexOf('#') > 0) { u.setAttribute('href', h.slice(h.indexOf('#'))); sprite = 1; }
+    });
+    if (sprite) fetch(CDN + 'web/sprite.svg').then(function (r) { return r.text(); }).then(function (t) {
+      var d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = t; document.body.prepend(d);
+    });
+    document.querySelectorAll('[src],[href],[srcset],[style]').forEach(function (e) {
+      if (e !== css) ['src', 'href', 'srcset', 'style'].forEach(function (a) { var x = e.getAttribute(a); if (x && x.indexOf('npuls/') > -1) e.setAttribute(a, fix(x)); });
+    });
+  };
+  addEventListener('load', function () { // vangnet als onerror niet afgaat: is npuls.css niet toegepast?
+    if (!getComputedStyle(document.documentElement).getPropertyValue('--npuls-blauw').trim()) cedapressNpuls();
+  });
+  addEventListener('error', function (e) { // CEDA-teamfoto (normaal door prepare.mjs gekopieerd) uit het pakket
+    var t = e.target; if (t.tagName === 'IMG' && /^img\/team-groep\.png$/.test(t.getAttribute('src'))) t.src = CDN + 'ceda/teamfoto.png';
+  }, true);
+})();
+</script>
+<link id="npuls-css" rel="stylesheet" href="npuls/web/npuls.css" onerror="cedapressNpuls()">
 <style>
 
 /* ============================================================

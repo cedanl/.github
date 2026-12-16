@@ -5,6 +5,8 @@
 // blijven buiten het bestand (licentie; General Sans alleen via local(), Georgia als fallback voor Cooper). Mentimeter-embeds blijven online (waarschuwing).
 // Web-bestanden komen bij het bundelen van de CDN's en worden bewaard in een cache (env CEDAPRESS_WEB_CACHE, standaard
 // ~/.cache/ceda/cedapress-web), zodat bundelen daarna ook zonder netwerk werkt.
+// Een lokale verwijzing zonder bestand (bv. npuls/ zonder prepare.mjs) is een fout: exit 1, er wordt niets geschreven.
+// De jsDelivr-terugval uit de frame blijft in het bestand maar doet niets: de css zit erin, dus er komt geen verzoek.
 // Na het bundelen draait de offline-test (qa.mjs --offline); --no-test slaat die over. Exit 1 bij een extern verzoek.
 // Gebruik: node <cedapress>/renderers/html/bundle.mjs presentaties/YYMMDD_onderwerp/YYMMDD_onderwerp.html [uit.html] [--no-test]
 // Standaard naar <deckmap>/exports/<naam>.html (niet in git; delen via SharePoint).
@@ -96,12 +98,14 @@ const imports = async (css) => {
 };
 
 let n = 0, bytes = 0;
+const missing = new Set(); // lokale verwijzingen zonder bestand: bundelen mislukt (anders valt het deck stil kaal terug)
 const inline = (text, from) => text.replace(
   /(\ssrc=["']|url\(["']?)(?!https?:|data:|#)([^"')\s][^"')]*)/g,
   (all, pre, path) => {
     const p = resolve(from, decodeURI(path));
     const type = mime[extname(p).toLowerCase()];
-    if (!type || !existsSync(p)) return all;
+    if (!existsSync(p.replace(/[?#].*$/, ''))) { missing.add(path); return all; }
+    if (!type) return all;
     const buf = readFileSync(p); n++; bytes += buf.length;
     return `${pre}data:${type};base64,${buf.toString('base64')}`;
   });
@@ -119,7 +123,7 @@ let withCss = await replaceAsync(readFileSync(file, 'utf8'),
       return `<style>/* ${href} */\n${await fontAwesome(href)}\n</style>`;
     }
     const p = resolve(base, decodeURI(href));
-    if (!existsSync(p)) return all;
+    if (!existsSync(p)) { missing.add(href); return all; }
     return `<style>/* ${href} */\n${await imports(inline(readFileSync(p, 'utf8'), dirname(p)))}\n</style>`;
   });
 // GSAP als inline script; </script> in de broncode wordt <\/script>
@@ -132,6 +136,11 @@ const html = inline(withCss, base);
 if (/menti(meter)?\.com/i.test(html.replace(/<!--[\s\S]*?-->/g, '')) && /MENTI\s*=\s*\{[^}]*https?:/.test(html))
   console.log('WAARSCHUWING  Mentimeter-embed blijft online: werkt niet zonder netwerk');
 
+if (missing.size) {
+  for (const m of missing) console.error(`FOUT  lokaal bestand ontbreekt: ${m}`);
+  console.error(`${missing.size} ontbrekend(e) bestand(en), niets geschreven: draai eerst prepare.mjs <deckmap>`);
+  process.exit(1);
+}
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, html);
 console.log(`✓ ${n} bestanden ingebakken (${(bytes / 1024).toFixed(0)} kB) → ${outFile}`);
