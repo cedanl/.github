@@ -153,7 +153,7 @@ Vul `YYMMDD_onderwerp.html` uit de bron: `{{…}}`-placeholders, inhoudsslides o
 HTML-commentaar boven de `<section>`, `::: html`-blokken als animatie/interactie. Raak de `<style>` en `<script>`
 van het frame niet aan; extra's uit het referentiedeck komen in een apart blok `data-bron="referentiedeck"`. Bron later gewijzigd → HTML bijwerken, daarna `check.mjs … --stempel`.
 
-**Deck delen vanuit git:** `npuls/` staat niet in git. De frame heeft daarom een terugval: ontbreekt `npuls/`, dan laadt het deck de huisstijl van jsDelivr (vaste versie uit `assets.lock`, in de meta `cedapress-npuls`; `prepare.mjs` houdt die bij). Zo toont het deck kleuren en beelden via htmlpreview (`https://htmlpreview.github.io/?<raw-github-url>`) of GitHub Pages. GitHubs eigen bestandsweergave toont altijd de broncode. Een los bestand zonder netwerk: `bundle.mjs` (faalt als een lokaal bestand ontbreekt: eerst `prepare.mjs`). Cooper Light zit niet in het pakket: Georgia als terugval.
+**Deck delen vanuit git:** `npuls/` staat niet in git. De frame heeft daarom een terugval: ontbreekt `npuls/`, dan laadt het deck de huisstijl van jsDelivr (vaste versie uit `assets.lock`, in de meta `cedapress-npuls`; `prepare.mjs` houdt die bij). Zo toont het deck kleuren en beelden via htmlpreview (`https://htmlpreview.github.io/?<raw-github-url>`) of GitHub Pages. GitHubs eigen bestandsweergave toont altijd de broncode. Cooper Light zit niet in het pakket: Georgia als terugval.
 
 **pptx** — slidetypes en velden: `references/pptx-slidetypes.md`. Start van
 `<cp>/renderers/pptx/voorbeeld.deck.mjs` → `YYMMDD_onderwerp.deck.mjs` in de deckmap, met `bron:` =
@@ -222,7 +222,6 @@ Npuls-fonts zien Calibri; stuur de PDF mee.
 |---|---|
 | `HTML loopt achter op bron.md` | HTML bijwerken uit de bron, dan `check.mjs … --stempel` |
 | `deck-spec loopt achter op bron.md` | Spec bijwerken, `bron:` op de nieuwe hash zetten |
-| `bundle.mjs`: `lokaal bestand ontbreekt` | `prepare.mjs <deckmap>` draaien, dan opnieuw bundelen |
 | `map npuls/ naast het deck ontbreekt` / koppen in systeemfont | `prepare.mjs <deckmap>` draaien; controleer `NPULS_ASSETS_DIR` of het assetpakket |
 | `playwright-chromium niet gevonden` | `npm install --prefix <cp>/renderers` |
 | Calibri of dubbele woorden in de pptx-PNG's | Fonts niet geïnstalleerd: `install-fonts.mjs`, PowerPoint herstarten |
