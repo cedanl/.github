@@ -64,5 +64,6 @@ Een Npuls-afspraak wijzigen = `design-tokens.json` of `presentaties.md` aanpasse
 | **C rijk** | B + meer illustraties, `data-count`/`data-draw`, interactie (klik, Mentimeter), delen-navigatie | Kick-off, keynote, community |
 
 Fancy mag de huisstijl nooit breken: ook C blijft binnen het palet, de fonts en de vormtaal.
+Bouwdetails van de beweging en interactie van C (animaties, tooltip, notitieveld): `cedapress`, `references/html-componenten.md`.
 Het niveau staat in `bron.md` (`fancy:`) en in de HTML (`<meta name="cedapress-fancy" content="B">`).
 Varianten voor A/B/C-tests (bv. een "Muhammet-versie") komen later als aparte regelsets.

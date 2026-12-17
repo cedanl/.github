@@ -5,7 +5,7 @@ allowed-tools: Read Write Edit Bash Glob Grep
 compatibility: Requires node, python 3 en git. pptx-route ook python-pptx en PowerPoint (Windows) of LibreOffice. Npuls-assets via het versioned pakket van vormgever-npuls-huisstijl. playwright-chromium en pptxgenjs eenmalig via npm install in de renderers-map.
 metadata:
   ceda-id: ceda.cedapress
-  ceda-version: "0.6.0"
+  ceda-version: "0.7.0"
   ceda-type: workflow
   ceda-subtype: ""
   ceda-origin: own
@@ -144,6 +144,8 @@ env `NPULS_ASSETS_DIR`. Niet in het pakket: fonts (licentie; web via CDN in `npu
 **HTML** — componenten en slide-varianten: `references/html-componenten.md`; assets en illustraties:
 `references/html-assets.md`; opbouw en patronen vanaf slide 2: `references/referentiedeck.md` (inclusief hoe je
 klassen die alleen in de referentiedecks staan als apart `<style>`/`<script>`-blok toevoegt).
+Bij fancy C zit de bewegingslaag (kolommen, tellers, grafiek, tooltip, notitieveld) al in de frame; zie
+`html-componenten.md`. `qa.mjs --motion` bewaart frames op 150 / 400 / 800 / 1500 ms per slide.
 
 ```bash
 node <cp>/renderers/html/prepare.mjs presentaties/YYMMDD_onderwerp   # npuls-link, .gitignore, frame + bron-hash
@@ -214,6 +216,7 @@ Npuls-fonts zien Calibri; stuur de PDF mee.
 - `renderers/pptx/` — `build.mjs`, `build_potx.py`, `render.mjs`, `edit.py`, `install-fonts.mjs`, `lib/`, `voorbeeld.deck.mjs` (uit powerclaude)
 - `renderers/lib/` — assetpakket vinden (`npuls-assets.mjs`, `npuls_assets_path.py`), bron-hash (`bron.mjs`), node-afhankelijkheden (`deps.mjs`), `design-tokens.json` van vormgever inlezen (`design-tokens.mjs`; env `NPULS_DESIGN_TOKENS` overschrijft het pad)
 - `examples/261119_voorbeeld/` — klein voorbeelddeck (bron + HTML) om de renderers te testen
+- `examples/261216_rijk/` — fancy C: elke beweging en interactie en de vier C-patronen, met neutrale voorbeeldgegevens
 
 ## Veelgemaakte fouten
 

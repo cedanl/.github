@@ -311,12 +311,77 @@ Gaan vanzelf: de kop, kaarten in een `.grid`, stappen, ketens, tabelrijen, voort
 | Attribuut | Effect |
 |---|---|
 | `data-a` | schuift in (voor losse elementen buiten de componenten) |
-| `data-count="6.5"` | cijfer telt op; zet het eindgetal óók als tekst (`6,5`), dat is wat print/PDF toont |
+| `data-count="6.5"` | cijfer telt op; zet het eindgetal óók als tekst (`6,5`), dat is wat print/PDF toont. `check.mjs` faalt als de tekst niet gelijk is aan het opgemaakte getal |
 | `data-grow` | groeit van links |
 | `data-pop` | plopt in (stippen, badges) |
 | `data-draw` | SVG-lijn tekent zichzelf (op een `<path>` met stroke) |
+| `data-stap` | alleen fancy C: kind van een kaart of lijstitem dat pas op klik of pijl rechts verschijnt (max 4 per slide) |
 
-Geen internet, PDF, `qa.mjs` of "reduce motion" aan → geen animatie, alles staat direct in beeld. Dus nooit inhoud alleen via een animatie laten verschijnen.
+Geen internet, PDF, `qa.mjs` of "reduce motion" aan → geen animatie, alles staat direct in beeld. Dus nooit inhoud alleen via een animatie laten verschijnen. Extra URL-schakelaars: `?stil` (altijd statisch), `?motion` (animatie aan, ook onder webdriver; voor `qa.mjs --motion`), `?eind` (alles gebouwd en direct het eindbeeld).
+
+## Beweging en interactie (fancy C)
+
+Alleen bij `fancy: C` (`<meta name="cedapress-fancy" content="C">`, de frame zet dan `body.rijk`). De frame bouwt per slide één timeline uit een tabel `PATRONEN` en past alleen componenten toe die er al zijn; je schrijft dus gewone HTML en de beweging komt vanzelf. Alles is binnen 1,8 s klaar, niets herhaalt, en het eindbeeld is gelijk aan de statische CSS. Kleur, fonts en logo's blijven die van de huisstijl: geen eigen hex, schaduw of verloop.
+
+| Component | Beweging |
+|---|---|
+| Kop (`.slide-head`, of kicker, `h1`, `.lede` direct in `.body`) | kicker schuift van links, titel stijgt, sub/lede iets later |
+| Items in `.grid`, `.split`, stappen, tabelrijen, `.chart-foot` | stijgen op met een kleine stagger |
+| `img.illu`, `.held img`, `.ref-tegel` | tegel schaalt van .94 naar 1; illustratie komt licht gedraaid binnen |
+| `.chain`, `.steps.kol`, `.voorna` (en `.ref-canvas`) | kolommen van links naar rechts, pijlen er vlak achter |
+| `.bars` | balken groeien vanaf links, de cijfers tellen mee |
+| `svg.chart` | lijnen tekenen, punten ploppen op volgorde van x, staven groeien vanaf de basislijn, `.ann` verschijnt daarna |
+| `.tijdlijn` | balken groeien, dan zakt de NU-lijn in beeld |
+| `.big-num`, `.chip b`, `.bar-val` | tellen op als de tekst een Nederlands getal is (`1.503`, `6,5`, `80%`, `120+`); jaartallen niet |
+| `.ico` in een kaart, `.pill`, `.niv`, `.step .num` | ploppen kort na hun kaart (alleen elementen tot 80 px) |
+
+**Interactie** (ook alleen C; in A of B geeft `check.mjs` een fout):
+
+- *Tooltip "Zo lees je het"*: pas op één kaart per slide toe, bij een grafiek of kerncijfer. Max. 25 woorden, en dezelfde tekst staat in de sprekersnotities (waarschuwing). Hover of focus toont hem, Escape sluit; in print is hij weg.
+
+```html
+<div class="card tip" tabindex="0">
+  …inhoud van de kaart…
+  <span class="tip-i ico geel" aria-hidden="true"><i class="fa-solid fa-question"></i></span>
+  <div class="tip-pop" role="tooltip"><span class="label">Zo lees je het</span><p>Eén of twee zinnen.</p></div>
+</div>
+```
+
+- *Notitieveld*: wat de toeschouwer typt blijft in de browser bewaard (`localStorage`, sleutel `cedapress-notes-<titel>-<key>`). Plakken is platte tekst, Wissen vraagt om bevestiging, pijltoetsen in het veld verspringen de slide niet. In print staat de tekst er, de knoppen niet.
+
+```html
+<div class="card notitieveld">
+  <div class="nv-kop"><span class="label">Notities</span><button class="pill blauw" data-nv="kopieer">Kopieer</button><button class="pill oranje" data-nv="wis">Wissen</button></div>
+  <div class="nv-tekst" contenteditable data-key="meenemen" data-ph="Klik hier om notities te maken…"></div>
+</div>
+```
+
+- *Dimmen bij hover*: over een balk in `.bars` of een reeks in een grafiek (`<g data-reeks="naam">`) dimt de rest tot 35 %.
+- *Stap voor stap*: `data-stap` op een kind van een kaart (bijvoorbeeld het antwoord onder een vraag); pijl rechts, spatie of de knop onthult de volgende, daarna pas de volgende slide.
+- *Werkvormen* (timer `data-min`, invulvelden `.field[data-key]`, verslag-knop `data-act="download"`, T/R/D): zitten in de frame; kopieer ze niet meer uit referentiedeck A. Een deck dat die kopie nog heeft werkt gewoon door (geen dubbele aansluiting).
+
+## Patronen voor fancy C
+
+Opgebouwd uit bestaande componenten, met de beweging van hierboven. Lenen mag ook in een B-deck, behalve tooltip, notitieveld en `data-stap` (alleen C; `check.mjs` geeft anders een fout).
+
+**pat-grafiek-zij.** `split` 2fr/1fr: links een `.card` met `.chart-wrap` en `svg.chart` en onder `.chart-foot` met `.src`; rechts 3 of 4 kaarten met `.stat`, precies één held `card blauw`. Tooltip op één van de andere kaarten.
+
+```html
+<div class="split grafiek">
+  <div class="card lblauw"><div class="chart-wrap"><svg class="chart" viewBox="0 0 1000 420">…</svg></div><div class="chart-foot"><span class="src">Bron: …</span></div></div>
+  <div class="grid">
+    <div class="card blauw"><div class="stat"><span class="big-num">1.503</span><span class="cap">Label</span></div></div>
+    <div class="card lgeel tip" tabindex="0">…</div>
+    <div class="card lgroen"><div class="stat">…</div></div>
+  </div>
+</div>
+```
+
+**pat-vragen.** `grid g2` met vier `.card`: `.ico`, `h3` met de vraag, één zin antwoord. Wissel de kaarten diagonaal af (wit, blauw / blauw, wit) en geef de icoontegels een tegelpaar (blauw op wit, geel op blauw). Het antwoord kan `data-stap` krijgen.
+
+**pat-spreker.** `slide-head` met rechts uitgelijnd een `.chip` met een ronde initiaalcirkel (`<span class="ico blauw" style="border-radius:99px">AB</span>`, `<b>` naam, rol), daaronder `grid g3` of `g4` met kaarten: `.label`, `h3`, één zin.
+
+**pat-notities.** `split`: links `<p class="label">` en `ul.ticks` met drie vragen om over na te denken, rechts de witte `.card.notitieveld`. Op `s-lgroen` of `s-groen`.
 
 ## Vormtaal (`.deco`)
 
@@ -376,3 +441,6 @@ Nagebouwd uit het officiële pptx-template (`npuls/pptx/Npuls_powerpoint-templat
 - `--npuls-grijs` alleen als layout-vlak (band, driehoek, vormen, stappen), nooit als kaart.
 - Grote opsomming op een verzadigde slide: `<ul class="ticks groot">`.
 - Navigatie staat linksonder; rechtsonder is voor de bogen.
+- Maten staan in de frame, niet inline: tijdlijn, chain/hop, `steps.kol`, voor/na, grafieklabels, chips, notitieveld en heldenkaart zijn ruim genoeg voor 1920x1080. Gebruik geen `style="font-size..."` of padding op die componenten.
+- Kleurmodifiers (geen inline kleur): `.big-num`, `.label` en `.chip b` met `blauw`, `oranje` of `groen`. De annotatie `.ann` in een grafiek is standaard blauw.
+- Layoutmodifiers: `split breed` (1,5fr/1fr), `split grafiek` (2fr/1fr, gelijke hoogte), `grid kol` (ruimere kaartstapel), `slide-head met-spreker` (kop met spreker-chip rechts), `illu onder` (kleine illustratie onder een lijst), `bars groot` (grote scorebalken).

@@ -167,12 +167,47 @@ sections.forEach(([all, attrs, inner], k) => {
 const fancy = html.match(/<meta name="cedapress-fancy" content="([ABC])"/)?.[1];
 if (!fancy) warns.push('meta cedapress-fancy (A, B of C) ontbreekt [OSH-10]');
 else {
-  const anim = (body.match(/\bdata-(a|count|draw|pop|grow)\b/g) || []).length;
+  // alleen de markup van de slides: de frame noemt data-a, data-stap enz. ook in scripts en CSS
+  const inhoud = markup.replace(/<style[\s\S]*?<\/style>/g, (m) => ' '.repeat(m.length));
+  const anim = (inhoud.match(/\bdata-(a|count|draw|pop|grow|stap)\b/g) || []).length;
   const illus = (body.match(/npuls\/illustraties\//g) || []).length;
   const bogen = (body.match(/class="deco bogen"/g) || []).length;
   if (fancy === 'A' && anim) errors.push(`fancy A (sober) met ${anim} extra animatie(s) data-* [OSH-10]`);
   if (fancy !== 'A' && bogen < 2) warns.push(`fancy ${fancy}: bogen rechtsonder op ${bogen} slide(s) [OSH-11] — huisstijl+ vraagt ze terugkerend`);
   if (fancy === 'C' && illus < 3) warns.push(`fancy C (rijk) met ${illus} illustratie(s) [OSH-12] — minstens 3`);
+
+  // beweging en interactie van fancy C (tooltip, notitieveld, data-stap): alleen in C
+  if (fancy === 'A' || fancy === 'B') {
+    for (const [re, naam] of [[/class="[^"]*\btip\b[^"]*"/, '.tip (tooltip "Zo lees je het")'], [/class="[^"]*\bnotitieveld\b[^"]*"/, '.notitieveld'], [/\bdata-stap\b/, 'data-stap']]) {
+      const m = re.exec(inhoud);
+      if (m) errors.push(`regel ${lineOf(m.index)}: ${naam} hoort bij fancy C, dit deck is fancy ${fancy}`);
+    }
+  }
+  // tooltip: max 25 woorden, en de tekst staat in de sprekersnotities (het commentaar vlak boven de slide)
+  for (const m of html.matchAll(/(?:<!--([\s\S]*?)-->\s*)?<section\b[^>]*>([\s\S]*?)<\/section>/g)) {
+    const notes = (m[1] || '').replace(/\s+/g, ' ').toLowerCase();
+    for (const t of m[2].matchAll(/<div class="tip-pop"[^>]*>([\s\S]*?)<\/div>/g)) {
+      const tekst = zichtbaar(t[1].replace(/<span class="label">[\s\S]*?<\/span>/, '')).replace(/\s+/g, ' ').trim();
+      const n = tekst.split(' ').filter(Boolean).length;
+      if (n > 25) warns.push(`regel ${lineOf(m.index)}: tooltip van ${n} woorden — max 25`);
+      if (!notes.includes(tekst.toLowerCase())) warns.push(`regel ${lineOf(m.index)}: tooltiptekst staat niet in de sprekersnotities — zet "${tekst.slice(0, 40)}…" in het commentaar boven de slide`);
+    }
+  }
+  for (const m of html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)) {
+    const stappen = (m[1].match(/\bdata-stap\b/g) || []).length;
+    if (stappen > 4) warns.push(`regel ${lineOf(m.index)}: ${stappen} data-stap op één slide — max 4`);
+  }
+  // data-count: de zichtbare tekst is het eindgetal, precies zoals het opgemaakt wordt (print en PDF tonen dit)
+  for (const m of inhoud.matchAll(/<([a-z0-9]+)\b[^>]*\bdata-count="([^"]+)"[^>]*>([^<]*)</g)) {
+    const doel = m[2], dec = (doel.split('.')[1] || '').length;
+    const verwacht = (+doel).toLocaleString('nl-NL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (!Number.isFinite(+doel)) errors.push(`regel ${lineOf(m.index)}: data-count="${doel}" is geen getal`);
+    else if (!m[3].includes(verwacht)) errors.push(`regel ${lineOf(m.index)}: data-count="${doel}" maar de tekst is "${m[3].trim()}" — zet "${verwacht}" erin (print en PDF tonen de tekst)`);
+  }
+  if (fancy === 'C') {
+    const beweging = /\bdata-(a|count|draw|pop|grow|stap)\b|class="[^"]*\b(bars|chart|chain|tijdlijn|voorna|big-num|ref-canvas|ref-tegel|illu|held|tip|notitieveld)\b|class="[^"]*\bsteps kol\b|class="chip"/;
+    if (!beweging.test(inhoud)) warns.push('fancy C (rijk) zonder beweging: geen enkel component dat beweegt (balken, grafiek, keten, kerncijfer, tijdlijn, tooltip, notitieveld of data-*) — kies fancy B of voeg beweging toe');
+  }
 }
 
 for (const w of warns) console.log('WAARSCHUWING  ' + w);
