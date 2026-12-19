@@ -129,7 +129,7 @@ concurreren, en het risico dat twee skills elkaar tegenspreken. Bundelen is goed
 splitsen — een bundle heeft geen eigen description die meedingt.
 
 Kandidaten om te splitsen: `simplify-ceda`, `check-style`, `write-issue`, `release-notes`,
-`init-repo`. Kandidaten om te laten: `sam-uren-cowork-mac`, `sdp-onboard`,
+`init-repo`. Kandidaten om te laten: `sdp-onboard`,
 `generate-slides-retro` — daar zijn de schermen, de flow en de veldnamen de stappen.
 
 ## Waarom chain-edges niet in de skill wonen
