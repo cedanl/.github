@@ -11,3 +11,9 @@ __pycache__/
 .claude/skills/cedapress/examples/*/npuls
 
 site/
+
+# Lokale worktrees van Claude Code
+.claude/worktrees/
+
+# Lokale NKO-stukken (overeenkomst, data); horen in de samenwerkingsrepo, niet hier
+13. NKO/
