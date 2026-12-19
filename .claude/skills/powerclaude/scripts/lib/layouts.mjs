@@ -1,5 +1,6 @@
 // Slidetypes voor powerclaude. Elke functie tekent één slide uit een spec-object.
 // Maten in inches op 13.333 × 7.5 (16:9). Alle kleuren via tokens.mjs.
+import { readFileSync } from 'node:fs';
 import { ALLOWED, C, CARD, CHART_ORDER, FONT, GRIJS, VARIANTS, hex } from './tokens.mjs';
 import { LOGO_HORIZONTAAL, TITEL_ACHTERGROND, TITEL_ROZE, imageSize } from './assets.mjs';
 
@@ -513,6 +514,7 @@ export const LAYOUTS = {
   },
 
   // Schermafbeelding of foto, passend geschaald, met onderschrift.
+  // Met `video` wordt `image` de poster van een ingebedde video (klik om af te spelen).
   image(cv, s) {
     const v = cv.v;
     cv.mark();
@@ -522,7 +524,14 @@ export const LAYOUTS = {
     const { w: iw, h: ih } = imageSize(s.image);
     const scale = Math.min(box.w / iw, box.h / ih);
     const w = iw * scale, h = ih * scale;
-    cv.slide.addImage({ path: s.image, x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h, altText: s.alt ?? s.caption ?? '' });
+    const pos = { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
+    if (s.video) {
+      const mime = readFileSync(s.image)[0] === 0x89 ? 'image/png' : 'image/jpeg';
+      const cover = `data:${mime};base64,${readFileSync(s.image).toString('base64')}`;
+      cv.slide.addMedia({ type: 'video', path: s.video, cover, objectName: s.alt ?? s.caption ?? 'Video', ...pos });
+    } else {
+      cv.slide.addImage({ path: s.image, ...pos, altText: s.alt ?? s.caption ?? '' });
+    }
     if (s.caption) cv.text(s.caption, { x: M, y: box.y + box.h + 0.15, w: box.w, h: 0.4, size: 13, color: v.text, align: 'center', min: 10 });
     if (s.text) {
       const tx = M + CW - side;
@@ -588,14 +597,16 @@ export const LAYOUTS = {
 
   // Vaste afsluitslide ("Blijf in contact") met de CEDA-links, woordelijk gelijk aan
   // clidev/_template.md. Altijd de allerlaatste slide; de kaarten zijn klikbaar.
-  contact(cv) {
+  // `community` (optioneel) vervangt de community-link, bv. een korte edu.nl-link.
+  contact(cv, s) {
+    const community = s.community ?? 'community.npuls.nl/groups/data-ai';
     cv.slide.background = { path: 'public/npuls/powerpoint_slides/Slide1.PNG' };
     cv.label('Tot slot', { x: M, y: 1.75, w: CW, h: 0.35, color: 'oranje', size: 13, align: 'center' });
     cv.text('Blijf in contact', { x: M, y: 2.15, w: CW, h: 0.95, size: 44, color: 'blauw', font: FONT.head, align: 'center' });
     cv.text('Vragen, feedback of zin om mee te bouwen? We horen graag van je.', { x: 2.5, y: 3.15, w: W - 5, h: 0.5, size: 18, color: 'zwart', align: 'center' });
     const links = [
       ['GitHub', 'github.com/cedanl', 'blauw', 'roze', 'https://github.com/cedanl'],
-      ['Community', 'community.npuls.nl/groups/data-ai', 'groen', 'zwart', 'https://community.npuls.nl/groups/data-ai'],
+      ['Community', community, 'groen', 'zwart', `https://${community}`],
       ['Email', 'ceda@surf.nl', 'oranje', 'zwart', 'mailto:ceda@surf.nl'],
     ];
     const cw = 3.5, gap = 0.3, x0 = (W - (3 * cw + 2 * gap)) / 2;

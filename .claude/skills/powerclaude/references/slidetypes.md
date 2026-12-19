@@ -81,12 +81,16 @@ worden opgeteld. `tag` is een kleine pill onder het blok (bijvoorbeeld een skill
 ### `image` — schermafbeelding of foto
 `title`, `image` (pad vanaf de projectroot, PNG/JPEG, bv. `public/shots/...`), `caption`,
 `text` (optioneel, kolom rechts), `alt`.
+`video` (optioneel, `.mp4`): de video wordt ingebed en `image` is de poster (bv. het eerste frame:
+`ffmpeg -ss 1 -i demo.mp4 -frames:v 1 demo_poster.png`). Klikken speelt hem af in PowerPoint; de
+controle-render en de PDF tonen alleen de poster. Zet de duur in `caption`.
 
 ### `ceda` — vaste CEDA-introslide
 Geen velden. "Wie is CEDA": titel, subtitel en drie punten over wat CEDA doet, op de Npuls-achtergrond met roze logovlak (`Slide16.PNG`). Tekst is woordelijk gelijk aan `clidev`/`_template.md`. Plaats: direct na de titel (of agenda). Bewust zonder links.
 
 ### `contact` — vaste afsluitslide
 Geen velden. "Blijf in contact" met drie klikbare kaarten: GitHub (`github.com/cedanl`), Community (`community.npuls.nl/groups/data-ai`) en e-mail (`ceda@surf.nl`), op `Slide1.PNG`. Altijd de allerlaatste slide; blijft in beeld tijdens de vragen.
+Alleen `community` mag je meegeven (bv. `community: 'edu.nl/7b4yg'`) als het deck een andere community-link nodig heeft.
 
 ### `closing` — afsluiting (optioneel, vóór `contact`)
 `title` (default "Vragen?"), `question` (Cooper), `text`, `contact` (alleen als bekend; nooit

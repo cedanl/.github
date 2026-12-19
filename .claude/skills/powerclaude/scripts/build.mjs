@@ -77,7 +77,8 @@ slides.forEach((s, i) => {
   const n = i + 1;
   if (!TYPES.includes(s.type)) return err(n, `onbekend type "${s.type}". Kies uit: ${TYPES.join(', ')}`);
   if (FIXED[s.type]) {
-    const extra = Object.keys(s).filter((k) => !['type', 'notes'].includes(k));
+    const allowed = s.type === 'contact' ? ['type', 'notes', 'community'] : ['type', 'notes'];
+    const extra = Object.keys(s).filter((k) => !allowed.includes(k));
     if (extra.length) warnings.push(`slide ${n}: ${s.type} is een vaste slide; ${extra.join(', ')} wordt genegeerd`);
     s.variant = s.type === 'ceda' ? 'wit' : 'roze'; // volgt de achtergrond-PNG; voor de afwissel-check
     s.notes ??= FIXED[s.type];
@@ -93,6 +94,7 @@ slides.forEach((s, i) => {
   if (s.type === 'chart' && (!s.labels?.length || !s.series?.length)) err(n, 'chart heeft labels en series nodig');
   if (s.type === 'table' && (!s.columns?.length || !s.rows?.length)) err(n, 'table heeft columns en rows nodig');
   if (s.type === 'image' && (!s.image || !existsSync(s.image))) err(n, `afbeelding "${s.image}" niet gevonden`);
+  if (s.type === 'image' && s.video && (!existsSync(s.video) || !/\.mp4$/i.test(s.video))) err(n, `video "${s.video}" niet gevonden of geen .mp4`);
   if (s.type !== 'title' && !s.title && s.type !== 'quote') err(n, 'titel ontbreekt');
   if (variant === 'wit') warnings.push(`slide ${n}: variant wit — Npuls is kleurrijk, kies liever een lichte variant`);
   if (i > 0 && SATURATED.includes(variant) && slides[i - 1].variant === variant && s.type !== 'closing') {
